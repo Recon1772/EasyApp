@@ -1,0 +1,45 @@
+<Window x:Class="EasyFile.Views.HexWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:EasyFile.Controls"
+        Title="Hex" Width="900" Height="720" MinWidth="620" MinHeight="300"
+        Style="{StaticResource NfWindow}" Icon="pack://application:,,,/EasyFile.Core;component/Assets/EasyFile.ico">
+    <Grid Margin="14,10,14,10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <DockPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <CheckBox x:Name="EditToggle" Content="Edit (overwrite)" Margin="0,0,14,0" Checked="Edit_Changed" Unchecked="Edit_Changed" />
+                <Button Style="{StaticResource IconButton}" Content="&#xE721;" ToolTip="Find hex or text (Ctrl+F, F3 next)" Click="Find_Click" />
+                <Button Style="{StaticResource IconButton}" Content="&#xE8A9;" ToolTip="Go to offset (Ctrl+G)" Click="GoTo_Click" />
+                <Button Style="{StaticResource IconButton}" Content="&#xE7A7;" ToolTip="Undo edit (Ctrl+Z)" Click="Undo_Click" />
+                <Button Style="{StaticResource IconButton}" Content="&#xE74E;" ToolTip="Save with backup (Ctrl+S)" Click="Save_Click" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="HEX" FontFamily="{StaticResource DotoFont}" FontSize="22" VerticalAlignment="Center" />
+                <TextBlock x:Name="FileText" Style="{StaticResource Dim}" Margin="14,0,0,0" FontSize="12.5" TextTrimming="CharacterEllipsis" MaxWidth="460" />
+            </StackPanel>
+        </DockPanel>
+        <Border Grid.Row="1" Style="{StaticResource Card}" Background="{DynamicResource SolidBgBrush}" Margin="0,10,0,8" Padding="6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <c:HexView x:Name="View" AutomationProperties.Name="Hex view" />
+                <ScrollBar x:Name="Scroll" Grid.Column="1" Orientation="Vertical" Width="6" Scroll="Scroll_Scroll" SmallChange="1" />
+            </Grid>
+        </Border>
+        <DockPanel Grid.Row="2">
+            <TextBlock x:Name="ModeText" DockPanel.Dock="Right" FontFamily="{StaticResource DotoFont}" FontSize="13" />
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="PosText" FontFamily="{StaticResource DotoFont}" FontSize="13" />
+                <TextBlock x:Name="ValueText" Style="{StaticResource Dim}" Margin="16,0,0,0" FontFamily="{StaticResource MonoFont}" FontSize="11.5" />
+                <TextBlock x:Name="MsgText" Style="{StaticResource Dim}" Margin="16,0,0,0" FontSize="12" />
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

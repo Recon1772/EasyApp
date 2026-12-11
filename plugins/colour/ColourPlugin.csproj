@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The colour tool as an outside plugin: a small console exe that answers EasyStart's search requests
+       (see PLUGINS.md). It references none of the apps' code. EasyStart's build copies it with plugin.json
+       to plugins\colour next to EasyStart.exe; publish.ps1 does the same for the release. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>colour</AssemblyName>
+    <RootNamespace>ColourPlugin</RootNamespace>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Starts on every colour-like search; no culture data keeps the start-up short. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Uses the installed .NET runtime, like the apps. -->
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<SyntaxDefinition name="Batch" extensions=".bat;.cmd" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="#6E6E6E" />
+  <Color name="String" foreground="#C3E88D" />
+  <Color name="Keywords" foreground="#FFFFFF" fontWeight="bold" />
+  <Color name="Variable" foreground="#FFCB6B" />
+  <Color name="Label" foreground="#82AAFF" />
+  <RuleSet ignoreCase="true">
+    <Span color="Comment" begin="^\s*@?rem\b" />
+    <Span color="Comment" begin="^\s*::" />
+    <Span color="String"><Begin>"</Begin><End>"</End></Span>
+    <Rule color="Label">^\s*:\w+</Rule>
+    <Rule color="Variable">%~?[\w]+%?|%%~?\w|![\w]+!</Rule>
+    <Keywords color="Keywords">
+      <Word>echo</Word><Word>set</Word><Word>if</Word><Word>else</Word><Word>for</Word><Word>in</Word><Word>do</Word><Word>goto</Word><Word>call</Word>
+      <Word>exit</Word><Word>not</Word><Word>exist</Word><Word>defined</Word><Word>errorlevel</Word><Word>setlocal</Word><Word>endlocal</Word><Word>shift</Word>
+      <Word>pushd</Word><Word>popd</Word><Word>cd</Word><Word>start</Word><Word>pause</Word><Word>equ</Word><Word>neq</Word><Word>lss</Word><Word>leq</Word>
+      <Word>gtr</Word><Word>geq</Word><Word>off</Word><Word>on</Word><Word>enabledelayedexpansion</Word><Word>enableextensions</Word>
+    </Keywords>
+  </RuleSet>
+</SyntaxDefinition>

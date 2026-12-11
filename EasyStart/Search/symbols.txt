@@ -1,0 +1,4121 @@
+# Emoji and symbol names: character, name, tags (tab-separated).
+# Generated from Unicode emoji-test.txt (Emoji 15.1 and older, no skin-tone variants) and UnicodeData.txt.
+# Unicode data is under the Unicode License v3: https://www.unicode.org/license.txt
+😀	grinning face	emoji face smiling
+😃	grinning face with big eyes	emoji face smiling
+😄	grinning face with smiling eyes	emoji face smiling
+😁	beaming face with smiling eyes	emoji face smiling
+😆	grinning squinting face	emoji face smiling
+😅	grinning face with sweat	emoji face smiling
+🤣	rolling on the floor laughing	emoji face smiling
+😂	face with tears of joy	emoji face smiling
+🙂	slightly smiling face	emoji face smiling
+🙃	upside-down face	emoji face smiling
+🫠	melting face	emoji face smiling
+😉	winking face	emoji face smiling
+😊	smiling face with smiling eyes	emoji face smiling
+😇	smiling face with halo	emoji face smiling
+🥰	smiling face with hearts	emoji face affection
+😍	smiling face with heart-eyes	emoji face affection
+🤩	star-struck	emoji face affection
+😘	face blowing a kiss	emoji face affection
+😗	kissing face	emoji face affection
+☺️	smiling face	emoji face affection
+😚	kissing face with closed eyes	emoji face affection
+😙	kissing face with smiling eyes	emoji face affection
+🥲	smiling face with tear	emoji face affection
+😋	face savoring food	emoji face tongue
+😛	face with tongue	emoji face tongue
+😜	winking face with tongue	emoji face tongue
+🤪	zany face	emoji face tongue
+😝	squinting face with tongue	emoji face tongue
+🤑	money-mouth face	emoji face tongue
+🤗	smiling face with open hands	emoji face hand
+🤭	face with hand over mouth	emoji face hand
+🫢	face with open eyes and hand over mouth	emoji face hand
+🫣	face with peeking eye	emoji face hand
+🤫	shushing face	emoji face hand
+🤔	thinking face	emoji face hand
+🫡	saluting face	emoji face hand
+🤐	zipper-mouth face	emoji face neutral skeptical
+🤨	face with raised eyebrow	emoji face neutral skeptical
+😐	neutral face	emoji face neutral skeptical
+😑	expressionless face	emoji face neutral skeptical
+😶	face without mouth	emoji face neutral skeptical
+🫥	dotted line face	emoji face neutral skeptical
+😶‍🌫️	face in clouds	emoji face neutral skeptical
+😏	smirking face	emoji face neutral skeptical
+😒	unamused face	emoji face neutral skeptical
+🙄	face with rolling eyes	emoji face neutral skeptical
+😬	grimacing face	emoji face neutral skeptical
+😮‍💨	face exhaling	emoji face neutral skeptical
+🤥	lying face	emoji face neutral skeptical
+🫨	shaking face	emoji face neutral skeptical
+🙂‍↔️	head shaking horizontally	emoji face neutral skeptical
+🙂‍↕️	head shaking vertically	emoji face neutral skeptical
+😌	relieved face	emoji face sleepy
+😔	pensive face	emoji face sleepy
+😪	sleepy face	emoji face sleepy
+🤤	drooling face	emoji face sleepy
+😴	sleeping face	emoji face sleepy
+😷	face with medical mask	emoji face unwell
+🤒	face with thermometer	emoji face unwell
+🤕	face with head-bandage	emoji face unwell
+🤢	nauseated face	emoji face unwell
+🤮	face vomiting	emoji face unwell
+🤧	sneezing face	emoji face unwell
+🥵	hot face	emoji face unwell
+🥶	cold face	emoji face unwell
+🥴	woozy face	emoji face unwell
+😵	face with crossed-out eyes	emoji face unwell
+😵‍💫	face with spiral eyes	emoji face unwell
+🤯	exploding head	emoji face unwell
+🤠	cowboy hat face	emoji face hat
+🥳	partying face	emoji face hat
+🥸	disguised face	emoji face hat
+😎	smiling face with sunglasses	emoji face glasses
+🤓	nerd face	emoji face glasses
+🧐	face with monocle	emoji face glasses
+😕	confused face	emoji face concerned
+🫤	face with diagonal mouth	emoji face concerned
+😟	worried face	emoji face concerned
+🙁	slightly frowning face	emoji face concerned
+☹️	frowning face	emoji face concerned
+😮	face with open mouth	emoji face concerned
+😯	hushed face	emoji face concerned
+😲	astonished face	emoji face concerned
+😳	flushed face	emoji face concerned
+🥺	pleading face	emoji face concerned
+🥹	face holding back tears	emoji face concerned
+😦	frowning face with open mouth	emoji face concerned
+😧	anguished face	emoji face concerned
+😨	fearful face	emoji face concerned
+😰	anxious face with sweat	emoji face concerned
+😥	sad but relieved face	emoji face concerned
+😢	crying face	emoji face concerned
+😭	loudly crying face	emoji face concerned
+😱	face screaming in fear	emoji face concerned
+😖	confounded face	emoji face concerned
+😣	persevering face	emoji face concerned
+😞	disappointed face	emoji face concerned
+😓	downcast face with sweat	emoji face concerned
+😩	weary face	emoji face concerned
+😫	tired face	emoji face concerned
+🥱	yawning face	emoji face concerned
+😤	face with steam from nose	emoji face negative
+😡	enraged face	emoji face negative
+😠	angry face	emoji face negative
+🤬	face with symbols on mouth	emoji face negative
+😈	smiling face with horns	emoji face negative
+👿	angry face with horns	emoji face negative
+💀	skull	emoji face negative
+☠️	skull and crossbones	emoji face negative
+💩	pile of poo	emoji face costume
+🤡	clown face	emoji face costume
+👹	ogre	emoji face costume
+👺	goblin	emoji face costume
+👻	ghost	emoji face costume
+👽	alien	emoji face costume
+👾	alien monster	emoji face costume
+🤖	robot	emoji face costume
+😺	grinning cat	emoji cat face
+😸	grinning cat with smiling eyes	emoji cat face
+😹	cat with tears of joy	emoji cat face
+😻	smiling cat with heart-eyes	emoji cat face
+😼	cat with wry smile	emoji cat face
+😽	kissing cat	emoji cat face
+🙀	weary cat	emoji cat face
+😿	crying cat	emoji cat face
+😾	pouting cat	emoji cat face
+🙈	see-no-evil monkey	emoji monkey face
+🙉	hear-no-evil monkey	emoji monkey face
+🙊	speak-no-evil monkey	emoji monkey face
+💌	love letter	emoji heart
+💘	heart with arrow	emoji heart
+💝	heart with ribbon	emoji heart
+💖	sparkling heart	emoji heart
+💗	growing heart	emoji heart
+💓	beating heart	emoji heart
+💞	revolving hearts	emoji heart
+💕	two hearts	emoji heart
+💟	heart decoration	emoji heart
+❣️	heart exclamation	emoji heart
+💔	broken heart	emoji heart
+❤️‍🔥	heart on fire	emoji heart
+❤️‍🩹	mending heart	emoji heart
+❤️	red heart	emoji heart
+🩷	pink heart	emoji heart
+🧡	orange heart	emoji heart
+💛	yellow heart	emoji heart
+💚	green heart	emoji heart
+💙	blue heart	emoji heart
+🩵	light blue heart	emoji heart
+💜	purple heart	emoji heart
+🤎	brown heart	emoji heart
+🖤	black heart	emoji heart
+🩶	grey heart	emoji heart
+🤍	white heart	emoji heart
+💋	kiss mark	emoji emotion
+💯	hundred points	emoji emotion
+💢	anger symbol	emoji emotion
+💥	collision	emoji emotion
+💫	dizzy	emoji emotion
+💦	sweat droplets	emoji emotion
+💨	dashing away	emoji emotion
+🕳️	hole	emoji emotion
+💬	speech balloon	emoji emotion
+👁️‍🗨️	eye in speech bubble	emoji emotion
+🗨️	left speech bubble	emoji emotion
+🗯️	right anger bubble	emoji emotion
+💭	thought balloon	emoji emotion
+💤	ZZZ	emoji emotion
+👋	waving hand	emoji hand fingers open
+🤚	raised back of hand	emoji hand fingers open
+🖐️	hand with fingers splayed	emoji hand fingers open
+✋	raised hand	emoji hand fingers open
+🖖	vulcan salute	emoji hand fingers open
+🫱	rightwards hand	emoji hand fingers open
+🫲	leftwards hand	emoji hand fingers open
+🫳	palm down hand	emoji hand fingers open
+🫴	palm up hand	emoji hand fingers open
+🫷	leftwards pushing hand	emoji hand fingers open
+🫸	rightwards pushing hand	emoji hand fingers open
+👌	OK hand	emoji hand fingers partial
+🤌	pinched fingers	emoji hand fingers partial
+🤏	pinching hand	emoji hand fingers partial
+✌️	victory hand	emoji hand fingers partial
+🤞	crossed fingers	emoji hand fingers partial
+🫰	hand with index finger and thumb crossed	emoji hand fingers partial
+🤟	love-you gesture	emoji hand fingers partial
+🤘	sign of the horns	emoji hand fingers partial
+🤙	call me hand	emoji hand fingers partial
+👈	backhand index pointing left	emoji hand single finger
+👉	backhand index pointing right	emoji hand single finger
+👆	backhand index pointing up	emoji hand single finger
+🖕	middle finger	emoji hand single finger
+👇	backhand index pointing down	emoji hand single finger
+☝️	index pointing up	emoji hand single finger
+🫵	index pointing at the viewer	emoji hand single finger
+👍	thumbs up	emoji hand fingers closed
+👎	thumbs down	emoji hand fingers closed
+✊	raised fist	emoji hand fingers closed
+👊	oncoming fist	emoji hand fingers closed
+🤛	left-facing fist	emoji hand fingers closed
+🤜	right-facing fist	emoji hand fingers closed
+👏	clapping hands	emoji hands
+🙌	raising hands	emoji hands
+🫶	heart hands	emoji hands
+👐	open hands	emoji hands
+🤲	palms up together	emoji hands
+🤝	handshake	emoji hands
+🙏	folded hands	emoji hands
+✍️	writing hand	emoji hand prop
+💅	nail polish	emoji hand prop
+🤳	selfie	emoji hand prop
+💪	flexed biceps	emoji body parts
+🦾	mechanical arm	emoji body parts
+🦿	mechanical leg	emoji body parts
+🦵	leg	emoji body parts
+🦶	foot	emoji body parts
+👂	ear	emoji body parts
+🦻	ear with hearing aid	emoji body parts
+👃	nose	emoji body parts
+🧠	brain	emoji body parts
+🫀	anatomical heart	emoji body parts
+🫁	lungs	emoji body parts
+🦷	tooth	emoji body parts
+🦴	bone	emoji body parts
+👀	eyes	emoji body parts
+👁️	eye	emoji body parts
+👅	tongue	emoji body parts
+👄	mouth	emoji body parts
+🫦	biting lip	emoji body parts
+👶	baby	emoji person
+🧒	child	emoji person
+👦	boy	emoji person
+👧	girl	emoji person
+🧑	person	emoji person
+👱	person: blond hair	emoji person
+👨	man	emoji person
+🧔	person: beard	emoji person
+🧔‍♂️	man: beard	emoji person
+🧔‍♀️	woman: beard	emoji person
+👨‍🦰	man: red hair	emoji person
+👨‍🦱	man: curly hair	emoji person
+👨‍🦳	man: white hair	emoji person
+👨‍🦲	man: bald	emoji person
+👩	woman	emoji person
+👩‍🦰	woman: red hair	emoji person
+🧑‍🦰	person: red hair	emoji person
+👩‍🦱	woman: curly hair	emoji person
+🧑‍🦱	person: curly hair	emoji person
+👩‍🦳	woman: white hair	emoji person
+🧑‍🦳	person: white hair	emoji person
+👩‍🦲	woman: bald	emoji person
+🧑‍🦲	person: bald	emoji person
+👱‍♀️	woman: blond hair	emoji person
+👱‍♂️	man: blond hair	emoji person
+🧓	older person	emoji person
+👴	old man	emoji person
+👵	old woman	emoji person
+🙍	person frowning	emoji person gesture
+🙍‍♂️	man frowning	emoji person gesture
+🙍‍♀️	woman frowning	emoji person gesture
+🙎	person pouting	emoji person gesture
+🙎‍♂️	man pouting	emoji person gesture
+🙎‍♀️	woman pouting	emoji person gesture
+🙅	person gesturing NO	emoji person gesture
+🙅‍♂️	man gesturing NO	emoji person gesture
+🙅‍♀️	woman gesturing NO	emoji person gesture
+🙆	person gesturing OK	emoji person gesture
+🙆‍♂️	man gesturing OK	emoji person gesture
+🙆‍♀️	woman gesturing OK	emoji person gesture
+💁	person tipping hand	emoji person gesture
+💁‍♂️	man tipping hand	emoji person gesture
+💁‍♀️	woman tipping hand	emoji person gesture
+🙋	person raising hand	emoji person gesture
+🙋‍♂️	man raising hand	emoji person gesture
+🙋‍♀️	woman raising hand	emoji person gesture
+🧏	deaf person	emoji person gesture
+🧏‍♂️	deaf man	emoji person gesture
+🧏‍♀️	deaf woman	emoji person gesture
+🙇	person bowing	emoji person gesture
+🙇‍♂️	man bowing	emoji person gesture
+🙇‍♀️	woman bowing	emoji person gesture
+🤦	person facepalming	emoji person gesture
+🤦‍♂️	man facepalming	emoji person gesture
+🤦‍♀️	woman facepalming	emoji person gesture
+🤷	person shrugging	emoji person gesture
+🤷‍♂️	man shrugging	emoji person gesture
+🤷‍♀️	woman shrugging	emoji person gesture
+🧑‍⚕️	health worker	emoji person role
+👨‍⚕️	man health worker	emoji person role
+👩‍⚕️	woman health worker	emoji person role
+🧑‍🎓	student	emoji person role
+👨‍🎓	man student	emoji person role
+👩‍🎓	woman student	emoji person role
+🧑‍🏫	teacher	emoji person role
+👨‍🏫	man teacher	emoji person role
+👩‍🏫	woman teacher	emoji person role
+🧑‍⚖️	judge	emoji person role
+👨‍⚖️	man judge	emoji person role
+👩‍⚖️	woman judge	emoji person role
+🧑‍🌾	farmer	emoji person role
+👨‍🌾	man farmer	emoji person role
+👩‍🌾	woman farmer	emoji person role
+🧑‍🍳	cook	emoji person role
+👨‍🍳	man cook	emoji person role
+👩‍🍳	woman cook	emoji person role
+🧑‍🔧	mechanic	emoji person role
+👨‍🔧	man mechanic	emoji person role
+👩‍🔧	woman mechanic	emoji person role
+🧑‍🏭	factory worker	emoji person role
+👨‍🏭	man factory worker	emoji person role
+👩‍🏭	woman factory worker	emoji person role
+🧑‍💼	office worker	emoji person role
+👨‍💼	man office worker	emoji person role
+👩‍💼	woman office worker	emoji person role
+🧑‍🔬	scientist	emoji person role
+👨‍🔬	man scientist	emoji person role
+👩‍🔬	woman scientist	emoji person role
+🧑‍💻	technologist	emoji person role
+👨‍💻	man technologist	emoji person role
+👩‍💻	woman technologist	emoji person role
+🧑‍🎤	singer	emoji person role
+👨‍🎤	man singer	emoji person role
+👩‍🎤	woman singer	emoji person role
+🧑‍🎨	artist	emoji person role
+👨‍🎨	man artist	emoji person role
+👩‍🎨	woman artist	emoji person role
+🧑‍✈️	pilot	emoji person role
+👨‍✈️	man pilot	emoji person role
+👩‍✈️	woman pilot	emoji person role
+🧑‍🚀	astronaut	emoji person role
+👨‍🚀	man astronaut	emoji person role
+👩‍🚀	woman astronaut	emoji person role
+🧑‍🚒	firefighter	emoji person role
+👨‍🚒	man firefighter	emoji person role
+👩‍🚒	woman firefighter	emoji person role
+👮	police officer	emoji person role
+👮‍♂️	man police officer	emoji person role
+👮‍♀️	woman police officer	emoji person role
+🕵️	detective	emoji person role
+🕵️‍♂️	man detective	emoji person role
+🕵️‍♀️	woman detective	emoji person role
+💂	guard	emoji person role
+💂‍♂️	man guard	emoji person role
+💂‍♀️	woman guard	emoji person role
+🥷	ninja	emoji person role
+👷	construction worker	emoji person role
+👷‍♂️	man construction worker	emoji person role
+👷‍♀️	woman construction worker	emoji person role
+🫅	person with crown	emoji person role
+🤴	prince	emoji person role
+👸	princess	emoji person role
+👳	person wearing turban	emoji person role
+👳‍♂️	man wearing turban	emoji person role
+👳‍♀️	woman wearing turban	emoji person role
+👲	person with skullcap	emoji person role
+🧕	woman with headscarf	emoji person role
+🤵	person in tuxedo	emoji person role
+🤵‍♂️	man in tuxedo	emoji person role
+🤵‍♀️	woman in tuxedo	emoji person role
+👰	person with veil	emoji person role
+👰‍♂️	man with veil	emoji person role
+👰‍♀️	woman with veil	emoji person role
+🤰	pregnant woman	emoji person role
+🫃	pregnant man	emoji person role
+🫄	pregnant person	emoji person role
+🤱	breast-feeding	emoji person role
+👩‍🍼	woman feeding baby	emoji person role
+👨‍🍼	man feeding baby	emoji person role
+🧑‍🍼	person feeding baby	emoji person role
+👼	baby angel	emoji person fantasy
+🎅	Santa Claus	emoji person fantasy
+🤶	Mrs. Claus	emoji person fantasy
+🧑‍🎄	Mx Claus	emoji person fantasy
+🦸	superhero	emoji person fantasy
+🦸‍♂️	man superhero	emoji person fantasy
+🦸‍♀️	woman superhero	emoji person fantasy
+🦹	supervillain	emoji person fantasy
+🦹‍♂️	man supervillain	emoji person fantasy
+🦹‍♀️	woman supervillain	emoji person fantasy
+🧙	mage	emoji person fantasy
+🧙‍♂️	man mage	emoji person fantasy
+🧙‍♀️	woman mage	emoji person fantasy
+🧚	fairy	emoji person fantasy
+🧚‍♂️	man fairy	emoji person fantasy
+🧚‍♀️	woman fairy	emoji person fantasy
+🧛	vampire	emoji person fantasy
+🧛‍♂️	man vampire	emoji person fantasy
+🧛‍♀️	woman vampire	emoji person fantasy
+🧜	merperson	emoji person fantasy
+🧜‍♂️	merman	emoji person fantasy
+🧜‍♀️	mermaid	emoji person fantasy
+🧝	elf	emoji person fantasy
+🧝‍♂️	man elf	emoji person fantasy
+🧝‍♀️	woman elf	emoji person fantasy
+🧞	genie	emoji person fantasy
+🧞‍♂️	man genie	emoji person fantasy
+🧞‍♀️	woman genie	emoji person fantasy
+🧟	zombie	emoji person fantasy
+🧟‍♂️	man zombie	emoji person fantasy
+🧟‍♀️	woman zombie	emoji person fantasy
+🧌	troll	emoji person fantasy
+💆	person getting massage	emoji person activity
+💆‍♂️	man getting massage	emoji person activity
+💆‍♀️	woman getting massage	emoji person activity
+💇	person getting haircut	emoji person activity
+💇‍♂️	man getting haircut	emoji person activity
+💇‍♀️	woman getting haircut	emoji person activity
+🚶	person walking	emoji person activity
+🚶‍♂️	man walking	emoji person activity
+🚶‍♀️	woman walking	emoji person activity
+🚶‍➡️	person walking facing right	emoji person activity
+🚶‍♀️‍➡️	woman walking facing right	emoji person activity
+🚶‍♂️‍➡️	man walking facing right	emoji person activity
+🧍	person standing	emoji person activity
+🧍‍♂️	man standing	emoji person activity
+🧍‍♀️	woman standing	emoji person activity
+🧎	person kneeling	emoji person activity
+🧎‍♂️	man kneeling	emoji person activity
+🧎‍♀️	woman kneeling	emoji person activity
+🧎‍➡️	person kneeling facing right	emoji person activity
+🧎‍♀️‍➡️	woman kneeling facing right	emoji person activity
+🧎‍♂️‍➡️	man kneeling facing right	emoji person activity
+🧑‍🦯	person with white cane	emoji person activity
+🧑‍🦯‍➡️	person with white cane facing right	emoji person activity
+👨‍🦯	man with white cane	emoji person activity
+👨‍🦯‍➡️	man with white cane facing right	emoji person activity
+👩‍🦯	woman with white cane	emoji person activity
+👩‍🦯‍➡️	woman with white cane facing right	emoji person activity
+🧑‍🦼	person in motorized wheelchair	emoji person activity
+🧑‍🦼‍➡️	person in motorized wheelchair facing right	emoji person activity
+👨‍🦼	man in motorized wheelchair	emoji person activity
+👨‍🦼‍➡️	man in motorized wheelchair facing right	emoji person activity
+👩‍🦼	woman in motorized wheelchair	emoji person activity
+👩‍🦼‍➡️	woman in motorized wheelchair facing right	emoji person activity
+🧑‍🦽	person in manual wheelchair	emoji person activity
+🧑‍🦽‍➡️	person in manual wheelchair facing right	emoji person activity
+👨‍🦽	man in manual wheelchair	emoji person activity
+👨‍🦽‍➡️	man in manual wheelchair facing right	emoji person activity
+👩‍🦽	woman in manual wheelchair	emoji person activity
+👩‍🦽‍➡️	woman in manual wheelchair facing right	emoji person activity
+🏃	person running	emoji person activity
+🏃‍♂️	man running	emoji person activity
+🏃‍♀️	woman running	emoji person activity
+🏃‍➡️	person running facing right	emoji person activity
+🏃‍♀️‍➡️	woman running facing right	emoji person activity
+🏃‍♂️‍➡️	man running facing right	emoji person activity
+💃	woman dancing	emoji person activity
+🕺	man dancing	emoji person activity
+🕴️	person in suit levitating	emoji person activity
+👯	people with bunny ears	emoji person activity
+👯‍♂️	men with bunny ears	emoji person activity
+👯‍♀️	women with bunny ears	emoji person activity
+🧖	person in steamy room	emoji person activity
+🧖‍♂️	man in steamy room	emoji person activity
+🧖‍♀️	woman in steamy room	emoji person activity
+🧗	person climbing	emoji person activity
+🧗‍♂️	man climbing	emoji person activity
+🧗‍♀️	woman climbing	emoji person activity
+🤺	person fencing	emoji person sport
+🏇	horse racing	emoji person sport
+⛷️	skier	emoji person sport
+🏂	snowboarder	emoji person sport
+🏌️	person golfing	emoji person sport
+🏌️‍♂️	man golfing	emoji person sport
+🏌️‍♀️	woman golfing	emoji person sport
+🏄	person surfing	emoji person sport
+🏄‍♂️	man surfing	emoji person sport
+🏄‍♀️	woman surfing	emoji person sport
+🚣	person rowing boat	emoji person sport
+🚣‍♂️	man rowing boat	emoji person sport
+🚣‍♀️	woman rowing boat	emoji person sport
+🏊	person swimming	emoji person sport
+🏊‍♂️	man swimming	emoji person sport
+🏊‍♀️	woman swimming	emoji person sport
+⛹️	person bouncing ball	emoji person sport
+⛹️‍♂️	man bouncing ball	emoji person sport
+⛹️‍♀️	woman bouncing ball	emoji person sport
+🏋️	person lifting weights	emoji person sport
+🏋️‍♂️	man lifting weights	emoji person sport
+🏋️‍♀️	woman lifting weights	emoji person sport
+🚴	person biking	emoji person sport
+🚴‍♂️	man biking	emoji person sport
+🚴‍♀️	woman biking	emoji person sport
+🚵	person mountain biking	emoji person sport
+🚵‍♂️	man mountain biking	emoji person sport
+🚵‍♀️	woman mountain biking	emoji person sport
+🤸	person cartwheeling	emoji person sport
+🤸‍♂️	man cartwheeling	emoji person sport
+🤸‍♀️	woman cartwheeling	emoji person sport
+🤼	people wrestling	emoji person sport
+🤼‍♂️	men wrestling	emoji person sport
+🤼‍♀️	women wrestling	emoji person sport
+🤽	person playing water polo	emoji person sport
+🤽‍♂️	man playing water polo	emoji person sport
+🤽‍♀️	woman playing water polo	emoji person sport
+🤾	person playing handball	emoji person sport
+🤾‍♂️	man playing handball	emoji person sport
+🤾‍♀️	woman playing handball	emoji person sport
+🤹	person juggling	emoji person sport
+🤹‍♂️	man juggling	emoji person sport
+🤹‍♀️	woman juggling	emoji person sport
+🧘	person in lotus position	emoji person resting
+🧘‍♂️	man in lotus position	emoji person resting
+🧘‍♀️	woman in lotus position	emoji person resting
+🛀	person taking bath	emoji person resting
+🛌	person in bed	emoji person resting
+🧑‍🤝‍🧑	people holding hands	emoji family
+👭	women holding hands	emoji family
+👫	woman and man holding hands	emoji family
+👬	men holding hands	emoji family
+💏	kiss	emoji family
+👩‍❤️‍💋‍👨	kiss: woman, man	emoji family
+👨‍❤️‍💋‍👨	kiss: man, man	emoji family
+👩‍❤️‍💋‍👩	kiss: woman, woman	emoji family
+💑	couple with heart	emoji family
+👩‍❤️‍👨	couple with heart: woman, man	emoji family
+👨‍❤️‍👨	couple with heart: man, man	emoji family
+👩‍❤️‍👩	couple with heart: woman, woman	emoji family
+👨‍👩‍👦	family: man, woman, boy	emoji family
+👨‍👩‍👧	family: man, woman, girl	emoji family
+👨‍👩‍👧‍👦	family: man, woman, girl, boy	emoji family
+👨‍👩‍👦‍👦	family: man, woman, boy, boy	emoji family
+👨‍👩‍👧‍👧	family: man, woman, girl, girl	emoji family
+👨‍👨‍👦	family: man, man, boy	emoji family
+👨‍👨‍👧	family: man, man, girl	emoji family
+👨‍👨‍👧‍👦	family: man, man, girl, boy	emoji family
+👨‍👨‍👦‍👦	family: man, man, boy, boy	emoji family
+👨‍👨‍👧‍👧	family: man, man, girl, girl	emoji family
+👩‍👩‍👦	family: woman, woman, boy	emoji family
+👩‍👩‍👧	family: woman, woman, girl	emoji family
+👩‍👩‍👧‍👦	family: woman, woman, girl, boy	emoji family
+👩‍👩‍👦‍👦	family: woman, woman, boy, boy	emoji family
+👩‍👩‍👧‍👧	family: woman, woman, girl, girl	emoji family
+👨‍👦	family: man, boy	emoji family
+👨‍👦‍👦	family: man, boy, boy	emoji family
+👨‍👧	family: man, girl	emoji family
+👨‍👧‍👦	family: man, girl, boy	emoji family
+👨‍👧‍👧	family: man, girl, girl	emoji family
+👩‍👦	family: woman, boy	emoji family
+👩‍👦‍👦	family: woman, boy, boy	emoji family
+👩‍👧	family: woman, girl	emoji family
+👩‍👧‍👦	family: woman, girl, boy	emoji family
+👩‍👧‍👧	family: woman, girl, girl	emoji family
+🗣️	speaking head	emoji person symbol
+👤	bust in silhouette	emoji person symbol
+👥	busts in silhouette	emoji person symbol
+🫂	people hugging	emoji person symbol
+👪	family	emoji person symbol
+🧑‍🧑‍🧒	family: adult, adult, child	emoji person symbol
+🧑‍🧑‍🧒‍🧒	family: adult, adult, child, child	emoji person symbol
+🧑‍🧒	family: adult, child	emoji person symbol
+🧑‍🧒‍🧒	family: adult, child, child	emoji person symbol
+👣	footprints	emoji person symbol
+🐵	monkey face	emoji animal mammal
+🐒	monkey	emoji animal mammal
+🦍	gorilla	emoji animal mammal
+🦧	orangutan	emoji animal mammal
+🐶	dog face	emoji animal mammal
+🐕	dog	emoji animal mammal
+🦮	guide dog	emoji animal mammal
+🐕‍🦺	service dog	emoji animal mammal
+🐩	poodle	emoji animal mammal
+🐺	wolf	emoji animal mammal
+🦊	fox	emoji animal mammal
+🦝	raccoon	emoji animal mammal
+🐱	cat face	emoji animal mammal
+🐈	cat	emoji animal mammal
+🐈‍⬛	black cat	emoji animal mammal
+🦁	lion	emoji animal mammal
+🐯	tiger face	emoji animal mammal
+🐅	tiger	emoji animal mammal
+🐆	leopard	emoji animal mammal
+🐴	horse face	emoji animal mammal
+🫎	moose	emoji animal mammal
+🫏	donkey	emoji animal mammal
+🐎	horse	emoji animal mammal
+🦄	unicorn	emoji animal mammal
+🦓	zebra	emoji animal mammal
+🦌	deer	emoji animal mammal
+🦬	bison	emoji animal mammal
+🐮	cow face	emoji animal mammal
+🐂	ox	emoji animal mammal
+🐃	water buffalo	emoji animal mammal
+🐄	cow	emoji animal mammal
+🐷	pig face	emoji animal mammal
+🐖	pig	emoji animal mammal
+🐗	boar	emoji animal mammal
+🐽	pig nose	emoji animal mammal
+🐏	ram	emoji animal mammal
+🐑	ewe	emoji animal mammal
+🐐	goat	emoji animal mammal
+🐪	camel	emoji animal mammal
+🐫	two-hump camel	emoji animal mammal
+🦙	llama	emoji animal mammal
+🦒	giraffe	emoji animal mammal
+🐘	elephant	emoji animal mammal
+🦣	mammoth	emoji animal mammal
+🦏	rhinoceros	emoji animal mammal
+🦛	hippopotamus	emoji animal mammal
+🐭	mouse face	emoji animal mammal
+🐁	mouse	emoji animal mammal
+🐀	rat	emoji animal mammal
+🐹	hamster	emoji animal mammal
+🐰	rabbit face	emoji animal mammal
+🐇	rabbit	emoji animal mammal
+🐿️	chipmunk	emoji animal mammal
+🦫	beaver	emoji animal mammal
+🦔	hedgehog	emoji animal mammal
+🦇	bat	emoji animal mammal
+🐻	bear	emoji animal mammal
+🐻‍❄️	polar bear	emoji animal mammal
+🐨	koala	emoji animal mammal
+🐼	panda	emoji animal mammal
+🦥	sloth	emoji animal mammal
+🦦	otter	emoji animal mammal
+🦨	skunk	emoji animal mammal
+🦘	kangaroo	emoji animal mammal
+🦡	badger	emoji animal mammal
+🐾	paw prints	emoji animal mammal
+🦃	turkey	emoji animal bird
+🐔	chicken	emoji animal bird
+🐓	rooster	emoji animal bird
+🐣	hatching chick	emoji animal bird
+🐤	baby chick	emoji animal bird
+🐥	front-facing baby chick	emoji animal bird
+🐦	bird	emoji animal bird
+🐧	penguin	emoji animal bird
+🕊️	dove	emoji animal bird
+🦅	eagle	emoji animal bird
+🦆	duck	emoji animal bird
+🦢	swan	emoji animal bird
+🦉	owl	emoji animal bird
+🦤	dodo	emoji animal bird
+🪶	feather	emoji animal bird
+🦩	flamingo	emoji animal bird
+🦚	peacock	emoji animal bird
+🦜	parrot	emoji animal bird
+🪽	wing	emoji animal bird
+🐦‍⬛	black bird	emoji animal bird
+🪿	goose	emoji animal bird
+🐦‍🔥	phoenix	emoji animal bird
+🐸	frog	emoji animal amphibian
+🐊	crocodile	emoji animal reptile
+🐢	turtle	emoji animal reptile
+🦎	lizard	emoji animal reptile
+🐍	snake	emoji animal reptile
+🐲	dragon face	emoji animal reptile
+🐉	dragon	emoji animal reptile
+🦕	sauropod	emoji animal reptile
+🦖	T-Rex	emoji animal reptile
+🐳	spouting whale	emoji animal marine
+🐋	whale	emoji animal marine
+🐬	dolphin	emoji animal marine
+🦭	seal	emoji animal marine
+🐟	fish	emoji animal marine
+🐠	tropical fish	emoji animal marine
+🐡	blowfish	emoji animal marine
+🦈	shark	emoji animal marine
+🐙	octopus	emoji animal marine
+🐚	spiral shell	emoji animal marine
+🪸	coral	emoji animal marine
+🪼	jellyfish	emoji animal marine
+🦀	crab	emoji animal marine
+🦞	lobster	emoji animal marine
+🦐	shrimp	emoji animal marine
+🦑	squid	emoji animal marine
+🦪	oyster	emoji animal marine
+🐌	snail	emoji animal bug
+🦋	butterfly	emoji animal bug
+🐛	bug	emoji animal bug
+🐜	ant	emoji animal bug
+🐝	honeybee	emoji animal bug
+🪲	beetle	emoji animal bug
+🐞	lady beetle	emoji animal bug
+🦗	cricket	emoji animal bug
+🪳	cockroach	emoji animal bug
+🕷️	spider	emoji animal bug
+🕸️	spider web	emoji animal bug
+🦂	scorpion	emoji animal bug
+🦟	mosquito	emoji animal bug
+🪰	fly	emoji animal bug
+🪱	worm	emoji animal bug
+🦠	microbe	emoji animal bug
+💐	bouquet	emoji plant flower
+🌸	cherry blossom	emoji plant flower
+💮	white flower	emoji plant flower
+🪷	lotus	emoji plant flower
+🏵️	rosette	emoji plant flower
+🌹	rose	emoji plant flower
+🥀	wilted flower	emoji plant flower
+🌺	hibiscus	emoji plant flower
+🌻	sunflower	emoji plant flower
+🌼	blossom	emoji plant flower
+🌷	tulip	emoji plant flower
+🪻	hyacinth	emoji plant flower
+🌱	seedling	emoji plant other
+🪴	potted plant	emoji plant other
+🌲	evergreen tree	emoji plant other
+🌳	deciduous tree	emoji plant other
+🌴	palm tree	emoji plant other
+🌵	cactus	emoji plant other
+🌾	sheaf of rice	emoji plant other
+🌿	herb	emoji plant other
+☘️	shamrock	emoji plant other
+🍀	four leaf clover	emoji plant other
+🍁	maple leaf	emoji plant other
+🍂	fallen leaf	emoji plant other
+🍃	leaf fluttering in wind	emoji plant other
+🪹	empty nest	emoji plant other
+🪺	nest with eggs	emoji plant other
+🍄	mushroom	emoji plant other
+🍇	grapes	emoji food fruit
+🍈	melon	emoji food fruit
+🍉	watermelon	emoji food fruit
+🍊	tangerine	emoji food fruit
+🍋	lemon	emoji food fruit
+🍋‍🟩	lime	emoji food fruit
+🍌	banana	emoji food fruit
+🍍	pineapple	emoji food fruit
+🥭	mango	emoji food fruit
+🍎	red apple	emoji food fruit
+🍏	green apple	emoji food fruit
+🍐	pear	emoji food fruit
+🍑	peach	emoji food fruit
+🍒	cherries	emoji food fruit
+🍓	strawberry	emoji food fruit
+🫐	blueberries	emoji food fruit
+🥝	kiwi fruit	emoji food fruit
+🍅	tomato	emoji food fruit
+🫒	olive	emoji food fruit
+🥥	coconut	emoji food fruit
+🥑	avocado	emoji food vegetable
+🍆	eggplant	emoji food vegetable
+🥔	potato	emoji food vegetable
+🥕	carrot	emoji food vegetable
+🌽	ear of corn	emoji food vegetable
+🌶️	hot pepper	emoji food vegetable
+🫑	bell pepper	emoji food vegetable
+🥒	cucumber	emoji food vegetable
+🥬	leafy green	emoji food vegetable
+🥦	broccoli	emoji food vegetable
+🧄	garlic	emoji food vegetable
+🧅	onion	emoji food vegetable
+🥜	peanuts	emoji food vegetable
+🫘	beans	emoji food vegetable
+🌰	chestnut	emoji food vegetable
+🫚	ginger root	emoji food vegetable
+🫛	pea pod	emoji food vegetable
+🍄‍🟫	brown mushroom	emoji food vegetable
+🍞	bread	emoji food prepared
+🥐	croissant	emoji food prepared
+🥖	baguette bread	emoji food prepared
+🫓	flatbread	emoji food prepared
+🥨	pretzel	emoji food prepared
+🥯	bagel	emoji food prepared
+🥞	pancakes	emoji food prepared
+🧇	waffle	emoji food prepared
+🧀	cheese wedge	emoji food prepared
+🍖	meat on bone	emoji food prepared
+🍗	poultry leg	emoji food prepared
+🥩	cut of meat	emoji food prepared
+🥓	bacon	emoji food prepared
+🍔	hamburger	emoji food prepared
+🍟	french fries	emoji food prepared
+🍕	pizza	emoji food prepared
+🌭	hot dog	emoji food prepared
+🥪	sandwich	emoji food prepared
+🌮	taco	emoji food prepared
+🌯	burrito	emoji food prepared
+🫔	tamale	emoji food prepared
+🥙	stuffed flatbread	emoji food prepared
+🧆	falafel	emoji food prepared
+🥚	egg	emoji food prepared
+🍳	cooking	emoji food prepared
+🥘	shallow pan of food	emoji food prepared
+🍲	pot of food	emoji food prepared
+🫕	fondue	emoji food prepared
+🥣	bowl with spoon	emoji food prepared
+🥗	green salad	emoji food prepared
+🍿	popcorn	emoji food prepared
+🧈	butter	emoji food prepared
+🧂	salt	emoji food prepared
+🥫	canned food	emoji food prepared
+🍱	bento box	emoji food asian
+🍘	rice cracker	emoji food asian
+🍙	rice ball	emoji food asian
+🍚	cooked rice	emoji food asian
+🍛	curry rice	emoji food asian
+🍜	steaming bowl	emoji food asian
+🍝	spaghetti	emoji food asian
+🍠	roasted sweet potato	emoji food asian
+🍢	oden	emoji food asian
+🍣	sushi	emoji food asian
+🍤	fried shrimp	emoji food asian
+🍥	fish cake with swirl	emoji food asian
+🥮	moon cake	emoji food asian
+🍡	dango	emoji food asian
+🥟	dumpling	emoji food asian
+🥠	fortune cookie	emoji food asian
+🥡	takeout box	emoji food asian
+🍦	soft ice cream	emoji food sweet
+🍧	shaved ice	emoji food sweet
+🍨	ice cream	emoji food sweet
+🍩	doughnut	emoji food sweet
+🍪	cookie	emoji food sweet
+🎂	birthday cake	emoji food sweet
+🍰	shortcake	emoji food sweet
+🧁	cupcake	emoji food sweet
+🥧	pie	emoji food sweet
+🍫	chocolate bar	emoji food sweet
+🍬	candy	emoji food sweet
+🍭	lollipop	emoji food sweet
+🍮	custard	emoji food sweet
+🍯	honey pot	emoji food sweet
+🍼	baby bottle	emoji drink
+🥛	glass of milk	emoji drink
+☕	hot beverage	emoji drink
+🫖	teapot	emoji drink
+🍵	teacup without handle	emoji drink
+🍶	sake	emoji drink
+🍾	bottle with popping cork	emoji drink
+🍷	wine glass	emoji drink
+🍸	cocktail glass	emoji drink
+🍹	tropical drink	emoji drink
+🍺	beer mug	emoji drink
+🍻	clinking beer mugs	emoji drink
+🥂	clinking glasses	emoji drink
+🥃	tumbler glass	emoji drink
+🫗	pouring liquid	emoji drink
+🥤	cup with straw	emoji drink
+🧋	bubble tea	emoji drink
+🧃	beverage box	emoji drink
+🧉	mate	emoji drink
+🧊	ice	emoji drink
+🥢	chopsticks	emoji dishware
+🍽️	fork and knife with plate	emoji dishware
+🍴	fork and knife	emoji dishware
+🥄	spoon	emoji dishware
+🔪	kitchen knife	emoji dishware
+🫙	jar	emoji dishware
+🏺	amphora	emoji dishware
+🌍	globe showing Europe-Africa	emoji place map
+🌎	globe showing Americas	emoji place map
+🌏	globe showing Asia-Australia	emoji place map
+🌐	globe with meridians	emoji place map
+🗺️	world map	emoji place map
+🗾	map of Japan	emoji place map
+🧭	compass	emoji place map
+🏔️	snow-capped mountain	emoji place geographic
+⛰️	mountain	emoji place geographic
+🌋	volcano	emoji place geographic
+🗻	mount fuji	emoji place geographic
+🏕️	camping	emoji place geographic
+🏖️	beach with umbrella	emoji place geographic
+🏜️	desert	emoji place geographic
+🏝️	desert island	emoji place geographic
+🏞️	national park	emoji place geographic
+🏟️	stadium	emoji place building
+🏛️	classical building	emoji place building
+🏗️	building construction	emoji place building
+🧱	brick	emoji place building
+🪨	rock	emoji place building
+🪵	wood	emoji place building
+🛖	hut	emoji place building
+🏘️	houses	emoji place building
+🏚️	derelict house	emoji place building
+🏠	house	emoji place building
+🏡	house with garden	emoji place building
+🏢	office building	emoji place building
+🏣	Japanese post office	emoji place building
+🏤	post office	emoji place building
+🏥	hospital	emoji place building
+🏦	bank	emoji place building
+🏨	hotel	emoji place building
+🏩	love hotel	emoji place building
+🏪	convenience store	emoji place building
+🏫	school	emoji place building
+🏬	department store	emoji place building
+🏭	factory	emoji place building
+🏯	Japanese castle	emoji place building
+🏰	castle	emoji place building
+💒	wedding	emoji place building
+🗼	Tokyo tower	emoji place building
+🗽	Statue of Liberty	emoji place building
+⛪	church	emoji place religious
+🕌	mosque	emoji place religious
+🛕	hindu temple	emoji place religious
+🕍	synagogue	emoji place religious
+⛩️	shinto shrine	emoji place religious
+🕋	kaaba	emoji place religious
+⛲	fountain	emoji place other
+⛺	tent	emoji place other
+🌁	foggy	emoji place other
+🌃	night with stars	emoji place other
+🏙️	cityscape	emoji place other
+🌄	sunrise over mountains	emoji place other
+🌅	sunrise	emoji place other
+🌆	cityscape at dusk	emoji place other
+🌇	sunset	emoji place other
+🌉	bridge at night	emoji place other
+♨️	hot springs	emoji place other
+🎠	carousel horse	emoji place other
+🛝	playground slide	emoji place other
+🎡	ferris wheel	emoji place other
+🎢	roller coaster	emoji place other
+💈	barber pole	emoji place other
+🎪	circus tent	emoji place other
+🚂	locomotive	emoji transport ground
+🚃	railway car	emoji transport ground
+🚄	high-speed train	emoji transport ground
+🚅	bullet train	emoji transport ground
+🚆	train	emoji transport ground
+🚇	metro	emoji transport ground
+🚈	light rail	emoji transport ground
+🚉	station	emoji transport ground
+🚊	tram	emoji transport ground
+🚝	monorail	emoji transport ground
+🚞	mountain railway	emoji transport ground
+🚋	tram car	emoji transport ground
+🚌	bus	emoji transport ground
+🚍	oncoming bus	emoji transport ground
+🚎	trolleybus	emoji transport ground
+🚐	minibus	emoji transport ground
+🚑	ambulance	emoji transport ground
+🚒	fire engine	emoji transport ground
+🚓	police car	emoji transport ground
+🚔	oncoming police car	emoji transport ground
+🚕	taxi	emoji transport ground
+🚖	oncoming taxi	emoji transport ground
+🚗	automobile	emoji transport ground
+🚘	oncoming automobile	emoji transport ground
+🚙	sport utility vehicle	emoji transport ground
+🛻	pickup truck	emoji transport ground
+🚚	delivery truck	emoji transport ground
+🚛	articulated lorry	emoji transport ground
+🚜	tractor	emoji transport ground
+🏎️	racing car	emoji transport ground
+🏍️	motorcycle	emoji transport ground
+🛵	motor scooter	emoji transport ground
+🦽	manual wheelchair	emoji transport ground
+🦼	motorized wheelchair	emoji transport ground
+🛺	auto rickshaw	emoji transport ground
+🚲	bicycle	emoji transport ground
+🛴	kick scooter	emoji transport ground
+🛹	skateboard	emoji transport ground
+🛼	roller skate	emoji transport ground
+🚏	bus stop	emoji transport ground
+🛣️	motorway	emoji transport ground
+🛤️	railway track	emoji transport ground
+🛢️	oil drum	emoji transport ground
+⛽	fuel pump	emoji transport ground
+🛞	wheel	emoji transport ground
+🚨	police car light	emoji transport ground
+🚥	horizontal traffic light	emoji transport ground
+🚦	vertical traffic light	emoji transport ground
+🛑	stop sign	emoji transport ground
+🚧	construction	emoji transport ground
+⚓	anchor	emoji transport water
+🛟	ring buoy	emoji transport water
+⛵	sailboat	emoji transport water
+🛶	canoe	emoji transport water
+🚤	speedboat	emoji transport water
+🛳️	passenger ship	emoji transport water
+⛴️	ferry	emoji transport water
+🛥️	motor boat	emoji transport water
+🚢	ship	emoji transport water
+✈️	airplane	emoji transport air
+🛩️	small airplane	emoji transport air
+🛫	airplane departure	emoji transport air
+🛬	airplane arrival	emoji transport air
+🪂	parachute	emoji transport air
+💺	seat	emoji transport air
+🚁	helicopter	emoji transport air
+🚟	suspension railway	emoji transport air
+🚠	mountain cableway	emoji transport air
+🚡	aerial tramway	emoji transport air
+🛰️	satellite	emoji transport air
+🚀	rocket	emoji transport air
+🛸	flying saucer	emoji transport air
+🛎️	bellhop bell	emoji hotel
+🧳	luggage	emoji hotel
+⌛	hourglass done	emoji time
+⏳	hourglass not done	emoji time
+⌚	watch	emoji time
+⏰	alarm clock	emoji time
+⏱️	stopwatch	emoji time
+⏲️	timer clock	emoji time
+🕰️	mantelpiece clock	emoji time
+🕛	twelve o’clock	emoji time
+🕧	twelve-thirty	emoji time
+🕐	one o’clock	emoji time
+🕜	one-thirty	emoji time
+🕑	two o’clock	emoji time
+🕝	two-thirty	emoji time
+🕒	three o’clock	emoji time
+🕞	three-thirty	emoji time
+🕓	four o’clock	emoji time
+🕟	four-thirty	emoji time
+🕔	five o’clock	emoji time
+🕠	five-thirty	emoji time
+🕕	six o’clock	emoji time
+🕡	six-thirty	emoji time
+🕖	seven o’clock	emoji time
+🕢	seven-thirty	emoji time
+🕗	eight o’clock	emoji time
+🕣	eight-thirty	emoji time
+🕘	nine o’clock	emoji time
+🕤	nine-thirty	emoji time
+🕙	ten o’clock	emoji time
+🕥	ten-thirty	emoji time
+🕚	eleven o’clock	emoji time
+🕦	eleven-thirty	emoji time
+🌑	new moon	emoji sky & weather
+🌒	waxing crescent moon	emoji sky & weather
+🌓	first quarter moon	emoji sky & weather
+🌔	waxing gibbous moon	emoji sky & weather
+🌕	full moon	emoji sky & weather
+🌖	waning gibbous moon	emoji sky & weather
+🌗	last quarter moon	emoji sky & weather
+🌘	waning crescent moon	emoji sky & weather
+🌙	crescent moon	emoji sky & weather
+🌚	new moon face	emoji sky & weather
+🌛	first quarter moon face	emoji sky & weather
+🌜	last quarter moon face	emoji sky & weather
+🌡️	thermometer	emoji sky & weather
+☀️	sun	emoji sky & weather
+🌝	full moon face	emoji sky & weather
+🌞	sun with face	emoji sky & weather
+🪐	ringed planet	emoji sky & weather
+⭐	star	emoji sky & weather
+🌟	glowing star	emoji sky & weather
+🌠	shooting star	emoji sky & weather
+🌌	milky way	emoji sky & weather
+☁️	cloud	emoji sky & weather
+⛅	sun behind cloud	emoji sky & weather
+⛈️	cloud with lightning and rain	emoji sky & weather
+🌤️	sun behind small cloud	emoji sky & weather
+🌥️	sun behind large cloud	emoji sky & weather
+🌦️	sun behind rain cloud	emoji sky & weather
+🌧️	cloud with rain	emoji sky & weather
+🌨️	cloud with snow	emoji sky & weather
+🌩️	cloud with lightning	emoji sky & weather
+🌪️	tornado	emoji sky & weather
+🌫️	fog	emoji sky & weather
+🌬️	wind face	emoji sky & weather
+🌀	cyclone	emoji sky & weather
+🌈	rainbow	emoji sky & weather
+🌂	closed umbrella	emoji sky & weather
+☂️	umbrella	emoji sky & weather
+☔	umbrella with rain drops	emoji sky & weather
+⛱️	umbrella on ground	emoji sky & weather
+⚡	high voltage	emoji sky & weather
+❄️	snowflake	emoji sky & weather
+☃️	snowman	emoji sky & weather
+⛄	snowman without snow	emoji sky & weather
+☄️	comet	emoji sky & weather
+🔥	fire	emoji sky & weather
+💧	droplet	emoji sky & weather
+🌊	water wave	emoji sky & weather
+🎃	jack-o-lantern	emoji event
+🎄	Christmas tree	emoji event
+🎆	fireworks	emoji event
+🎇	sparkler	emoji event
+🧨	firecracker	emoji event
+✨	sparkles	emoji event
+🎈	balloon	emoji event
+🎉	party popper	emoji event
+🎊	confetti ball	emoji event
+🎋	tanabata tree	emoji event
+🎍	pine decoration	emoji event
+🎎	Japanese dolls	emoji event
+🎏	carp streamer	emoji event
+🎐	wind chime	emoji event
+🎑	moon viewing ceremony	emoji event
+🧧	red envelope	emoji event
+🎀	ribbon	emoji event
+🎁	wrapped gift	emoji event
+🎗️	reminder ribbon	emoji event
+🎟️	admission tickets	emoji event
+🎫	ticket	emoji event
+🎖️	military medal	emoji award medal
+🏆	trophy	emoji award medal
+🏅	sports medal	emoji award medal
+🥇	1st place medal	emoji award medal
+🥈	2nd place medal	emoji award medal
+🥉	3rd place medal	emoji award medal
+⚽	soccer ball	emoji sport
+⚾	baseball	emoji sport
+🥎	softball	emoji sport
+🏀	basketball	emoji sport
+🏐	volleyball	emoji sport
+🏈	american football	emoji sport
+🏉	rugby football	emoji sport
+🎾	tennis	emoji sport
+🥏	flying disc	emoji sport
+🎳	bowling	emoji sport
+🏏	cricket game	emoji sport
+🏑	field hockey	emoji sport
+🏒	ice hockey	emoji sport
+🥍	lacrosse	emoji sport
+🏓	ping pong	emoji sport
+🏸	badminton	emoji sport
+🥊	boxing glove	emoji sport
+🥋	martial arts uniform	emoji sport
+🥅	goal net	emoji sport
+⛳	flag in hole	emoji sport
+⛸️	ice skate	emoji sport
+🎣	fishing pole	emoji sport
+🤿	diving mask	emoji sport
+🎽	running shirt	emoji sport
+🎿	skis	emoji sport
+🛷	sled	emoji sport
+🥌	curling stone	emoji sport
+🎯	bullseye	emoji game
+🪀	yo-yo	emoji game
+🪁	kite	emoji game
+🔫	water pistol	emoji game
+🎱	pool 8 ball	emoji game
+🔮	crystal ball	emoji game
+🪄	magic wand	emoji game
+🎮	video game	emoji game
+🕹️	joystick	emoji game
+🎰	slot machine	emoji game
+🎲	game die	emoji game
+🧩	puzzle piece	emoji game
+🧸	teddy bear	emoji game
+🪅	piñata	emoji game
+🪩	mirror ball	emoji game
+🪆	nesting dolls	emoji game
+♠️	spade suit	emoji game
+♥️	heart suit	emoji game
+♦️	diamond suit	emoji game
+♣️	club suit	emoji game
+♟️	chess pawn	emoji game
+🃏	joker	emoji game
+🀄	mahjong red dragon	emoji game
+🎴	flower playing cards	emoji game
+🎭	performing arts	emoji arts & crafts
+🖼️	framed picture	emoji arts & crafts
+🎨	artist palette	emoji arts & crafts
+🧵	thread	emoji arts & crafts
+🪡	sewing needle	emoji arts & crafts
+🧶	yarn	emoji arts & crafts
+🪢	knot	emoji arts & crafts
+👓	glasses	emoji clothing
+🕶️	sunglasses	emoji clothing
+🥽	goggles	emoji clothing
+🥼	lab coat	emoji clothing
+🦺	safety vest	emoji clothing
+👔	necktie	emoji clothing
+👕	t-shirt	emoji clothing
+👖	jeans	emoji clothing
+🧣	scarf	emoji clothing
+🧤	gloves	emoji clothing
+🧥	coat	emoji clothing
+🧦	socks	emoji clothing
+👗	dress	emoji clothing
+👘	kimono	emoji clothing
+🥻	sari	emoji clothing
+🩱	one-piece swimsuit	emoji clothing
+🩲	briefs	emoji clothing
+🩳	shorts	emoji clothing
+👙	bikini	emoji clothing
+👚	woman’s clothes	emoji clothing
+🪭	folding hand fan	emoji clothing
+👛	purse	emoji clothing
+👜	handbag	emoji clothing
+👝	clutch bag	emoji clothing
+🛍️	shopping bags	emoji clothing
+🎒	backpack	emoji clothing
+🩴	thong sandal	emoji clothing
+👞	man’s shoe	emoji clothing
+👟	running shoe	emoji clothing
+🥾	hiking boot	emoji clothing
+🥿	flat shoe	emoji clothing
+👠	high-heeled shoe	emoji clothing
+👡	woman’s sandal	emoji clothing
+🩰	ballet shoes	emoji clothing
+👢	woman’s boot	emoji clothing
+🪮	hair pick	emoji clothing
+👑	crown	emoji clothing
+👒	woman’s hat	emoji clothing
+🎩	top hat	emoji clothing
+🎓	graduation cap	emoji clothing
+🧢	billed cap	emoji clothing
+🪖	military helmet	emoji clothing
+⛑️	rescue worker’s helmet	emoji clothing
+📿	prayer beads	emoji clothing
+💄	lipstick	emoji clothing
+💍	ring	emoji clothing
+💎	gem stone	emoji clothing
+🔇	muted speaker	emoji sound
+🔈	speaker low volume	emoji sound
+🔉	speaker medium volume	emoji sound
+🔊	speaker high volume	emoji sound
+📢	loudspeaker	emoji sound
+📣	megaphone	emoji sound
+📯	postal horn	emoji sound
+🔔	bell	emoji sound
+🔕	bell with slash	emoji sound
+🎼	musical score	emoji music
+🎵	musical note	emoji music
+🎶	musical notes	emoji music
+🎙️	studio microphone	emoji music
+🎚️	level slider	emoji music
+🎛️	control knobs	emoji music
+🎤	microphone	emoji music
+🎧	headphone	emoji music
+📻	radio	emoji music
+🎷	saxophone	emoji musical instrument
+🎺	trumpet	emoji musical instrument
+🪗	accordion	emoji musical instrument
+🎸	guitar	emoji musical instrument
+🎹	musical keyboard	emoji musical instrument
+🎻	violin	emoji musical instrument
+🪕	banjo	emoji musical instrument
+🥁	drum	emoji musical instrument
+🪘	long drum	emoji musical instrument
+🪇	maracas	emoji musical instrument
+🪈	flute	emoji musical instrument
+📱	mobile phone	emoji phone
+📲	mobile phone with arrow	emoji phone
+☎️	telephone	emoji phone
+📞	telephone receiver	emoji phone
+📟	pager	emoji phone
+📠	fax machine	emoji phone
+🔋	battery	emoji computer
+🪫	low battery	emoji computer
+🔌	electric plug	emoji computer
+💻	laptop	emoji computer
+🖥️	desktop computer	emoji computer
+🖨️	printer	emoji computer
+⌨️	keyboard	emoji computer
+🖱️	computer mouse	emoji computer
+🖲️	trackball	emoji computer
+💽	computer disk	emoji computer
+💾	floppy disk	emoji computer
+💿	optical disk	emoji computer
+📀	dvd	emoji computer
+🧮	abacus	emoji computer
+🎥	movie camera	emoji light & video
+🎞️	film frames	emoji light & video
+📽️	film projector	emoji light & video
+🎬	clapper board	emoji light & video
+📺	television	emoji light & video
+📷	camera	emoji light & video
+📸	camera with flash	emoji light & video
+📹	video camera	emoji light & video
+📼	videocassette	emoji light & video
+🔍	magnifying glass tilted left	emoji light & video
+🔎	magnifying glass tilted right	emoji light & video
+🕯️	candle	emoji light & video
+💡	light bulb	emoji light & video
+🔦	flashlight	emoji light & video
+🏮	red paper lantern	emoji light & video
+🪔	diya lamp	emoji light & video
+📔	notebook with decorative cover	emoji book paper
+📕	closed book	emoji book paper
+📖	open book	emoji book paper
+📗	green book	emoji book paper
+📘	blue book	emoji book paper
+📙	orange book	emoji book paper
+📚	books	emoji book paper
+📓	notebook	emoji book paper
+📒	ledger	emoji book paper
+📃	page with curl	emoji book paper
+📜	scroll	emoji book paper
+📄	page facing up	emoji book paper
+📰	newspaper	emoji book paper
+🗞️	rolled-up newspaper	emoji book paper
+📑	bookmark tabs	emoji book paper
+🔖	bookmark	emoji book paper
+🏷️	label	emoji book paper
+🪙	coin	emoji money
+💰	money bag	emoji money
+💴	yen banknote	emoji money
+💵	dollar banknote	emoji money
+💶	euro banknote	emoji money
+💷	pound banknote	emoji money
+💸	money with wings	emoji money
+💳	credit card	emoji money
+🧾	receipt	emoji money
+💹	chart increasing with yen	emoji money
+✉️	envelope	emoji mail
+📧	e-mail	emoji mail
+📨	incoming envelope	emoji mail
+📩	envelope with arrow	emoji mail
+📤	outbox tray	emoji mail
+📥	inbox tray	emoji mail
+📦	package	emoji mail
+📫	closed mailbox with raised flag	emoji mail
+📪	closed mailbox with lowered flag	emoji mail
+📬	open mailbox with raised flag	emoji mail
+📭	open mailbox with lowered flag	emoji mail
+📮	postbox	emoji mail
+🗳️	ballot box with ballot	emoji mail
+✏️	pencil	emoji writing
+✒️	black nib	emoji writing
+🖋️	fountain pen	emoji writing
+🖊️	pen	emoji writing
+🖌️	paintbrush	emoji writing
+🖍️	crayon	emoji writing
+📝	memo	emoji writing
+💼	briefcase	emoji office
+📁	file folder	emoji office
+📂	open file folder	emoji office
+🗂️	card index dividers	emoji office
+📅	calendar	emoji office
+📆	tear-off calendar	emoji office
+🗒️	spiral notepad	emoji office
+🗓️	spiral calendar	emoji office
+📇	card index	emoji office
+📈	chart increasing	emoji office
+📉	chart decreasing	emoji office
+📊	bar chart	emoji office
+📋	clipboard	emoji office
+📌	pushpin	emoji office
+📍	round pushpin	emoji office
+📎	paperclip	emoji office
+🖇️	linked paperclips	emoji office
+📏	straight ruler	emoji office
+📐	triangular ruler	emoji office
+✂️	scissors	emoji office
+🗃️	card file box	emoji office
+🗄️	file cabinet	emoji office
+🗑️	wastebasket	emoji office
+🔒	locked	emoji lock
+🔓	unlocked	emoji lock
+🔏	locked with pen	emoji lock
+🔐	locked with key	emoji lock
+🔑	key	emoji lock
+🗝️	old key	emoji lock
+🔨	hammer	emoji tool
+🪓	axe	emoji tool
+⛏️	pick	emoji tool
+⚒️	hammer and pick	emoji tool
+🛠️	hammer and wrench	emoji tool
+🗡️	dagger	emoji tool
+⚔️	crossed swords	emoji tool
+💣	bomb	emoji tool
+🪃	boomerang	emoji tool
+🏹	bow and arrow	emoji tool
+🛡️	shield	emoji tool
+🪚	carpentry saw	emoji tool
+🔧	wrench	emoji tool
+🪛	screwdriver	emoji tool
+🔩	nut and bolt	emoji tool
+⚙️	gear	emoji tool
+🗜️	clamp	emoji tool
+⚖️	balance scale	emoji tool
+🦯	white cane	emoji tool
+🔗	link	emoji tool
+⛓️‍💥	broken chain	emoji tool
+⛓️	chains	emoji tool
+🪝	hook	emoji tool
+🧰	toolbox	emoji tool
+🧲	magnet	emoji tool
+🪜	ladder	emoji tool
+⚗️	alembic	emoji science
+🧪	test tube	emoji science
+🧫	petri dish	emoji science
+🧬	dna	emoji science
+🔬	microscope	emoji science
+🔭	telescope	emoji science
+📡	satellite antenna	emoji science
+💉	syringe	emoji medical
+🩸	drop of blood	emoji medical
+💊	pill	emoji medical
+🩹	adhesive bandage	emoji medical
+🩼	crutch	emoji medical
+🩺	stethoscope	emoji medical
+🩻	x-ray	emoji medical
+🚪	door	emoji household
+🛗	elevator	emoji household
+🪞	mirror	emoji household
+🪟	window	emoji household
+🛏️	bed	emoji household
+🛋️	couch and lamp	emoji household
+🪑	chair	emoji household
+🚽	toilet	emoji household
+🪠	plunger	emoji household
+🚿	shower	emoji household
+🛁	bathtub	emoji household
+🪤	mouse trap	emoji household
+🪒	razor	emoji household
+🧴	lotion bottle	emoji household
+🧷	safety pin	emoji household
+🧹	broom	emoji household
+🧺	basket	emoji household
+🧻	roll of paper	emoji household
+🪣	bucket	emoji household
+🧼	soap	emoji household
+🫧	bubbles	emoji household
+🪥	toothbrush	emoji household
+🧽	sponge	emoji household
+🧯	fire extinguisher	emoji household
+🛒	shopping cart	emoji household
+🚬	cigarette	emoji other object
+⚰️	coffin	emoji other object
+🪦	headstone	emoji other object
+⚱️	funeral urn	emoji other object
+🧿	nazar amulet	emoji other object
+🪬	hamsa	emoji other object
+🗿	moai	emoji other object
+🪧	placard	emoji other object
+🪪	identification card	emoji other object
+🏧	ATM sign	emoji transport sign
+🚮	litter in bin sign	emoji transport sign
+🚰	potable water	emoji transport sign
+♿	wheelchair symbol	emoji transport sign
+🚹	men’s room	emoji transport sign
+🚺	women’s room	emoji transport sign
+🚻	restroom	emoji transport sign
+🚼	baby symbol	emoji transport sign
+🚾	water closet	emoji transport sign
+🛂	passport control	emoji transport sign
+🛃	customs	emoji transport sign
+🛄	baggage claim	emoji transport sign
+🛅	left luggage	emoji transport sign
+⚠️	warning	emoji warning
+🚸	children crossing	emoji warning
+⛔	no entry	emoji warning
+🚫	prohibited	emoji warning
+🚳	no bicycles	emoji warning
+🚭	no smoking	emoji warning
+🚯	no littering	emoji warning
+🚱	non-potable water	emoji warning
+🚷	no pedestrians	emoji warning
+📵	no mobile phones	emoji warning
+🔞	no one under eighteen	emoji warning
+☢️	radioactive	emoji warning
+☣️	biohazard	emoji warning
+⬆️	up arrow	emoji arrow
+↗️	up-right arrow	emoji arrow
+➡️	right arrow	emoji arrow
+↘️	down-right arrow	emoji arrow
+⬇️	down arrow	emoji arrow
+↙️	down-left arrow	emoji arrow
+⬅️	left arrow	emoji arrow
+↖️	up-left arrow	emoji arrow
+↕️	up-down arrow	emoji arrow
+↔️	left-right arrow	emoji arrow
+↩️	right arrow curving left	emoji arrow
+↪️	left arrow curving right	emoji arrow
+⤴️	right arrow curving up	emoji arrow
+⤵️	right arrow curving down	emoji arrow
+🔃	clockwise vertical arrows	emoji arrow
+🔄	counterclockwise arrows button	emoji arrow
+🔙	BACK arrow	emoji arrow
+🔚	END arrow	emoji arrow
+🔛	ON! arrow	emoji arrow
+🔜	SOON arrow	emoji arrow
+🔝	TOP arrow	emoji arrow
+🛐	place of worship	emoji religion
+⚛️	atom symbol	emoji religion
+🕉️	om	emoji religion
+✡️	star of David	emoji religion
+☸️	wheel of dharma	emoji religion
+☯️	yin yang	emoji religion
+✝️	latin cross	emoji religion
+☦️	orthodox cross	emoji religion
+☪️	star and crescent	emoji religion
+☮️	peace symbol	emoji religion
+🕎	menorah	emoji religion
+🔯	dotted six-pointed star	emoji religion
+🪯	khanda	emoji religion
+♈	Aries	emoji zodiac
+♉	Taurus	emoji zodiac
+♊	Gemini	emoji zodiac
+♋	Cancer	emoji zodiac
+♌	Leo	emoji zodiac
+♍	Virgo	emoji zodiac
+♎	Libra	emoji zodiac
+♏	Scorpio	emoji zodiac
+♐	Sagittarius	emoji zodiac
+♑	Capricorn	emoji zodiac
+♒	Aquarius	emoji zodiac
+♓	Pisces	emoji zodiac
+⛎	Ophiuchus	emoji zodiac
+🔀	shuffle tracks button	emoji av symbol
+🔁	repeat button	emoji av symbol
+🔂	repeat single button	emoji av symbol
+▶️	play button	emoji av symbol
+⏩	fast-forward button	emoji av symbol
+⏭️	next track button	emoji av symbol
+⏯️	play or pause button	emoji av symbol
+◀️	reverse button	emoji av symbol
+⏪	fast reverse button	emoji av symbol
+⏮️	last track button	emoji av symbol
+🔼	upwards button	emoji av symbol
+⏫	fast up button	emoji av symbol
+🔽	downwards button	emoji av symbol
+⏬	fast down button	emoji av symbol
+⏸️	pause button	emoji av symbol
+⏹️	stop button	emoji av symbol
+⏺️	record button	emoji av symbol
+⏏️	eject button	emoji av symbol
+🎦	cinema	emoji av symbol
+🔅	dim button	emoji av symbol
+🔆	bright button	emoji av symbol
+📶	antenna bars	emoji av symbol
+🛜	wireless	emoji av symbol
+📳	vibration mode	emoji av symbol
+📴	mobile phone off	emoji av symbol
+♀️	female sign	emoji gender
+♂️	male sign	emoji gender
+⚧️	transgender symbol	emoji gender
+✖️	multiply	emoji math
+➕	plus	emoji math
+➖	minus	emoji math
+➗	divide	emoji math
+🟰	heavy equals sign	emoji math
+♾️	infinity	emoji math
+‼️	double exclamation mark	emoji punctuation
+⁉️	exclamation question mark	emoji punctuation
+❓	red question mark	emoji punctuation
+❔	white question mark	emoji punctuation
+❕	white exclamation mark	emoji punctuation
+❗	red exclamation mark	emoji punctuation
+〰️	wavy dash	emoji punctuation
+💱	currency exchange	emoji currency
+💲	heavy dollar sign	emoji currency
+⚕️	medical symbol	emoji other symbol
+♻️	recycling symbol	emoji other symbol
+⚜️	fleur-de-lis	emoji other symbol
+🔱	trident emblem	emoji other symbol
+📛	name badge	emoji other symbol
+🔰	Japanese symbol for beginner	emoji other symbol
+⭕	hollow red circle	emoji other symbol
+✅	check mark button	emoji other symbol
+☑️	check box with check	emoji other symbol
+✔️	check mark	emoji other symbol
+❌	cross mark	emoji other symbol
+❎	cross mark button	emoji other symbol
+➰	curly loop	emoji other symbol
+➿	double curly loop	emoji other symbol
+〽️	part alternation mark	emoji other symbol
+✳️	eight-spoked asterisk	emoji other symbol
+✴️	eight-pointed star	emoji other symbol
+❇️	sparkle	emoji other symbol
+©️	copyright	emoji other symbol
+®️	registered	emoji other symbol
+™️	trade mark	emoji other symbol
+#️⃣	keycap: #	emoji keycap
+*️⃣	keycap: *	emoji keycap
+0️⃣	keycap: 0	emoji keycap
+1️⃣	keycap: 1	emoji keycap
+2️⃣	keycap: 2	emoji keycap
+3️⃣	keycap: 3	emoji keycap
+4️⃣	keycap: 4	emoji keycap
+5️⃣	keycap: 5	emoji keycap
+6️⃣	keycap: 6	emoji keycap
+7️⃣	keycap: 7	emoji keycap
+8️⃣	keycap: 8	emoji keycap
+9️⃣	keycap: 9	emoji keycap
+🔟	keycap: 10	emoji keycap
+🔠	input latin uppercase	emoji alphanum
+🔡	input latin lowercase	emoji alphanum
+🔢	input numbers	emoji alphanum
+🔣	input symbols	emoji alphanum
+🔤	input latin letters	emoji alphanum
+🅰️	A button (blood type)	emoji alphanum
+🆎	AB button (blood type)	emoji alphanum
+🅱️	B button (blood type)	emoji alphanum
+🆑	CL button	emoji alphanum
+🆒	COOL button	emoji alphanum
+🆓	FREE button	emoji alphanum
+ℹ️	information	emoji alphanum
+🆔	ID button	emoji alphanum
+Ⓜ️	circled M	emoji alphanum
+🆕	NEW button	emoji alphanum
+🆖	NG button	emoji alphanum
+🅾️	O button (blood type)	emoji alphanum
+🆗	OK button	emoji alphanum
+🅿️	P button	emoji alphanum
+🆘	SOS button	emoji alphanum
+🆙	UP! button	emoji alphanum
+🆚	VS button	emoji alphanum
+🈁	Japanese “here” button	emoji alphanum
+🈂️	Japanese “service charge” button	emoji alphanum
+🈷️	Japanese “monthly amount” button	emoji alphanum
+🈶	Japanese “not free of charge” button	emoji alphanum
+🈯	Japanese “reserved” button	emoji alphanum
+🉐	Japanese “bargain” button	emoji alphanum
+🈹	Japanese “discount” button	emoji alphanum
+🈚	Japanese “free of charge” button	emoji alphanum
+🈲	Japanese “prohibited” button	emoji alphanum
+🉑	Japanese “acceptable” button	emoji alphanum
+🈸	Japanese “application” button	emoji alphanum
+🈴	Japanese “passing grade” button	emoji alphanum
+🈳	Japanese “vacancy” button	emoji alphanum
+㊗️	Japanese “congratulations” button	emoji alphanum
+㊙️	Japanese “secret” button	emoji alphanum
+🈺	Japanese “open for business” button	emoji alphanum
+🈵	Japanese “no vacancy” button	emoji alphanum
+🔴	red circle	emoji geometric
+🟠	orange circle	emoji geometric
+🟡	yellow circle	emoji geometric
+🟢	green circle	emoji geometric
+🔵	blue circle	emoji geometric
+🟣	purple circle	emoji geometric
+🟤	brown circle	emoji geometric
+⚫	black circle	emoji geometric
+⚪	white circle	emoji geometric
+🟥	red square	emoji geometric
+🟧	orange square	emoji geometric
+🟨	yellow square	emoji geometric
+🟩	green square	emoji geometric
+🟦	blue square	emoji geometric
+🟪	purple square	emoji geometric
+🟫	brown square	emoji geometric
+⬛	black large square	emoji geometric
+⬜	white large square	emoji geometric
+◼️	black medium square	emoji geometric
+◻️	white medium square	emoji geometric
+◾	black medium-small square	emoji geometric
+◽	white medium-small square	emoji geometric
+▪️	black small square	emoji geometric
+▫️	white small square	emoji geometric
+🔶	large orange diamond	emoji geometric
+🔷	large blue diamond	emoji geometric
+🔸	small orange diamond	emoji geometric
+🔹	small blue diamond	emoji geometric
+🔺	red triangle pointed up	emoji geometric
+🔻	red triangle pointed down	emoji geometric
+💠	diamond with a dot	emoji geometric
+🔘	radio button	emoji geometric
+🔳	white square button	emoji geometric
+🔲	black square button	emoji geometric
+🏁	chequered flag	emoji flag
+🚩	triangular flag	emoji flag
+🎌	crossed flags	emoji flag
+🏴	black flag	emoji flag
+🏳️	white flag	emoji flag
+🏳️‍🌈	rainbow flag	emoji flag
+🏳️‍⚧️	transgender flag	emoji flag
+🏴‍☠️	pirate flag	emoji flag
+🇦🇨	flag: Ascension Island	emoji country flag
+🇦🇩	flag: Andorra	emoji country flag
+🇦🇪	flag: United Arab Emirates	emoji country flag
+🇦🇫	flag: Afghanistan	emoji country flag
+🇦🇬	flag: Antigua & Barbuda	emoji country flag
+🇦🇮	flag: Anguilla	emoji country flag
+🇦🇱	flag: Albania	emoji country flag
+🇦🇲	flag: Armenia	emoji country flag
+🇦🇴	flag: Angola	emoji country flag
+🇦🇶	flag: Antarctica	emoji country flag
+🇦🇷	flag: Argentina	emoji country flag
+🇦🇸	flag: American Samoa	emoji country flag
+🇦🇹	flag: Austria	emoji country flag
+🇦🇺	flag: Australia	emoji country flag
+🇦🇼	flag: Aruba	emoji country flag
+🇦🇽	flag: Åland Islands	emoji country flag
+🇦🇿	flag: Azerbaijan	emoji country flag
+🇧🇦	flag: Bosnia & Herzegovina	emoji country flag
+🇧🇧	flag: Barbados	emoji country flag
+🇧🇩	flag: Bangladesh	emoji country flag
+🇧🇪	flag: Belgium	emoji country flag
+🇧🇫	flag: Burkina Faso	emoji country flag
+🇧🇬	flag: Bulgaria	emoji country flag
+🇧🇭	flag: Bahrain	emoji country flag
+🇧🇮	flag: Burundi	emoji country flag
+🇧🇯	flag: Benin	emoji country flag
+🇧🇱	flag: St. Barthélemy	emoji country flag
+🇧🇲	flag: Bermuda	emoji country flag
+🇧🇳	flag: Brunei	emoji country flag
+🇧🇴	flag: Bolivia	emoji country flag
+🇧🇶	flag: Caribbean Netherlands	emoji country flag
+🇧🇷	flag: Brazil	emoji country flag
+🇧🇸	flag: Bahamas	emoji country flag
+🇧🇹	flag: Bhutan	emoji country flag
+🇧🇻	flag: Bouvet Island	emoji country flag
+🇧🇼	flag: Botswana	emoji country flag
+🇧🇾	flag: Belarus	emoji country flag
+🇧🇿	flag: Belize	emoji country flag
+🇨🇦	flag: Canada	emoji country flag
+🇨🇨	flag: Cocos (Keeling) Islands	emoji country flag
+🇨🇩	flag: Congo - Kinshasa	emoji country flag
+🇨🇫	flag: Central African Republic	emoji country flag
+🇨🇬	flag: Congo - Brazzaville	emoji country flag
+🇨🇭	flag: Switzerland	emoji country flag
+🇨🇮	flag: Côte d’Ivoire	emoji country flag
+🇨🇰	flag: Cook Islands	emoji country flag
+🇨🇱	flag: Chile	emoji country flag
+🇨🇲	flag: Cameroon	emoji country flag
+🇨🇳	flag: China	emoji country flag
+🇨🇴	flag: Colombia	emoji country flag
+🇨🇵	flag: Clipperton Island	emoji country flag
+🇨🇷	flag: Costa Rica	emoji country flag
+🇨🇺	flag: Cuba	emoji country flag
+🇨🇻	flag: Cape Verde	emoji country flag
+🇨🇼	flag: Curaçao	emoji country flag
+🇨🇽	flag: Christmas Island	emoji country flag
+🇨🇾	flag: Cyprus	emoji country flag
+🇨🇿	flag: Czechia	emoji country flag
+🇩🇪	flag: Germany	emoji country flag
+🇩🇬	flag: Diego Garcia	emoji country flag
+🇩🇯	flag: Djibouti	emoji country flag
+🇩🇰	flag: Denmark	emoji country flag
+🇩🇲	flag: Dominica	emoji country flag
+🇩🇴	flag: Dominican Republic	emoji country flag
+🇩🇿	flag: Algeria	emoji country flag
+🇪🇦	flag: Ceuta & Melilla	emoji country flag
+🇪🇨	flag: Ecuador	emoji country flag
+🇪🇪	flag: Estonia	emoji country flag
+🇪🇬	flag: Egypt	emoji country flag
+🇪🇭	flag: Western Sahara	emoji country flag
+🇪🇷	flag: Eritrea	emoji country flag
+🇪🇸	flag: Spain	emoji country flag
+🇪🇹	flag: Ethiopia	emoji country flag
+🇪🇺	flag: European Union	emoji country flag
+🇫🇮	flag: Finland	emoji country flag
+🇫🇯	flag: Fiji	emoji country flag
+🇫🇰	flag: Falkland Islands	emoji country flag
+🇫🇲	flag: Micronesia	emoji country flag
+🇫🇴	flag: Faroe Islands	emoji country flag
+🇫🇷	flag: France	emoji country flag
+🇬🇦	flag: Gabon	emoji country flag
+🇬🇧	flag: United Kingdom	emoji country flag
+🇬🇩	flag: Grenada	emoji country flag
+🇬🇪	flag: Georgia	emoji country flag
+🇬🇫	flag: French Guiana	emoji country flag
+🇬🇬	flag: Guernsey	emoji country flag
+🇬🇭	flag: Ghana	emoji country flag
+🇬🇮	flag: Gibraltar	emoji country flag
+🇬🇱	flag: Greenland	emoji country flag
+🇬🇲	flag: Gambia	emoji country flag
+🇬🇳	flag: Guinea	emoji country flag
+🇬🇵	flag: Guadeloupe	emoji country flag
+🇬🇶	flag: Equatorial Guinea	emoji country flag
+🇬🇷	flag: Greece	emoji country flag
+🇬🇸	flag: South Georgia & South Sandwich Islands	emoji country flag
+🇬🇹	flag: Guatemala	emoji country flag
+🇬🇺	flag: Guam	emoji country flag
+🇬🇼	flag: Guinea-Bissau	emoji country flag
+🇬🇾	flag: Guyana	emoji country flag
+🇭🇰	flag: Hong Kong SAR China	emoji country flag
+🇭🇲	flag: Heard Island & McDonald Islands	emoji country flag
+🇭🇳	flag: Honduras	emoji country flag
+🇭🇷	flag: Croatia	emoji country flag
+🇭🇹	flag: Haiti	emoji country flag
+🇭🇺	flag: Hungary	emoji country flag
+🇮🇨	flag: Canary Islands	emoji country flag
+🇮🇩	flag: Indonesia	emoji country flag
+🇮🇪	flag: Ireland	emoji country flag
+🇮🇱	flag: Israel	emoji country flag
+🇮🇲	flag: Isle of Man	emoji country flag
+🇮🇳	flag: India	emoji country flag
+🇮🇴	flag: British Indian Ocean Territory	emoji country flag
+🇮🇶	flag: Iraq	emoji country flag
+🇮🇷	flag: Iran	emoji country flag
+🇮🇸	flag: Iceland	emoji country flag
+🇮🇹	flag: Italy	emoji country flag
+🇯🇪	flag: Jersey	emoji country flag
+🇯🇲	flag: Jamaica	emoji country flag
+🇯🇴	flag: Jordan	emoji country flag
+🇯🇵	flag: Japan	emoji country flag
+🇰🇪	flag: Kenya	emoji country flag
+🇰🇬	flag: Kyrgyzstan	emoji country flag
+🇰🇭	flag: Cambodia	emoji country flag
+🇰🇮	flag: Kiribati	emoji country flag
+🇰🇲	flag: Comoros	emoji country flag
+🇰🇳	flag: St. Kitts & Nevis	emoji country flag
+🇰🇵	flag: North Korea	emoji country flag
+🇰🇷	flag: South Korea	emoji country flag
+🇰🇼	flag: Kuwait	emoji country flag
+🇰🇾	flag: Cayman Islands	emoji country flag
+🇰🇿	flag: Kazakhstan	emoji country flag
+🇱🇦	flag: Laos	emoji country flag
+🇱🇧	flag: Lebanon	emoji country flag
+🇱🇨	flag: St. Lucia	emoji country flag
+🇱🇮	flag: Liechtenstein	emoji country flag
+🇱🇰	flag: Sri Lanka	emoji country flag
+🇱🇷	flag: Liberia	emoji country flag
+🇱🇸	flag: Lesotho	emoji country flag
+🇱🇹	flag: Lithuania	emoji country flag
+🇱🇺	flag: Luxembourg	emoji country flag
+🇱🇻	flag: Latvia	emoji country flag
+🇱🇾	flag: Libya	emoji country flag
+🇲🇦	flag: Morocco	emoji country flag
+🇲🇨	flag: Monaco	emoji country flag
+🇲🇩	flag: Moldova	emoji country flag
+🇲🇪	flag: Montenegro	emoji country flag
+🇲🇫	flag: St. Martin	emoji country flag
+🇲🇬	flag: Madagascar	emoji country flag
+🇲🇭	flag: Marshall Islands	emoji country flag
+🇲🇰	flag: North Macedonia	emoji country flag
+🇲🇱	flag: Mali	emoji country flag
+🇲🇲	flag: Myanmar (Burma)	emoji country flag
+🇲🇳	flag: Mongolia	emoji country flag
+🇲🇴	flag: Macao SAR China	emoji country flag
+🇲🇵	flag: Northern Mariana Islands	emoji country flag
+🇲🇶	flag: Martinique	emoji country flag
+🇲🇷	flag: Mauritania	emoji country flag
+🇲🇸	flag: Montserrat	emoji country flag
+🇲🇹	flag: Malta	emoji country flag
+🇲🇺	flag: Mauritius	emoji country flag
+🇲🇻	flag: Maldives	emoji country flag
+🇲🇼	flag: Malawi	emoji country flag
+🇲🇽	flag: Mexico	emoji country flag
+🇲🇾	flag: Malaysia	emoji country flag
+🇲🇿	flag: Mozambique	emoji country flag
+🇳🇦	flag: Namibia	emoji country flag
+🇳🇨	flag: New Caledonia	emoji country flag
+🇳🇪	flag: Niger	emoji country flag
+🇳🇫	flag: Norfolk Island	emoji country flag
+🇳🇬	flag: Nigeria	emoji country flag
+🇳🇮	flag: Nicaragua	emoji country flag
+🇳🇱	flag: Netherlands	emoji country flag
+🇳🇴	flag: Norway	emoji country flag
+🇳🇵	flag: Nepal	emoji country flag
+🇳🇷	flag: Nauru	emoji country flag
+🇳🇺	flag: Niue	emoji country flag
+🇳🇿	flag: New Zealand	emoji country flag
+🇴🇲	flag: Oman	emoji country flag
+🇵🇦	flag: Panama	emoji country flag
+🇵🇪	flag: Peru	emoji country flag
+🇵🇫	flag: French Polynesia	emoji country flag
+🇵🇬	flag: Papua New Guinea	emoji country flag
+🇵🇭	flag: Philippines	emoji country flag
+🇵🇰	flag: Pakistan	emoji country flag
+🇵🇱	flag: Poland	emoji country flag
+🇵🇲	flag: St. Pierre & Miquelon	emoji country flag
+🇵🇳	flag: Pitcairn Islands	emoji country flag
+🇵🇷	flag: Puerto Rico	emoji country flag
+🇵🇸	flag: Palestinian Territories	emoji country flag
+🇵🇹	flag: Portugal	emoji country flag
+🇵🇼	flag: Palau	emoji country flag
+🇵🇾	flag: Paraguay	emoji country flag
+🇶🇦	flag: Qatar	emoji country flag
+🇷🇪	flag: Réunion	emoji country flag
+🇷🇴	flag: Romania	emoji country flag
+🇷🇸	flag: Serbia	emoji country flag
+🇷🇺	flag: Russia	emoji country flag
+🇷🇼	flag: Rwanda	emoji country flag
+🇸🇦	flag: Saudi Arabia	emoji country flag
+🇸🇧	flag: Solomon Islands	emoji country flag
+🇸🇨	flag: Seychelles	emoji country flag
+🇸🇩	flag: Sudan	emoji country flag
+🇸🇪	flag: Sweden	emoji country flag
+🇸🇬	flag: Singapore	emoji country flag
+🇸🇭	flag: St. Helena, Ascension & Tristan da Cunha	emoji country flag
+🇸🇮	flag: Slovenia	emoji country flag
+🇸🇯	flag: Svalbard & Jan Mayen	emoji country flag
+🇸🇰	flag: Slovakia	emoji country flag
+🇸🇱	flag: Sierra Leone	emoji country flag
+🇸🇲	flag: San Marino	emoji country flag
+🇸🇳	flag: Senegal	emoji country flag
+🇸🇴	flag: Somalia	emoji country flag
+🇸🇷	flag: Suriname	emoji country flag
+🇸🇸	flag: South Sudan	emoji country flag
+🇸🇹	flag: São Tomé & Príncipe	emoji country flag
+🇸🇻	flag: El Salvador	emoji country flag
+🇸🇽	flag: Sint Maarten	emoji country flag
+🇸🇾	flag: Syria	emoji country flag
+🇸🇿	flag: Eswatini	emoji country flag
+🇹🇦	flag: Tristan da Cunha	emoji country flag
+🇹🇨	flag: Turks & Caicos Islands	emoji country flag
+🇹🇩	flag: Chad	emoji country flag
+🇹🇫	flag: French Southern and Antarctic Lands	emoji country flag
+🇹🇬	flag: Togo	emoji country flag
+🇹🇭	flag: Thailand	emoji country flag
+🇹🇯	flag: Tajikistan	emoji country flag
+🇹🇰	flag: Tokelau	emoji country flag
+🇹🇱	flag: Timor-Leste	emoji country flag
+🇹🇲	flag: Turkmenistan	emoji country flag
+🇹🇳	flag: Tunisia	emoji country flag
+🇹🇴	flag: Tonga	emoji country flag
+🇹🇷	flag: Türkiye	emoji country flag
+🇹🇹	flag: Trinidad & Tobago	emoji country flag
+🇹🇻	flag: Tuvalu	emoji country flag
+🇹🇼	flag: Taiwan	emoji country flag
+🇹🇿	flag: Tanzania	emoji country flag
+🇺🇦	flag: Ukraine	emoji country flag
+🇺🇬	flag: Uganda	emoji country flag
+🇺🇲	flag: U.S. Outlying Islands	emoji country flag
+🇺🇳	flag: United Nations	emoji country flag
+🇺🇸	flag: United States	emoji country flag
+🇺🇾	flag: Uruguay	emoji country flag
+🇺🇿	flag: Uzbekistan	emoji country flag
+🇻🇦	flag: Vatican City	emoji country flag
+🇻🇨	flag: St. Vincent & Grenadines	emoji country flag
+🇻🇪	flag: Venezuela	emoji country flag
+🇻🇬	flag: British Virgin Islands	emoji country flag
+🇻🇮	flag: U.S. Virgin Islands	emoji country flag
+🇻🇳	flag: Vietnam	emoji country flag
+🇻🇺	flag: Vanuatu	emoji country flag
+🇼🇫	flag: Wallis & Futuna	emoji country flag
+🇼🇸	flag: Samoa	emoji country flag
+🇽🇰	flag: Kosovo	emoji country flag
+🇾🇪	flag: Yemen	emoji country flag
+🇾🇹	flag: Mayotte	emoji country flag
+🇿🇦	flag: South Africa	emoji country flag
+🇿🇲	flag: Zambia	emoji country flag
+🇿🇼	flag: Zimbabwe	emoji country flag
+🏴󠁧󠁢󠁥󠁮󠁧󠁿	flag: England	emoji subdivision flag
+🏴󠁧󠁢󠁳󠁣󠁴󠁿	flag: Scotland	emoji subdivision flag
+🏴󠁧󠁢󠁷󠁬󠁳󠁿	flag: Wales	emoji subdivision flag
+¡	inverted exclamation mark	symbol
+¢	cent sign	symbol
+£	pound sign	symbol
+¤	currency sign	symbol
+¥	yen sign	symbol
+¦	broken bar	symbol
+§	section sign	symbol
+¨	diaeresis	symbol
+ª	feminine ordinal indicator	symbol
+«	left-pointing double angle quotation mark	symbol
+¬	not sign	symbol
+¯	macron	symbol
+°	degree sign	symbol
+±	plus-minus sign	symbol
+²	superscript two	symbol
+³	superscript three	symbol
+´	acute accent	symbol
+µ	micro sign	symbol
+¶	pilcrow sign	symbol
+·	middle dot	symbol
+¸	cedilla	symbol
+¹	superscript one	symbol
+º	masculine ordinal indicator	symbol
+»	right-pointing double angle quotation mark	symbol
+¼	vulgar fraction one quarter	symbol
+½	vulgar fraction one half	symbol
+¾	vulgar fraction three quarters	symbol
+¿	inverted question mark	symbol
+×	multiplication sign	maths
+÷	division sign	maths
+Α	greek capital letter alpha	greek
+Β	greek capital letter beta	greek
+Γ	greek capital letter gamma	greek
+Δ	greek capital letter delta	greek
+Ε	greek capital letter epsilon	greek
+Ζ	greek capital letter zeta	greek
+Η	greek capital letter eta	greek
+Θ	greek capital letter theta	greek
+Ι	greek capital letter iota	greek
+Κ	greek capital letter kappa	greek
+Λ	greek capital letter lamda	greek
+Μ	greek capital letter mu	greek
+Ν	greek capital letter nu	greek
+Ξ	greek capital letter xi	greek
+Ο	greek capital letter omicron	greek
+Π	greek capital letter pi	greek
+Ρ	greek capital letter rho	greek
+Σ	greek capital letter sigma	greek
+Τ	greek capital letter tau	greek
+Υ	greek capital letter upsilon	greek
+Φ	greek capital letter phi	greek
+Χ	greek capital letter chi	greek
+Ψ	greek capital letter psi	greek
+Ω	greek capital letter omega	greek
+Ϊ	greek capital letter iota with dialytika	greek
+Ϋ	greek capital letter upsilon with dialytika	greek
+ά	greek small letter alpha with tonos	greek
+έ	greek small letter epsilon with tonos	greek
+ή	greek small letter eta with tonos	greek
+ί	greek small letter iota with tonos	greek
+ΰ	greek small letter upsilon with dialytika and tonos	greek
+α	greek small letter alpha	greek
+β	greek small letter beta	greek
+γ	greek small letter gamma	greek
+δ	greek small letter delta	greek
+ε	greek small letter epsilon	greek
+ζ	greek small letter zeta	greek
+η	greek small letter eta	greek
+θ	greek small letter theta	greek
+ι	greek small letter iota	greek
+κ	greek small letter kappa	greek
+λ	greek small letter lamda	greek
+μ	greek small letter mu	greek
+ν	greek small letter nu	greek
+ξ	greek small letter xi	greek
+ο	greek small letter omicron	greek
+π	greek small letter pi	greek
+ρ	greek small letter rho	greek
+ς	greek small letter final sigma	greek
+σ	greek small letter sigma	greek
+τ	greek small letter tau	greek
+υ	greek small letter upsilon	greek
+φ	greek small letter phi	greek
+χ	greek small letter chi	greek
+ψ	greek small letter psi	greek
+ω	greek small letter omega	greek
+א	hebrew letter alef	hebrew
+ב	hebrew letter bet	hebrew
+ג	hebrew letter gimel	hebrew
+ד	hebrew letter dalet	hebrew
+ה	hebrew letter he	hebrew
+ו	hebrew letter vav	hebrew
+ז	hebrew letter zayin	hebrew
+ח	hebrew letter het	hebrew
+ט	hebrew letter tet	hebrew
+י	hebrew letter yod	hebrew
+ך	hebrew letter final kaf	hebrew
+כ	hebrew letter kaf	hebrew
+ל	hebrew letter lamed	hebrew
+ם	hebrew letter final mem	hebrew
+מ	hebrew letter mem	hebrew
+ן	hebrew letter final nun	hebrew
+נ	hebrew letter nun	hebrew
+ס	hebrew letter samekh	hebrew
+ע	hebrew letter ayin	hebrew
+ף	hebrew letter final pe	hebrew
+פ	hebrew letter pe	hebrew
+ץ	hebrew letter final tsadi	hebrew
+צ	hebrew letter tsadi	hebrew
+ק	hebrew letter qof	hebrew
+ר	hebrew letter resh	hebrew
+ש	hebrew letter shin	hebrew
+ת	hebrew letter tav	hebrew
+‐	hyphen	punctuation
+‑	non-breaking hyphen	punctuation
+‒	figure dash	punctuation
+–	en dash	punctuation
+—	em dash	punctuation
+―	horizontal bar	punctuation
+‖	double vertical line	punctuation
+‗	double low line	punctuation
+‘	left single quotation mark	punctuation
+’	right single quotation mark	punctuation
+‚	single low-9 quotation mark	punctuation
+‛	single high-reversed-9 quotation mark	punctuation
+“	left double quotation mark	punctuation
+”	right double quotation mark	punctuation
+„	double low-9 quotation mark	punctuation
+‟	double high-reversed-9 quotation mark	punctuation
+†	dagger	punctuation
+‡	double dagger	punctuation
+•	bullet	punctuation
+‣	triangular bullet	punctuation
+․	one dot leader	punctuation
+‥	two dot leader	punctuation
+…	horizontal ellipsis	punctuation
+‧	hyphenation point	punctuation
+‰	per mille sign	punctuation
+‱	per ten thousand sign	punctuation
+′	prime	punctuation
+″	double prime	punctuation
+‴	triple prime	punctuation
+‵	reversed prime	punctuation
+‶	reversed double prime	punctuation
+‷	reversed triple prime	punctuation
+‸	caret	punctuation
+‹	single left-pointing angle quotation mark	punctuation
+›	single right-pointing angle quotation mark	punctuation
+※	reference mark	punctuation
+‽	interrobang	punctuation
+‾	overline	punctuation
+‿	undertie	punctuation
+⁀	character tie	punctuation
+⁁	caret insertion point	punctuation
+⁂	asterism	punctuation
+⁃	hyphen bullet	punctuation
+⁄	fraction slash	punctuation
+⁅	left square bracket with quill	punctuation
+⁆	right square bracket with quill	punctuation
+⁇	double question mark	punctuation
+⁈	question exclamation mark	punctuation
+⁊	tironian sign et	punctuation
+⁋	reversed pilcrow sign	punctuation
+⁌	black leftwards bullet	punctuation
+⁍	black rightwards bullet	punctuation
+⁎	low asterisk	punctuation
+⁏	reversed semicolon	punctuation
+⁐	close up	punctuation
+⁑	two asterisks aligned vertically	punctuation
+⁒	commercial minus sign	punctuation
+⁓	swung dash	punctuation
+⁔	inverted undertie	punctuation
+⁕	flower punctuation mark	punctuation
+⁖	three dot punctuation	punctuation
+⁗	quadruple prime	punctuation
+⁘	four dot punctuation	punctuation
+⁙	five dot punctuation	punctuation
+⁚	two dot punctuation	punctuation
+⁛	four dot mark	punctuation
+⁜	dotted cross	punctuation
+⁝	tricolon	punctuation
+⁞	vertical four dots	punctuation
+⁰	superscript zero	super sub script
+ⁱ	superscript latin small letter i	super sub script
+⁴	superscript four	super sub script
+⁵	superscript five	super sub script
+⁶	superscript six	super sub script
+⁷	superscript seven	super sub script
+⁸	superscript eight	super sub script
+⁹	superscript nine	super sub script
+⁺	superscript plus sign	super sub script
+⁻	superscript minus	super sub script
+⁼	superscript equals sign	super sub script
+⁽	superscript left parenthesis	super sub script
+⁾	superscript right parenthesis	super sub script
+ⁿ	superscript latin small letter n	super sub script
+₀	subscript zero	super sub script
+₁	subscript one	super sub script
+₂	subscript two	super sub script
+₃	subscript three	super sub script
+₄	subscript four	super sub script
+₅	subscript five	super sub script
+₆	subscript six	super sub script
+₇	subscript seven	super sub script
+₈	subscript eight	super sub script
+₉	subscript nine	super sub script
+₊	subscript plus sign	super sub script
+₋	subscript minus	super sub script
+₌	subscript equals sign	super sub script
+₍	subscript left parenthesis	super sub script
+₎	subscript right parenthesis	super sub script
+₏	modifier letter high and low vertical line	super sub script
+ₐ	latin subscript small letter a	super sub script
+ₑ	latin subscript small letter e	super sub script
+ₒ	latin subscript small letter o	super sub script
+ₓ	latin subscript small letter x	super sub script
+ₔ	latin subscript small letter schwa	super sub script
+ₕ	latin subscript small letter h	super sub script
+ₖ	latin subscript small letter k	super sub script
+ₗ	latin subscript small letter l	super sub script
+ₘ	latin subscript small letter m	super sub script
+ₙ	latin subscript small letter n	super sub script
+ₚ	latin subscript small letter p	super sub script
+ₛ	latin subscript small letter s	super sub script
+ₜ	latin subscript small letter t	super sub script
+₠	euro-currency sign	currency
+₡	colon sign	currency
+₢	cruzeiro sign	currency
+₣	french franc sign	currency
+₤	lira sign	currency
+₥	mill sign	currency
+₦	naira sign	currency
+₧	peseta sign	currency
+₨	rupee sign	currency
+₩	won sign	currency
+₪	new sheqel sign	currency
+₫	dong sign	currency
+€	euro sign	currency
+₭	kip sign	currency
+₮	tugrik sign	currency
+₯	drachma sign	currency
+₰	german penny sign	currency
+₱	peso sign	currency
+₲	guarani sign	currency
+₳	austral sign	currency
+₴	hryvnia sign	currency
+₵	cedi sign	currency
+₶	livre tournois sign	currency
+₷	spesmilo sign	currency
+₸	tenge sign	currency
+₹	indian rupee sign	currency
+₺	turkish lira sign	currency
+₻	nordic mark sign	currency
+₼	manat sign	currency
+₽	ruble sign	currency
+₾	lari sign	currency
+₿	bitcoin sign	currency
+⃀	som sign	currency
+⃁	saudi riyal sign	currency
+℀	account of	letterlike
+℁	addressed to the subject	letterlike
+ℂ	double-struck capital c	letterlike
+℃	degree celsius	letterlike
+℄	centre line symbol	letterlike
+℅	care of	letterlike
+℆	cada una	letterlike
+ℇ	euler constant	letterlike
+℈	scruple	letterlike
+℉	degree fahrenheit	letterlike
+ℊ	script small g	letterlike
+ℋ	script capital h	letterlike
+ℌ	black-letter capital h	letterlike
+ℍ	double-struck capital h	letterlike
+ℎ	planck constant	letterlike
+ℏ	planck constant over two pi	letterlike
+ℐ	script capital i	letterlike
+ℑ	black-letter capital i	letterlike
+ℒ	script capital l	letterlike
+ℓ	script small l	letterlike
+℔	l b bar symbol	letterlike
+ℕ	double-struck capital n	letterlike
+№	numero sign	letterlike
+℗	sound recording copyright	letterlike
+℘	script capital p	letterlike
+ℙ	double-struck capital p	letterlike
+ℚ	double-struck capital q	letterlike
+ℛ	script capital r	letterlike
+ℜ	black-letter capital r	letterlike
+ℝ	double-struck capital r	letterlike
+℞	prescription take	letterlike
+℟	response	letterlike
+℠	service mark	letterlike
+℡	telephone sign	letterlike
+℣	versicle	letterlike
+ℤ	double-struck capital z	letterlike
+℥	ounce sign	letterlike
+Ω	ohm sign	letterlike
+℧	inverted ohm sign	letterlike
+ℨ	black-letter capital z	letterlike
+℩	turned greek small letter iota	letterlike
+K	kelvin sign	letterlike
+Å	angstrom sign	letterlike
+ℬ	script capital b	letterlike
+ℭ	black-letter capital c	letterlike
+℮	estimated symbol	letterlike
+ℯ	script small e	letterlike
+ℰ	script capital e	letterlike
+ℱ	script capital f	letterlike
+Ⅎ	turned capital f	letterlike
+ℳ	script capital m	letterlike
+ℴ	script small o	letterlike
+ℵ	alef symbol	letterlike
+ℶ	bet symbol	letterlike
+ℷ	gimel symbol	letterlike
+ℸ	dalet symbol	letterlike
+℺	rotated capital q	letterlike
+℻	facsimile sign	letterlike
+ℼ	double-struck small pi	letterlike
+ℽ	double-struck small gamma	letterlike
+ℾ	double-struck capital gamma	letterlike
+ℿ	double-struck capital pi	letterlike
+⅀	double-struck n-ary summation	letterlike
+⅁	turned sans-serif capital g	letterlike
+⅂	turned sans-serif capital l	letterlike
+⅃	reversed sans-serif capital l	letterlike
+⅄	turned sans-serif capital y	letterlike
+ⅅ	double-struck italic capital d	letterlike
+ⅆ	double-struck italic small d	letterlike
+ⅇ	double-struck italic small e	letterlike
+ⅈ	double-struck italic small i	letterlike
+ⅉ	double-struck italic small j	letterlike
+⅊	property line	letterlike
+⅋	turned ampersand	letterlike
+⅌	per sign	letterlike
+⅍	aktieselskab	letterlike
+ⅎ	turned small f	letterlike
+⅏	symbol for samaritan source	letterlike
+⅐	vulgar fraction one seventh	number fraction roman
+⅑	vulgar fraction one ninth	number fraction roman
+⅒	vulgar fraction one tenth	number fraction roman
+⅓	vulgar fraction one third	number fraction roman
+⅔	vulgar fraction two thirds	number fraction roman
+⅕	vulgar fraction one fifth	number fraction roman
+⅖	vulgar fraction two fifths	number fraction roman
+⅗	vulgar fraction three fifths	number fraction roman
+⅘	vulgar fraction four fifths	number fraction roman
+⅙	vulgar fraction one sixth	number fraction roman
+⅚	vulgar fraction five sixths	number fraction roman
+⅛	vulgar fraction one eighth	number fraction roman
+⅜	vulgar fraction three eighths	number fraction roman
+⅝	vulgar fraction five eighths	number fraction roman
+⅞	vulgar fraction seven eighths	number fraction roman
+⅟	fraction numerator one	number fraction roman
+Ⅰ	roman numeral one	number fraction roman
+Ⅱ	roman numeral two	number fraction roman
+Ⅲ	roman numeral three	number fraction roman
+Ⅳ	roman numeral four	number fraction roman
+Ⅴ	roman numeral five	number fraction roman
+Ⅵ	roman numeral six	number fraction roman
+Ⅶ	roman numeral seven	number fraction roman
+Ⅷ	roman numeral eight	number fraction roman
+Ⅸ	roman numeral nine	number fraction roman
+Ⅹ	roman numeral ten	number fraction roman
+Ⅺ	roman numeral eleven	number fraction roman
+Ⅻ	roman numeral twelve	number fraction roman
+Ⅼ	roman numeral fifty	number fraction roman
+Ⅽ	roman numeral one hundred	number fraction roman
+Ⅾ	roman numeral five hundred	number fraction roman
+Ⅿ	roman numeral one thousand	number fraction roman
+ⅰ	small roman numeral one	number fraction roman
+ⅱ	small roman numeral two	number fraction roman
+ⅲ	small roman numeral three	number fraction roman
+ⅳ	small roman numeral four	number fraction roman
+ⅴ	small roman numeral five	number fraction roman
+ⅵ	small roman numeral six	number fraction roman
+ⅶ	small roman numeral seven	number fraction roman
+ⅷ	small roman numeral eight	number fraction roman
+ⅸ	small roman numeral nine	number fraction roman
+ⅹ	small roman numeral ten	number fraction roman
+ⅺ	small roman numeral eleven	number fraction roman
+ⅻ	small roman numeral twelve	number fraction roman
+ⅼ	small roman numeral fifty	number fraction roman
+ⅽ	small roman numeral one hundred	number fraction roman
+ⅾ	small roman numeral five hundred	number fraction roman
+ⅿ	small roman numeral one thousand	number fraction roman
+ↀ	roman numeral one thousand c d	number fraction roman
+ↁ	roman numeral five thousand	number fraction roman
+ↂ	roman numeral ten thousand	number fraction roman
+Ↄ	roman numeral reversed one hundred	number fraction roman
+ↄ	latin small letter reversed c	number fraction roman
+ↅ	roman numeral six late form	number fraction roman
+ↆ	roman numeral fifty early form	number fraction roman
+ↇ	roman numeral fifty thousand	number fraction roman
+ↈ	roman numeral one hundred thousand	number fraction roman
+↉	vulgar fraction zero thirds	number fraction roman
+↊	turned digit two	number fraction roman
+↋	turned digit three	number fraction roman
+←	leftwards arrow	arrows
+↑	upwards arrow	arrows
+→	rightwards arrow	arrows
+↓	downwards arrow	arrows
+↚	leftwards arrow with stroke	arrows
+↛	rightwards arrow with stroke	arrows
+↜	leftwards wave arrow	arrows
+↝	rightwards wave arrow	arrows
+↞	leftwards two headed arrow	arrows
+↟	upwards two headed arrow	arrows
+↠	rightwards two headed arrow	arrows
+↡	downwards two headed arrow	arrows
+↢	leftwards arrow with tail	arrows
+↣	rightwards arrow with tail	arrows
+↤	leftwards arrow from bar	arrows
+↥	upwards arrow from bar	arrows
+↦	rightwards arrow from bar	arrows
+↧	downwards arrow from bar	arrows
+↨	up down arrow with base	arrows
+↫	leftwards arrow with loop	arrows
+↬	rightwards arrow with loop	arrows
+↭	left right wave arrow	arrows
+↮	left right arrow with stroke	arrows
+↯	downwards zigzag arrow	arrows
+↰	upwards arrow with tip leftwards	arrows
+↱	upwards arrow with tip rightwards	arrows
+↲	downwards arrow with tip leftwards	arrows
+↳	downwards arrow with tip rightwards	arrows
+↴	rightwards arrow with corner downwards	arrows
+↵	downwards arrow with corner leftwards	arrows
+↶	anticlockwise top semicircle arrow	arrows
+↷	clockwise top semicircle arrow	arrows
+↸	north west arrow to long bar	arrows
+↹	leftwards arrow to bar over rightwards arrow to bar	arrows
+↺	anticlockwise open circle arrow	arrows
+↻	clockwise open circle arrow	arrows
+↼	leftwards harpoon with barb upwards	arrows
+↽	leftwards harpoon with barb downwards	arrows
+↾	upwards harpoon with barb rightwards	arrows
+↿	upwards harpoon with barb leftwards	arrows
+⇀	rightwards harpoon with barb upwards	arrows
+⇁	rightwards harpoon with barb downwards	arrows
+⇂	downwards harpoon with barb rightwards	arrows
+⇃	downwards harpoon with barb leftwards	arrows
+⇄	rightwards arrow over leftwards arrow	arrows
+⇅	upwards arrow leftwards of downwards arrow	arrows
+⇆	leftwards arrow over rightwards arrow	arrows
+⇇	leftwards paired arrows	arrows
+⇈	upwards paired arrows	arrows
+⇉	rightwards paired arrows	arrows
+⇊	downwards paired arrows	arrows
+⇋	leftwards harpoon over rightwards harpoon	arrows
+⇌	rightwards harpoon over leftwards harpoon	arrows
+⇍	leftwards double arrow with stroke	arrows
+⇎	left right double arrow with stroke	arrows
+⇏	rightwards double arrow with stroke	arrows
+⇐	leftwards double arrow	arrows
+⇑	upwards double arrow	arrows
+⇒	rightwards double arrow	arrows
+⇓	downwards double arrow	arrows
+⇔	left right double arrow	arrows
+⇕	up down double arrow	arrows
+⇖	north west double arrow	arrows
+⇗	north east double arrow	arrows
+⇘	south east double arrow	arrows
+⇙	south west double arrow	arrows
+⇚	leftwards triple arrow	arrows
+⇛	rightwards triple arrow	arrows
+⇜	leftwards squiggle arrow	arrows
+⇝	rightwards squiggle arrow	arrows
+⇞	upwards arrow with double stroke	arrows
+⇟	downwards arrow with double stroke	arrows
+⇠	leftwards dashed arrow	arrows
+⇡	upwards dashed arrow	arrows
+⇢	rightwards dashed arrow	arrows
+⇣	downwards dashed arrow	arrows
+⇤	leftwards arrow to bar	arrows
+⇥	rightwards arrow to bar	arrows
+⇦	leftwards white arrow	arrows
+⇧	upwards white arrow	arrows
+⇨	rightwards white arrow	arrows
+⇩	downwards white arrow	arrows
+⇪	upwards white arrow from bar	arrows
+⇫	upwards white arrow on pedestal	arrows
+⇬	upwards white arrow on pedestal with horizontal bar	arrows
+⇭	upwards white arrow on pedestal with vertical bar	arrows
+⇮	upwards white double arrow	arrows
+⇯	upwards white double arrow on pedestal	arrows
+⇰	rightwards white arrow from wall	arrows
+⇱	north west arrow to corner	arrows
+⇲	south east arrow to corner	arrows
+⇳	up down white arrow	arrows
+⇴	right arrow with small circle	arrows
+⇵	downwards arrow leftwards of upwards arrow	arrows
+⇶	three rightwards arrows	arrows
+⇷	leftwards arrow with vertical stroke	arrows
+⇸	rightwards arrow with vertical stroke	arrows
+⇹	left right arrow with vertical stroke	arrows
+⇺	leftwards arrow with double vertical stroke	arrows
+⇻	rightwards arrow with double vertical stroke	arrows
+⇼	left right arrow with double vertical stroke	arrows
+⇽	leftwards open-headed arrow	arrows
+⇾	rightwards open-headed arrow	arrows
+⇿	left right open-headed arrow	arrows
+∀	for all	maths
+∁	complement	maths
+∂	partial differential	maths
+∃	there exists	maths
+∄	there does not exist	maths
+∅	empty set	maths
+∆	increment	maths
+∇	nabla	maths
+∈	element of	maths
+∉	not an element of	maths
+∊	small element of	maths
+∋	contains as member	maths
+∌	does not contain as member	maths
+∍	small contains as member	maths
+∎	end of proof	maths
+∏	n-ary product	maths
+∐	n-ary coproduct	maths
+∑	n-ary summation	maths
+−	minus sign	maths
+∓	minus-or-plus sign	maths
+∔	dot plus	maths
+∕	division slash	maths
+∖	set minus	maths
+∗	asterisk operator	maths
+∘	ring operator	maths
+∙	bullet operator	maths
+√	square root	maths
+∛	cube root	maths
+∜	fourth root	maths
+∝	proportional to	maths
+∞	infinity	maths
+∟	right angle	maths
+∠	angle	maths
+∡	measured angle	maths
+∢	spherical angle	maths
+∣	divides	maths
+∤	does not divide	maths
+∥	parallel to	maths
+∦	not parallel to	maths
+∧	logical and	maths
+∨	logical or	maths
+∩	intersection	maths
+∪	union	maths
+∫	integral	maths
+∬	double integral	maths
+∭	triple integral	maths
+∮	contour integral	maths
+∯	surface integral	maths
+∰	volume integral	maths
+∱	clockwise integral	maths
+∲	clockwise contour integral	maths
+∳	anticlockwise contour integral	maths
+∴	therefore	maths
+∵	because	maths
+∶	ratio	maths
+∷	proportion	maths
+∸	dot minus	maths
+∹	excess	maths
+∺	geometric proportion	maths
+∻	homothetic	maths
+∼	tilde operator	maths
+∽	reversed tilde	maths
+∾	inverted lazy s	maths
+∿	sine wave	maths
+≀	wreath product	maths
+≁	not tilde	maths
+≂	minus tilde	maths
+≃	asymptotically equal to	maths
+≄	not asymptotically equal to	maths
+≅	approximately equal to	maths
+≆	approximately but not actually equal to	maths
+≇	neither approximately nor actually equal to	maths
+≈	almost equal to	maths
+≉	not almost equal to	maths
+≊	almost equal or equal to	maths
+≋	triple tilde	maths
+≌	all equal to	maths
+≍	equivalent to	maths
+≎	geometrically equivalent to	maths
+≏	difference between	maths
+≐	approaches the limit	maths
+≑	geometrically equal to	maths
+≒	approximately equal to or the image of	maths
+≓	image of or approximately equal to	maths
+≔	colon equals	maths
+≕	equals colon	maths
+≖	ring in equal to	maths
+≗	ring equal to	maths
+≘	corresponds to	maths
+≙	estimates	maths
+≚	equiangular to	maths
+≛	star equals	maths
+≜	delta equal to	maths
+≝	equal to by definition	maths
+≞	measured by	maths
+≟	questioned equal to	maths
+≠	not equal to	maths
+≡	identical to	maths
+≢	not identical to	maths
+≣	strictly equivalent to	maths
+≤	less-than or equal to	maths
+≥	greater-than or equal to	maths
+≦	less-than over equal to	maths
+≧	greater-than over equal to	maths
+≨	less-than but not equal to	maths
+≩	greater-than but not equal to	maths
+≪	much less-than	maths
+≫	much greater-than	maths
+≬	between	maths
+≭	not equivalent to	maths
+≮	not less-than	maths
+≯	not greater-than	maths
+≰	neither less-than nor equal to	maths
+≱	neither greater-than nor equal to	maths
+≲	less-than or equivalent to	maths
+≳	greater-than or equivalent to	maths
+≴	neither less-than nor equivalent to	maths
+≵	neither greater-than nor equivalent to	maths
+≶	less-than or greater-than	maths
+≷	greater-than or less-than	maths
+≸	neither less-than nor greater-than	maths
+≹	neither greater-than nor less-than	maths
+≺	precedes	maths
+≻	succeeds	maths
+≼	precedes or equal to	maths
+≽	succeeds or equal to	maths
+≾	precedes or equivalent to	maths
+≿	succeeds or equivalent to	maths
+⊀	does not precede	maths
+⊁	does not succeed	maths
+⊂	subset of	maths
+⊃	superset of	maths
+⊄	not a subset of	maths
+⊅	not a superset of	maths
+⊆	subset of or equal to	maths
+⊇	superset of or equal to	maths
+⊈	neither a subset of nor equal to	maths
+⊉	neither a superset of nor equal to	maths
+⊊	subset of with not equal to	maths
+⊋	superset of with not equal to	maths
+⊌	multiset	maths
+⊍	multiset multiplication	maths
+⊎	multiset union	maths
+⊏	square image of	maths
+⊐	square original of	maths
+⊑	square image of or equal to	maths
+⊒	square original of or equal to	maths
+⊓	square cap	maths
+⊔	square cup	maths
+⊕	circled plus	maths
+⊖	circled minus	maths
+⊗	circled times	maths
+⊘	circled division slash	maths
+⊙	circled dot operator	maths
+⊚	circled ring operator	maths
+⊛	circled asterisk operator	maths
+⊜	circled equals	maths
+⊝	circled dash	maths
+⊞	squared plus	maths
+⊟	squared minus	maths
+⊠	squared times	maths
+⊡	squared dot operator	maths
+⊢	right tack	maths
+⊣	left tack	maths
+⊤	down tack	maths
+⊥	up tack	maths
+⊦	assertion	maths
+⊧	models	maths
+⊨	true	maths
+⊩	forces	maths
+⊪	triple vertical bar right turnstile	maths
+⊫	double vertical bar double right turnstile	maths
+⊬	does not prove	maths
+⊭	not true	maths
+⊮	does not force	maths
+⊯	negated double vertical bar double right turnstile	maths
+⊰	precedes under relation	maths
+⊱	succeeds under relation	maths
+⊲	normal subgroup of	maths
+⊳	contains as normal subgroup	maths
+⊴	normal subgroup of or equal to	maths
+⊵	contains as normal subgroup or equal to	maths
+⊶	original of	maths
+⊷	image of	maths
+⊸	multimap	maths
+⊹	hermitian conjugate matrix	maths
+⊺	intercalate	maths
+⊻	xor	maths
+⊼	nand	maths
+⊽	nor	maths
+⊾	right angle with arc	maths
+⊿	right triangle	maths
+⋀	n-ary logical and	maths
+⋁	n-ary logical or	maths
+⋂	n-ary intersection	maths
+⋃	n-ary union	maths
+⋄	diamond operator	maths
+⋅	dot operator	maths
+⋆	star operator	maths
+⋇	division times	maths
+⋈	bowtie	maths
+⋉	left normal factor semidirect product	maths
+⋊	right normal factor semidirect product	maths
+⋋	left semidirect product	maths
+⋌	right semidirect product	maths
+⋍	reversed tilde equals	maths
+⋎	curly logical or	maths
+⋏	curly logical and	maths
+⋐	double subset	maths
+⋑	double superset	maths
+⋒	double intersection	maths
+⋓	double union	maths
+⋔	pitchfork	maths
+⋕	equal and parallel to	maths
+⋖	less-than with dot	maths
+⋗	greater-than with dot	maths
+⋘	very much less-than	maths
+⋙	very much greater-than	maths
+⋚	less-than equal to or greater-than	maths
+⋛	greater-than equal to or less-than	maths
+⋜	equal to or less-than	maths
+⋝	equal to or greater-than	maths
+⋞	equal to or precedes	maths
+⋟	equal to or succeeds	maths
+⋠	does not precede or equal	maths
+⋡	does not succeed or equal	maths
+⋢	not square image of or equal to	maths
+⋣	not square original of or equal to	maths
+⋤	square image of or not equal to	maths
+⋥	square original of or not equal to	maths
+⋦	less-than but not equivalent to	maths
+⋧	greater-than but not equivalent to	maths
+⋨	precedes but not equivalent to	maths
+⋩	succeeds but not equivalent to	maths
+⋪	not normal subgroup of	maths
+⋫	does not contain as normal subgroup	maths
+⋬	not normal subgroup of or equal to	maths
+⋭	does not contain as normal subgroup or equal	maths
+⋮	vertical ellipsis	maths
+⋯	midline horizontal ellipsis	maths
+⋰	up right diagonal ellipsis	maths
+⋱	down right diagonal ellipsis	maths
+⋲	element of with long horizontal stroke	maths
+⋳	element of with vertical bar at end of horizontal stroke	maths
+⋴	small element of with vertical bar at end of horizontal stroke	maths
+⋵	element of with dot above	maths
+⋶	element of with overbar	maths
+⋷	small element of with overbar	maths
+⋸	element of with underbar	maths
+⋹	element of with two horizontal strokes	maths
+⋺	contains with long horizontal stroke	maths
+⋻	contains with vertical bar at end of horizontal stroke	maths
+⋼	small contains with vertical bar at end of horizontal stroke	maths
+⋽	contains with overbar	maths
+⋾	small contains with overbar	maths
+⋿	z notation bag membership	maths
+⌀	diameter sign	technical
+⌁	electric arrow	technical
+⌂	house	technical
+⌃	up arrowhead	technical
+⌄	down arrowhead	technical
+⌅	projective	technical
+⌆	perspective	technical
+⌇	wavy line	technical
+⌈	left ceiling	technical
+⌉	right ceiling	technical
+⌊	left floor	technical
+⌋	right floor	technical
+⌌	bottom right crop	technical
+⌍	bottom left crop	technical
+⌎	top right crop	technical
+⌏	top left crop	technical
+⌐	reversed not sign	technical
+⌑	square lozenge	technical
+⌒	arc	technical
+⌓	segment	technical
+⌔	sector	technical
+⌕	telephone recorder	technical
+⌖	position indicator	technical
+⌗	viewdata square	technical
+⌘	place of interest sign	technical
+⌙	turned not sign	technical
+⌜	top left corner	technical
+⌝	top right corner	technical
+⌞	bottom left corner	technical
+⌟	bottom right corner	technical
+⌠	top half integral	technical
+⌡	bottom half integral	technical
+⌢	frown	technical
+⌣	smile	technical
+⌤	up arrowhead between two horizontal bars	technical
+⌥	option key	technical
+⌦	erase to the right	technical
+⌧	x in a rectangle box	technical
+〈	left-pointing angle bracket	technical
+〉	right-pointing angle bracket	technical
+⌫	erase to the left	technical
+⌬	benzene ring	technical
+⌭	cylindricity	technical
+⌮	all around-profile	technical
+⌯	symmetry	technical
+⌰	total runout	technical
+⌱	dimension origin	technical
+⌲	conical taper	technical
+⌳	slope	technical
+⌴	counterbore	technical
+⌵	countersink	technical
+⌶	apl functional symbol i-beam	technical
+⌷	apl functional symbol squish quad	technical
+⌸	apl functional symbol quad equal	technical
+⌹	apl functional symbol quad divide	technical
+⌺	apl functional symbol quad diamond	technical
+⌻	apl functional symbol quad jot	technical
+⌼	apl functional symbol quad circle	technical
+⌽	apl functional symbol circle stile	technical
+⌾	apl functional symbol circle jot	technical
+⌿	apl functional symbol slash bar	technical
+⍀	apl functional symbol backslash bar	technical
+⍁	apl functional symbol quad slash	technical
+⍂	apl functional symbol quad backslash	technical
+⍃	apl functional symbol quad less-than	technical
+⍄	apl functional symbol quad greater-than	technical
+⍅	apl functional symbol leftwards vane	technical
+⍆	apl functional symbol rightwards vane	technical
+⍇	apl functional symbol quad leftwards arrow	technical
+⍈	apl functional symbol quad rightwards arrow	technical
+⍉	apl functional symbol circle backslash	technical
+⍊	apl functional symbol down tack underbar	technical
+⍋	apl functional symbol delta stile	technical
+⍌	apl functional symbol quad down caret	technical
+⍍	apl functional symbol quad delta	technical
+⍎	apl functional symbol down tack jot	technical
+⍏	apl functional symbol upwards vane	technical
+⍐	apl functional symbol quad upwards arrow	technical
+⍑	apl functional symbol up tack overbar	technical
+⍒	apl functional symbol del stile	technical
+⍓	apl functional symbol quad up caret	technical
+⍔	apl functional symbol quad del	technical
+⍕	apl functional symbol up tack jot	technical
+⍖	apl functional symbol downwards vane	technical
+⍗	apl functional symbol quad downwards arrow	technical
+⍘	apl functional symbol quote underbar	technical
+⍙	apl functional symbol delta underbar	technical
+⍚	apl functional symbol diamond underbar	technical
+⍛	apl functional symbol jot underbar	technical
+⍜	apl functional symbol circle underbar	technical
+⍝	apl functional symbol up shoe jot	technical
+⍞	apl functional symbol quote quad	technical
+⍟	apl functional symbol circle star	technical
+⍠	apl functional symbol quad colon	technical
+⍡	apl functional symbol up tack diaeresis	technical
+⍢	apl functional symbol del diaeresis	technical
+⍣	apl functional symbol star diaeresis	technical
+⍤	apl functional symbol jot diaeresis	technical
+⍥	apl functional symbol circle diaeresis	technical
+⍦	apl functional symbol down shoe stile	technical
+⍧	apl functional symbol left shoe stile	technical
+⍨	apl functional symbol tilde diaeresis	technical
+⍩	apl functional symbol greater-than diaeresis	technical
+⍪	apl functional symbol comma bar	technical
+⍫	apl functional symbol del tilde	technical
+⍬	apl functional symbol zilde	technical
+⍭	apl functional symbol stile tilde	technical
+⍮	apl functional symbol semicolon underbar	technical
+⍯	apl functional symbol quad not equal	technical
+⍰	apl functional symbol quad question	technical
+⍱	apl functional symbol down caret tilde	technical
+⍲	apl functional symbol up caret tilde	technical
+⍳	apl functional symbol iota	technical
+⍴	apl functional symbol rho	technical
+⍵	apl functional symbol omega	technical
+⍶	apl functional symbol alpha underbar	technical
+⍷	apl functional symbol epsilon underbar	technical
+⍸	apl functional symbol iota underbar	technical
+⍹	apl functional symbol omega underbar	technical
+⍺	apl functional symbol alpha	technical
+⍻	not check mark	technical
+⍼	right angle with downwards zigzag arrow	technical
+⍽	shouldered open box	technical
+⍾	bell symbol	technical
+⍿	vertical line with middle dot	technical
+⎀	insertion symbol	technical
+⎁	continuous underline symbol	technical
+⎂	discontinuous underline symbol	technical
+⎃	emphasis symbol	technical
+⎄	composition symbol	technical
+⎅	white square with centre vertical line	technical
+⎆	enter symbol	technical
+⎇	alternative key symbol	technical
+⎈	helm symbol	technical
+⎉	circled horizontal bar with notch	technical
+⎊	circled triangle down	technical
+⎋	broken circle with northwest arrow	technical
+⎌	undo symbol	technical
+⎍	monostable symbol	technical
+⎎	hysteresis symbol	technical
+⎏	open-circuit-output h-type symbol	technical
+⎐	open-circuit-output l-type symbol	technical
+⎑	passive-pull-down-output symbol	technical
+⎒	passive-pull-up-output symbol	technical
+⎓	direct current symbol form two	technical
+⎔	software-function symbol	technical
+⎕	apl functional symbol quad	technical
+⎖	decimal separator key symbol	technical
+⎗	previous page	technical
+⎘	next page	technical
+⎙	print screen symbol	technical
+⎚	clear screen symbol	technical
+⎛	left parenthesis upper hook	technical
+⎜	left parenthesis extension	technical
+⎝	left parenthesis lower hook	technical
+⎞	right parenthesis upper hook	technical
+⎟	right parenthesis extension	technical
+⎠	right parenthesis lower hook	technical
+⎡	left square bracket upper corner	technical
+⎢	left square bracket extension	technical
+⎣	left square bracket lower corner	technical
+⎤	right square bracket upper corner	technical
+⎥	right square bracket extension	technical
+⎦	right square bracket lower corner	technical
+⎧	left curly bracket upper hook	technical
+⎨	left curly bracket middle piece	technical
+⎩	left curly bracket lower hook	technical
+⎪	curly bracket extension	technical
+⎫	right curly bracket upper hook	technical
+⎬	right curly bracket middle piece	technical
+⎭	right curly bracket lower hook	technical
+⎮	integral extension	technical
+⎯	horizontal line extension	technical
+⎰	upper left or lower right curly bracket section	technical
+⎱	upper right or lower left curly bracket section	technical
+⎲	summation top	technical
+⎳	summation bottom	technical
+⎴	top square bracket	technical
+⎵	bottom square bracket	technical
+⎶	bottom square bracket over top square bracket	technical
+⎷	radical symbol bottom	technical
+⎸	left vertical box line	technical
+⎹	right vertical box line	technical
+⎺	horizontal scan line-1	technical
+⎻	horizontal scan line-3	technical
+⎼	horizontal scan line-7	technical
+⎽	horizontal scan line-9	technical
+⎾	dentistry symbol light vertical and top right	technical
+⎿	dentistry symbol light vertical and bottom right	technical
+⏀	dentistry symbol light vertical with circle	technical
+⏁	dentistry symbol light down and horizontal with circle	technical
+⏂	dentistry symbol light up and horizontal with circle	technical
+⏃	dentistry symbol light vertical with triangle	technical
+⏄	dentistry symbol light down and horizontal with triangle	technical
+⏅	dentistry symbol light up and horizontal with triangle	technical
+⏆	dentistry symbol light vertical and wave	technical
+⏇	dentistry symbol light down and horizontal with wave	technical
+⏈	dentistry symbol light up and horizontal with wave	technical
+⏉	dentistry symbol light down and horizontal	technical
+⏊	dentistry symbol light up and horizontal	technical
+⏋	dentistry symbol light vertical and top left	technical
+⏌	dentistry symbol light vertical and bottom left	technical
+⏍	square foot	technical
+⏎	return symbol	technical
+⏐	vertical line extension	technical
+⏑	metrical breve	technical
+⏒	metrical long over short	technical
+⏓	metrical short over long	technical
+⏔	metrical long over two shorts	technical
+⏕	metrical two shorts over long	technical
+⏖	metrical two shorts joined	technical
+⏗	metrical triseme	technical
+⏘	metrical tetraseme	technical
+⏙	metrical pentaseme	technical
+⏚	earth ground	technical
+⏛	fuse	technical
+⏜	top parenthesis	technical
+⏝	bottom parenthesis	technical
+⏞	top curly bracket	technical
+⏟	bottom curly bracket	technical
+⏠	top tortoise shell bracket	technical
+⏡	bottom tortoise shell bracket	technical
+⏢	white trapezium	technical
+⏣	benzene ring with circle	technical
+⏤	straightness	technical
+⏥	flatness	technical
+⏦	ac current	technical
+⏧	electrical intersection	technical
+⏨	decimal exponent symbol	technical
+⏴	black medium left-pointing triangle	technical
+⏵	black medium right-pointing triangle	technical
+⏶	black medium up-pointing triangle	technical
+⏷	black medium down-pointing triangle	technical
+⏻	power symbol	technical
+⏼	power on-off symbol	technical
+⏽	power on symbol	technical
+⏾	power sleep symbol	technical
+⏿	observer eye symbol	technical
+─	box drawings light horizontal	box drawing
+━	box drawings heavy horizontal	box drawing
+│	box drawings light vertical	box drawing
+┃	box drawings heavy vertical	box drawing
+┄	box drawings light triple dash horizontal	box drawing
+┅	box drawings heavy triple dash horizontal	box drawing
+┆	box drawings light triple dash vertical	box drawing
+┇	box drawings heavy triple dash vertical	box drawing
+┈	box drawings light quadruple dash horizontal	box drawing
+┉	box drawings heavy quadruple dash horizontal	box drawing
+┊	box drawings light quadruple dash vertical	box drawing
+┋	box drawings heavy quadruple dash vertical	box drawing
+┌	box drawings light down and right	box drawing
+┍	box drawings down light and right heavy	box drawing
+┎	box drawings down heavy and right light	box drawing
+┏	box drawings heavy down and right	box drawing
+┐	box drawings light down and left	box drawing
+┑	box drawings down light and left heavy	box drawing
+┒	box drawings down heavy and left light	box drawing
+┓	box drawings heavy down and left	box drawing
+└	box drawings light up and right	box drawing
+┕	box drawings up light and right heavy	box drawing
+┖	box drawings up heavy and right light	box drawing
+┗	box drawings heavy up and right	box drawing
+┘	box drawings light up and left	box drawing
+┙	box drawings up light and left heavy	box drawing
+┚	box drawings up heavy and left light	box drawing
+┛	box drawings heavy up and left	box drawing
+├	box drawings light vertical and right	box drawing
+┝	box drawings vertical light and right heavy	box drawing
+┞	box drawings up heavy and right down light	box drawing
+┟	box drawings down heavy and right up light	box drawing
+┠	box drawings vertical heavy and right light	box drawing
+┡	box drawings down light and right up heavy	box drawing
+┢	box drawings up light and right down heavy	box drawing
+┣	box drawings heavy vertical and right	box drawing
+┤	box drawings light vertical and left	box drawing
+┥	box drawings vertical light and left heavy	box drawing
+┦	box drawings up heavy and left down light	box drawing
+┧	box drawings down heavy and left up light	box drawing
+┨	box drawings vertical heavy and left light	box drawing
+┩	box drawings down light and left up heavy	box drawing
+┪	box drawings up light and left down heavy	box drawing
+┫	box drawings heavy vertical and left	box drawing
+┬	box drawings light down and horizontal	box drawing
+┭	box drawings left heavy and right down light	box drawing
+┮	box drawings right heavy and left down light	box drawing
+┯	box drawings down light and horizontal heavy	box drawing
+┰	box drawings down heavy and horizontal light	box drawing
+┱	box drawings right light and left down heavy	box drawing
+┲	box drawings left light and right down heavy	box drawing
+┳	box drawings heavy down and horizontal	box drawing
+┴	box drawings light up and horizontal	box drawing
+┵	box drawings left heavy and right up light	box drawing
+┶	box drawings right heavy and left up light	box drawing
+┷	box drawings up light and horizontal heavy	box drawing
+┸	box drawings up heavy and horizontal light	box drawing
+┹	box drawings right light and left up heavy	box drawing
+┺	box drawings left light and right up heavy	box drawing
+┻	box drawings heavy up and horizontal	box drawing
+┼	box drawings light vertical and horizontal	box drawing
+┽	box drawings left heavy and right vertical light	box drawing
+┾	box drawings right heavy and left vertical light	box drawing
+┿	box drawings vertical light and horizontal heavy	box drawing
+╀	box drawings up heavy and down horizontal light	box drawing
+╁	box drawings down heavy and up horizontal light	box drawing
+╂	box drawings vertical heavy and horizontal light	box drawing
+╃	box drawings left up heavy and right down light	box drawing
+╄	box drawings right up heavy and left down light	box drawing
+╅	box drawings left down heavy and right up light	box drawing
+╆	box drawings right down heavy and left up light	box drawing
+╇	box drawings down light and up horizontal heavy	box drawing
+╈	box drawings up light and down horizontal heavy	box drawing
+╉	box drawings right light and left vertical heavy	box drawing
+╊	box drawings left light and right vertical heavy	box drawing
+╋	box drawings heavy vertical and horizontal	box drawing
+╌	box drawings light double dash horizontal	box drawing
+╍	box drawings heavy double dash horizontal	box drawing
+╎	box drawings light double dash vertical	box drawing
+╏	box drawings heavy double dash vertical	box drawing
+═	box drawings double horizontal	box drawing
+║	box drawings double vertical	box drawing
+╒	box drawings down single and right double	box drawing
+╓	box drawings down double and right single	box drawing
+╔	box drawings double down and right	box drawing
+╕	box drawings down single and left double	box drawing
+╖	box drawings down double and left single	box drawing
+╗	box drawings double down and left	box drawing
+╘	box drawings up single and right double	box drawing
+╙	box drawings up double and right single	box drawing
+╚	box drawings double up and right	box drawing
+╛	box drawings up single and left double	box drawing
+╜	box drawings up double and left single	box drawing
+╝	box drawings double up and left	box drawing
+╞	box drawings vertical single and right double	box drawing
+╟	box drawings vertical double and right single	box drawing
+╠	box drawings double vertical and right	box drawing
+╡	box drawings vertical single and left double	box drawing
+╢	box drawings vertical double and left single	box drawing
+╣	box drawings double vertical and left	box drawing
+╤	box drawings down single and horizontal double	box drawing
+╥	box drawings down double and horizontal single	box drawing
+╦	box drawings double down and horizontal	box drawing
+╧	box drawings up single and horizontal double	box drawing
+╨	box drawings up double and horizontal single	box drawing
+╩	box drawings double up and horizontal	box drawing
+╪	box drawings vertical single and horizontal double	box drawing
+╫	box drawings vertical double and horizontal single	box drawing
+╬	box drawings double vertical and horizontal	box drawing
+╭	box drawings light arc down and right	box drawing
+╮	box drawings light arc down and left	box drawing
+╯	box drawings light arc up and left	box drawing
+╰	box drawings light arc up and right	box drawing
+╱	box drawings light diagonal upper right to lower left	box drawing
+╲	box drawings light diagonal upper left to lower right	box drawing
+╳	box drawings light diagonal cross	box drawing
+╴	box drawings light left	box drawing
+╵	box drawings light up	box drawing
+╶	box drawings light right	box drawing
+╷	box drawings light down	box drawing
+╸	box drawings heavy left	box drawing
+╹	box drawings heavy up	box drawing
+╺	box drawings heavy right	box drawing
+╻	box drawings heavy down	box drawing
+╼	box drawings light left and heavy right	box drawing
+╽	box drawings light up and heavy down	box drawing
+╾	box drawings heavy left and light right	box drawing
+╿	box drawings heavy up and light down	box drawing
+▀	upper half block	block
+▁	lower one eighth block	block
+▂	lower one quarter block	block
+▃	lower three eighths block	block
+▄	lower half block	block
+▅	lower five eighths block	block
+▆	lower three quarters block	block
+▇	lower seven eighths block	block
+█	full block	block
+▉	left seven eighths block	block
+▊	left three quarters block	block
+▋	left five eighths block	block
+▌	left half block	block
+▍	left three eighths block	block
+▎	left one quarter block	block
+▏	left one eighth block	block
+▐	right half block	block
+░	light shade	block
+▒	medium shade	block
+▓	dark shade	block
+▔	upper one eighth block	block
+▕	right one eighth block	block
+▖	quadrant lower left	block
+▗	quadrant lower right	block
+▘	quadrant upper left	block
+▙	quadrant upper left and lower left and lower right	block
+▚	quadrant upper left and lower right	block
+▛	quadrant upper left and upper right and lower left	block
+▜	quadrant upper left and upper right and lower right	block
+▝	quadrant upper right	block
+▞	quadrant upper right and lower left	block
+▟	quadrant upper right and lower left and lower right	block
+■	black square	shapes
+□	white square	shapes
+▢	white square with rounded corners	shapes
+▣	white square containing black small square	shapes
+▤	square with horizontal fill	shapes
+▥	square with vertical fill	shapes
+▦	square with orthogonal crosshatch fill	shapes
+▧	square with upper left to lower right fill	shapes
+▨	square with upper right to lower left fill	shapes
+▩	square with diagonal crosshatch fill	shapes
+▬	black rectangle	shapes
+▭	white rectangle	shapes
+▮	black vertical rectangle	shapes
+▯	white vertical rectangle	shapes
+▰	black parallelogram	shapes
+▱	white parallelogram	shapes
+▲	black up-pointing triangle	shapes
+△	white up-pointing triangle	shapes
+▴	black up-pointing small triangle	shapes
+▵	white up-pointing small triangle	shapes
+▷	white right-pointing triangle	shapes
+▸	black right-pointing small triangle	shapes
+▹	white right-pointing small triangle	shapes
+►	black right-pointing pointer	shapes
+▻	white right-pointing pointer	shapes
+▼	black down-pointing triangle	shapes
+▽	white down-pointing triangle	shapes
+▾	black down-pointing small triangle	shapes
+▿	white down-pointing small triangle	shapes
+◁	white left-pointing triangle	shapes
+◂	black left-pointing small triangle	shapes
+◃	white left-pointing small triangle	shapes
+◄	black left-pointing pointer	shapes
+◅	white left-pointing pointer	shapes
+◆	black diamond	shapes
+◇	white diamond	shapes
+◈	white diamond containing black small diamond	shapes
+◉	fisheye	shapes
+◊	lozenge	shapes
+○	white circle	shapes
+◌	dotted circle	shapes
+◍	circle with vertical fill	shapes
+◎	bullseye	shapes
+●	black circle	shapes
+◐	circle with left half black	shapes
+◑	circle with right half black	shapes
+◒	circle with lower half black	shapes
+◓	circle with upper half black	shapes
+◔	circle with upper right quadrant black	shapes
+◕	circle with all but upper left quadrant black	shapes
+◖	left half black circle	shapes
+◗	right half black circle	shapes
+◘	inverse bullet	shapes
+◙	inverse white circle	shapes
+◚	upper half inverse white circle	shapes
+◛	lower half inverse white circle	shapes
+◜	upper left quadrant circular arc	shapes
+◝	upper right quadrant circular arc	shapes
+◞	lower right quadrant circular arc	shapes
+◟	lower left quadrant circular arc	shapes
+◠	upper half circle	shapes
+◡	lower half circle	shapes
+◢	black lower right triangle	shapes
+◣	black lower left triangle	shapes
+◤	black upper left triangle	shapes
+◥	black upper right triangle	shapes
+◦	white bullet	shapes
+◧	square with left half black	shapes
+◨	square with right half black	shapes
+◩	square with upper left diagonal half black	shapes
+◪	square with lower right diagonal half black	shapes
+◫	white square with vertical bisecting line	shapes
+◬	white up-pointing triangle with dot	shapes
+◭	up-pointing triangle with left half black	shapes
+◮	up-pointing triangle with right half black	shapes
+◯	large circle	shapes
+◰	white square with upper left quadrant	shapes
+◱	white square with lower left quadrant	shapes
+◲	white square with lower right quadrant	shapes
+◳	white square with upper right quadrant	shapes
+◴	white circle with upper left quadrant	shapes
+◵	white circle with lower left quadrant	shapes
+◶	white circle with lower right quadrant	shapes
+◷	white circle with upper right quadrant	shapes
+◸	upper left triangle	shapes
+◹	upper right triangle	shapes
+◺	lower left triangle	shapes
+◿	lower right triangle	shapes
+★	black star	symbols
+☆	white star	symbols
+☇	lightning	symbols
+☈	thunderstorm	symbols
+☉	sun	symbols
+☊	ascending node	symbols
+☋	descending node	symbols
+☌	conjunction	symbols
+☍	opposition	symbols
+☏	white telephone	symbols
+☐	ballot box	symbols
+☒	ballot box with x	symbols
+☓	saltire	symbols
+☖	white shogi piece	symbols
+☗	black shogi piece	symbols
+☙	reversed rotated floral heart bullet	symbols
+☚	black left pointing index	symbols
+☛	black right pointing index	symbols
+☜	white left pointing index	symbols
+☞	white right pointing index	symbols
+☟	white down pointing index	symbols
+☡	caution sign	symbols
+☤	caduceus	symbols
+☥	ankh	symbols
+☧	chi rho	symbols
+☨	cross of lorraine	symbols
+☩	cross of jerusalem	symbols
+☫	farsi symbol	symbols
+☬	adi shakti	symbols
+☭	hammer and sickle	symbols
+☰	trigram for heaven	symbols
+☱	trigram for lake	symbols
+☲	trigram for fire	symbols
+☳	trigram for thunder	symbols
+☴	trigram for wind	symbols
+☵	trigram for water	symbols
+☶	trigram for mountain	symbols
+☷	trigram for earth	symbols
+☻	black smiling face	symbols
+☼	white sun with rays	symbols
+☽	first quarter moon	symbols
+☾	last quarter moon	symbols
+☿	mercury	symbols
+♁	earth	symbols
+♃	jupiter	symbols
+♄	saturn	symbols
+♅	uranus	symbols
+♆	neptune	symbols
+♇	pluto	symbols
+♔	white chess king	symbols
+♕	white chess queen	symbols
+♖	white chess rook	symbols
+♗	white chess bishop	symbols
+♘	white chess knight	symbols
+♙	white chess pawn	symbols
+♚	black chess king	symbols
+♛	black chess queen	symbols
+♜	black chess rook	symbols
+♝	black chess bishop	symbols
+♞	black chess knight	symbols
+♡	white heart suit	symbols
+♢	white diamond suit	symbols
+♤	white spade suit	symbols
+♧	white club suit	symbols
+♩	quarter note	symbols
+♪	eighth note	symbols
+♫	beamed eighth notes	symbols
+♬	beamed sixteenth notes	symbols
+♭	music flat sign	symbols
+♮	music natural sign	symbols
+♯	music sharp sign	symbols
+♰	west syriac cross	symbols
+♱	east syriac cross	symbols
+♲	universal recycling symbol	symbols
+♳	recycling symbol for type-1 plastics	symbols
+♴	recycling symbol for type-2 plastics	symbols
+♵	recycling symbol for type-3 plastics	symbols
+♶	recycling symbol for type-4 plastics	symbols
+♷	recycling symbol for type-5 plastics	symbols
+♸	recycling symbol for type-6 plastics	symbols
+♹	recycling symbol for type-7 plastics	symbols
+♺	recycling symbol for generic materials	symbols
+♼	recycled paper symbol	symbols
+♽	partially-recycled paper symbol	symbols
+⚀	die face-1	symbols
+⚁	die face-2	symbols
+⚂	die face-3	symbols
+⚃	die face-4	symbols
+⚄	die face-5	symbols
+⚅	die face-6	symbols
+⚆	white circle with dot right	symbols
+⚇	white circle with two dots	symbols
+⚈	black circle with white dot right	symbols
+⚉	black circle with two white dots	symbols
+⚊	monogram for yang	symbols
+⚋	monogram for yin	symbols
+⚌	digram for greater yang	symbols
+⚍	digram for lesser yin	symbols
+⚎	digram for lesser yang	symbols
+⚏	digram for greater yin	symbols
+⚐	white flag	symbols
+⚑	black flag	symbols
+⚘	flower	symbols
+⚚	staff of hermes	symbols
+⚝	outlined white star	symbols
+⚞	three lines converging right	symbols
+⚟	three lines converging left	symbols
+⚢	doubled female sign	symbols
+⚣	doubled male sign	symbols
+⚤	interlocked female and male sign	symbols
+⚥	male and female sign	symbols
+⚦	male with stroke sign	symbols
+⚨	vertical male with stroke sign	symbols
+⚩	horizontal male with stroke sign	symbols
+⚬	medium small white circle	symbols
+⚭	marriage symbol	symbols
+⚮	divorce symbol	symbols
+⚯	unmarried partnership symbol	symbols
+⚲	neuter	symbols
+⚳	ceres	symbols
+⚴	pallas	symbols
+⚵	juno	symbols
+⚶	vesta	symbols
+⚷	chiron	symbols
+⚸	black moon lilith	symbols
+⚹	sextile	symbols
+⚺	semisextile	symbols
+⚻	quincunx	symbols
+⚼	sesquiquadrate	symbols
+⚿	squared key	symbols
+⛀	white draughts man	symbols
+⛁	white draughts king	symbols
+⛂	black draughts man	symbols
+⛃	black draughts king	symbols
+⛆	rain	symbols
+⛇	black snowman	symbols
+⛉	turned white shogi piece	symbols
+⛊	turned black shogi piece	symbols
+⛋	white diamond in square	symbols
+⛌	crossing lanes	symbols
+⛍	disabled car	symbols
+⛐	car sliding	symbols
+⛒	circled crossing lanes	symbols
+⛕	alternate one-way left way traffic	symbols
+⛖	black two-way left way traffic	symbols
+⛗	white two-way left way traffic	symbols
+⛘	black left lane merge	symbols
+⛙	white left lane merge	symbols
+⛚	drive slow sign	symbols
+⛛	heavy white down-pointing triangle	symbols
+⛜	left closed entry	symbols
+⛝	squared saltire	symbols
+⛞	falling diagonal in white circle in black square	symbols
+⛟	black truck	symbols
+⛠	restricted left entry-1	symbols
+⛡	restricted left entry-2	symbols
+⛢	astronomical symbol for uranus	symbols
+⛣	heavy circle with stroke and two dots above	symbols
+⛤	pentagram	symbols
+⛥	right-handed interlaced pentagram	symbols
+⛦	left-handed interlaced pentagram	symbols
+⛧	inverted pentagram	symbols
+⛨	black cross on shield	symbols
+⛫	castle	symbols
+⛬	historic site	symbols
+⛭	gear without hub	symbols
+⛮	gear with handles	symbols
+⛯	map symbol for lighthouse	symbols
+⛶	square four corners	symbols
+⛻	japanese bank symbol	symbols
+⛼	headstone graveyard symbol	symbols
+⛾	cup on black square	symbols
+⛿	white flag with horizontal middle black stripe	symbols
+✀	black safety scissors	dingbats
+✁	upper blade scissors	dingbats
+✃	lower blade scissors	dingbats
+✄	white scissors	dingbats
+✆	telephone location sign	dingbats
+✇	tape drive	dingbats
+✎	lower right pencil	dingbats
+✐	upper right pencil	dingbats
+✑	white nib	dingbats
+✓	check mark	dingbats
+✕	multiplication x	dingbats
+✗	ballot x	dingbats
+✘	heavy ballot x	dingbats
+✙	outlined greek cross	dingbats
+✚	heavy greek cross	dingbats
+✛	open centre cross	dingbats
+✜	heavy open centre cross	dingbats
+✞	shadowed white latin cross	dingbats
+✟	outlined latin cross	dingbats
+✠	maltese cross	dingbats
+✢	four teardrop-spoked asterisk	dingbats
+✣	four balloon-spoked asterisk	dingbats
+✤	heavy four balloon-spoked asterisk	dingbats
+✥	four club-spoked asterisk	dingbats
+✦	black four pointed star	dingbats
+✧	white four pointed star	dingbats
+✩	stress outlined white star	dingbats
+✪	circled white star	dingbats
+✫	open centre black star	dingbats
+✬	black centre white star	dingbats
+✭	outlined black star	dingbats
+✮	heavy outlined black star	dingbats
+✯	pinwheel star	dingbats
+✰	shadowed white star	dingbats
+✱	heavy asterisk	dingbats
+✲	open centre asterisk	dingbats
+✵	eight pointed pinwheel star	dingbats
+✶	six pointed black star	dingbats
+✷	eight pointed rectilinear black star	dingbats
+✸	heavy eight pointed rectilinear black star	dingbats
+✹	twelve pointed black star	dingbats
+✺	sixteen pointed asterisk	dingbats
+✻	teardrop-spoked asterisk	dingbats
+✼	open centre teardrop-spoked asterisk	dingbats
+✽	heavy teardrop-spoked asterisk	dingbats
+✾	six petalled black and white florette	dingbats
+✿	black florette	dingbats
+❀	white florette	dingbats
+❁	eight petalled outlined black florette	dingbats
+❂	circled open centre eight pointed star	dingbats
+❃	heavy teardrop-spoked pinwheel asterisk	dingbats
+❅	tight trifoliate snowflake	dingbats
+❆	heavy chevron snowflake	dingbats
+❈	heavy sparkle	dingbats
+❉	balloon-spoked asterisk	dingbats
+❊	eight teardrop-spoked propeller asterisk	dingbats
+❋	heavy eight teardrop-spoked propeller asterisk	dingbats
+❍	shadowed white circle	dingbats
+❏	lower right drop-shadowed white square	dingbats
+❐	upper right drop-shadowed white square	dingbats
+❑	lower right shadowed white square	dingbats
+❒	upper right shadowed white square	dingbats
+❖	black diamond minus white x	dingbats
+❘	light vertical bar	dingbats
+❙	medium vertical bar	dingbats
+❚	heavy vertical bar	dingbats
+❛	heavy single turned comma quotation mark ornament	dingbats
+❜	heavy single comma quotation mark ornament	dingbats
+❝	heavy double turned comma quotation mark ornament	dingbats
+❞	heavy double comma quotation mark ornament	dingbats
+❟	heavy low single comma quotation mark ornament	dingbats
+❠	heavy low double comma quotation mark ornament	dingbats
+❡	curved stem paragraph sign ornament	dingbats
+❢	heavy exclamation mark ornament	dingbats
+❥	rotated heavy black heart bullet	dingbats
+❦	floral heart	dingbats
+❧	rotated floral heart bullet	dingbats
+❨	medium left parenthesis ornament	dingbats
+❩	medium right parenthesis ornament	dingbats
+❪	medium flattened left parenthesis ornament	dingbats
+❫	medium flattened right parenthesis ornament	dingbats
+❬	medium left-pointing angle bracket ornament	dingbats
+❭	medium right-pointing angle bracket ornament	dingbats
+❮	heavy left-pointing angle quotation mark ornament	dingbats
+❯	heavy right-pointing angle quotation mark ornament	dingbats
+❰	heavy left-pointing angle bracket ornament	dingbats
+❱	heavy right-pointing angle bracket ornament	dingbats
+❲	light left tortoise shell bracket ornament	dingbats
+❳	light right tortoise shell bracket ornament	dingbats
+❴	medium left curly bracket ornament	dingbats
+❵	medium right curly bracket ornament	dingbats
+❶	dingbat negative circled digit one	dingbats
+❷	dingbat negative circled digit two	dingbats
+❸	dingbat negative circled digit three	dingbats
+❹	dingbat negative circled digit four	dingbats
+❺	dingbat negative circled digit five	dingbats
+❻	dingbat negative circled digit six	dingbats
+❼	dingbat negative circled digit seven	dingbats
+❽	dingbat negative circled digit eight	dingbats
+❾	dingbat negative circled digit nine	dingbats
+❿	dingbat negative circled number ten	dingbats
+➀	dingbat circled sans-serif digit one	dingbats
+➁	dingbat circled sans-serif digit two	dingbats
+➂	dingbat circled sans-serif digit three	dingbats
+➃	dingbat circled sans-serif digit four	dingbats
+➄	dingbat circled sans-serif digit five	dingbats
+➅	dingbat circled sans-serif digit six	dingbats
+➆	dingbat circled sans-serif digit seven	dingbats
+➇	dingbat circled sans-serif digit eight	dingbats
+➈	dingbat circled sans-serif digit nine	dingbats
+➉	dingbat circled sans-serif number ten	dingbats
+➊	dingbat negative circled sans-serif digit one	dingbats
+➋	dingbat negative circled sans-serif digit two	dingbats
+➌	dingbat negative circled sans-serif digit three	dingbats
+➍	dingbat negative circled sans-serif digit four	dingbats
+➎	dingbat negative circled sans-serif digit five	dingbats
+➏	dingbat negative circled sans-serif digit six	dingbats
+➐	dingbat negative circled sans-serif digit seven	dingbats
+➑	dingbat negative circled sans-serif digit eight	dingbats
+➒	dingbat negative circled sans-serif digit nine	dingbats
+➓	dingbat negative circled sans-serif number ten	dingbats
+➔	heavy wide-headed rightwards arrow	dingbats
+➘	heavy south east arrow	dingbats
+➙	heavy rightwards arrow	dingbats
+➚	heavy north east arrow	dingbats
+➛	drafting point rightwards arrow	dingbats
+➜	heavy round-tipped rightwards arrow	dingbats
+➝	triangle-headed rightwards arrow	dingbats
+➞	heavy triangle-headed rightwards arrow	dingbats
+➟	dashed triangle-headed rightwards arrow	dingbats
+➠	heavy dashed triangle-headed rightwards arrow	dingbats
+➢	three-d top-lighted rightwards arrowhead	dingbats
+➣	three-d bottom-lighted rightwards arrowhead	dingbats
+➤	black rightwards arrowhead	dingbats
+➥	heavy black curved downwards and rightwards arrow	dingbats
+➦	heavy black curved upwards and rightwards arrow	dingbats
+➧	squat black rightwards arrow	dingbats
+➨	heavy concave-pointed black rightwards arrow	dingbats
+➩	right-shaded white rightwards arrow	dingbats
+➪	left-shaded white rightwards arrow	dingbats
+➫	back-tilted shadowed white rightwards arrow	dingbats
+➬	front-tilted shadowed white rightwards arrow	dingbats
+➭	heavy lower right-shadowed white rightwards arrow	dingbats
+➮	heavy upper right-shadowed white rightwards arrow	dingbats
+➯	notched lower right-shadowed white rightwards arrow	dingbats
+➱	notched upper right-shadowed white rightwards arrow	dingbats
+➲	circled heavy white rightwards arrow	dingbats
+➳	white-feathered rightwards arrow	dingbats
+➴	black-feathered south east arrow	dingbats
+➵	black-feathered rightwards arrow	dingbats
+➶	black-feathered north east arrow	dingbats
+➷	heavy black-feathered south east arrow	dingbats
+➸	heavy black-feathered rightwards arrow	dingbats
+➹	heavy black-feathered north east arrow	dingbats
+➺	teardrop-barbed rightwards arrow	dingbats
+➻	heavy teardrop-shanked rightwards arrow	dingbats
+➼	wedge-tailed rightwards arrow	dingbats
+➽	heavy wedge-tailed rightwards arrow	dingbats
+➾	open-outlined rightwards arrow	dingbats
+⟰	upwards quadruple arrow	arrows
+⟱	downwards quadruple arrow	arrows
+⟲	anticlockwise gapped circle arrow	arrows
+⟳	clockwise gapped circle arrow	arrows
+⟴	right arrow with circled plus	arrows
+⟵	long leftwards arrow	arrows
+⟶	long rightwards arrow	arrows
+⟷	long left right arrow	arrows
+⟸	long leftwards double arrow	arrows
+⟹	long rightwards double arrow	arrows
+⟺	long left right double arrow	arrows
+⟻	long leftwards arrow from bar	arrows
+⟼	long rightwards arrow from bar	arrows
+⟽	long leftwards double arrow from bar	arrows
+⟾	long rightwards double arrow from bar	arrows
+⟿	long rightwards squiggle arrow	arrows
+⤀	rightwards two-headed arrow with vertical stroke	arrows
+⤁	rightwards two-headed arrow with double vertical stroke	arrows
+⤂	leftwards double arrow with vertical stroke	arrows
+⤃	rightwards double arrow with vertical stroke	arrows
+⤄	left right double arrow with vertical stroke	arrows
+⤅	rightwards two-headed arrow from bar	arrows
+⤆	leftwards double arrow from bar	arrows
+⤇	rightwards double arrow from bar	arrows
+⤈	downwards arrow with horizontal stroke	arrows
+⤉	upwards arrow with horizontal stroke	arrows
+⤊	upwards triple arrow	arrows
+⤋	downwards triple arrow	arrows
+⤌	leftwards double dash arrow	arrows
+⤍	rightwards double dash arrow	arrows
+⤎	leftwards triple dash arrow	arrows
+⤏	rightwards triple dash arrow	arrows
+⤐	rightwards two-headed triple dash arrow	arrows
+⤑	rightwards arrow with dotted stem	arrows
+⤒	upwards arrow to bar	arrows
+⤓	downwards arrow to bar	arrows
+⤔	rightwards arrow with tail with vertical stroke	arrows
+⤕	rightwards arrow with tail with double vertical stroke	arrows
+⤖	rightwards two-headed arrow with tail	arrows
+⤗	rightwards two-headed arrow with tail with vertical stroke	arrows
+⤘	rightwards two-headed arrow with tail with double vertical stroke	arrows
+⤙	leftwards arrow-tail	arrows
+⤚	rightwards arrow-tail	arrows
+⤛	leftwards double arrow-tail	arrows
+⤜	rightwards double arrow-tail	arrows
+⤝	leftwards arrow to black diamond	arrows
+⤞	rightwards arrow to black diamond	arrows
+⤟	leftwards arrow from bar to black diamond	arrows
+⤠	rightwards arrow from bar to black diamond	arrows
+⤡	north west and south east arrow	arrows
+⤢	north east and south west arrow	arrows
+⤣	north west arrow with hook	arrows
+⤤	north east arrow with hook	arrows
+⤥	south east arrow with hook	arrows
+⤦	south west arrow with hook	arrows
+⤧	north west arrow and north east arrow	arrows
+⤨	north east arrow and south east arrow	arrows
+⤩	south east arrow and south west arrow	arrows
+⤪	south west arrow and north west arrow	arrows
+⤫	rising diagonal crossing falling diagonal	arrows
+⤬	falling diagonal crossing rising diagonal	arrows
+⤭	south east arrow crossing north east arrow	arrows
+⤮	north east arrow crossing south east arrow	arrows
+⤯	falling diagonal crossing north east arrow	arrows
+⤰	rising diagonal crossing south east arrow	arrows
+⤱	north east arrow crossing north west arrow	arrows
+⤲	north west arrow crossing north east arrow	arrows
+⤳	wave arrow pointing directly right	arrows
+⤶	arrow pointing downwards then curving leftwards	arrows
+⤷	arrow pointing downwards then curving rightwards	arrows
+⤸	right-side arc clockwise arrow	arrows
+⤹	left-side arc anticlockwise arrow	arrows
+⤺	top arc anticlockwise arrow	arrows
+⤻	bottom arc anticlockwise arrow	arrows
+⤼	top arc clockwise arrow with minus	arrows
+⤽	top arc anticlockwise arrow with plus	arrows
+⤾	lower right semicircular clockwise arrow	arrows
+⤿	lower left semicircular anticlockwise arrow	arrows
+⥀	anticlockwise closed circle arrow	arrows
+⥁	clockwise closed circle arrow	arrows
+⥂	rightwards arrow above short leftwards arrow	arrows
+⥃	leftwards arrow above short rightwards arrow	arrows
+⥄	short rightwards arrow above leftwards arrow	arrows
+⥅	rightwards arrow with plus below	arrows
+⥆	leftwards arrow with plus below	arrows
+⥇	rightwards arrow through x	arrows
+⥈	left right arrow through small circle	arrows
+⥉	upwards two-headed arrow from small circle	arrows
+⥊	left barb up right barb down harpoon	arrows
+⥋	left barb down right barb up harpoon	arrows
+⥌	up barb right down barb left harpoon	arrows
+⥍	up barb left down barb right harpoon	arrows
+⥎	left barb up right barb up harpoon	arrows
+⥏	up barb right down barb right harpoon	arrows
+⥐	left barb down right barb down harpoon	arrows
+⥑	up barb left down barb left harpoon	arrows
+⥒	leftwards harpoon with barb up to bar	arrows
+⥓	rightwards harpoon with barb up to bar	arrows
+⥔	upwards harpoon with barb right to bar	arrows
+⥕	downwards harpoon with barb right to bar	arrows
+⥖	leftwards harpoon with barb down to bar	arrows
+⥗	rightwards harpoon with barb down to bar	arrows
+⥘	upwards harpoon with barb left to bar	arrows
+⥙	downwards harpoon with barb left to bar	arrows
+⥚	leftwards harpoon with barb up from bar	arrows
+⥛	rightwards harpoon with barb up from bar	arrows
+⥜	upwards harpoon with barb right from bar	arrows
+⥝	downwards harpoon with barb right from bar	arrows
+⥞	leftwards harpoon with barb down from bar	arrows
+⥟	rightwards harpoon with barb down from bar	arrows
+⥠	upwards harpoon with barb left from bar	arrows
+⥡	downwards harpoon with barb left from bar	arrows
+⥢	leftwards harpoon with barb up above leftwards harpoon with barb down	arrows
+⥣	upwards harpoon with barb left beside upwards harpoon with barb right	arrows
+⥤	rightwards harpoon with barb up above rightwards harpoon with barb down	arrows
+⥥	downwards harpoon with barb left beside downwards harpoon with barb right	arrows
+⥦	leftwards harpoon with barb up above rightwards harpoon with barb up	arrows
+⥧	leftwards harpoon with barb down above rightwards harpoon with barb down	arrows
+⥨	rightwards harpoon with barb up above leftwards harpoon with barb up	arrows
+⥩	rightwards harpoon with barb down above leftwards harpoon with barb down	arrows
+⥪	leftwards harpoon with barb up above long dash	arrows
+⥫	leftwards harpoon with barb down below long dash	arrows
+⥬	rightwards harpoon with barb up above long dash	arrows
+⥭	rightwards harpoon with barb down below long dash	arrows
+⥮	upwards harpoon with barb left beside downwards harpoon with barb right	arrows
+⥯	downwards harpoon with barb left beside upwards harpoon with barb right	arrows
+⥰	right double arrow with rounded head	arrows
+⥱	equals sign above rightwards arrow	arrows
+⥲	tilde operator above rightwards arrow	arrows
+⥳	leftwards arrow above tilde operator	arrows
+⥴	rightwards arrow above tilde operator	arrows
+⥵	rightwards arrow above almost equal to	arrows
+⥶	less-than above leftwards arrow	arrows
+⥷	leftwards arrow through less-than	arrows
+⥸	greater-than above rightwards arrow	arrows
+⥹	subset above rightwards arrow	arrows
+⥺	leftwards arrow through subset	arrows
+⥻	superset above leftwards arrow	arrows
+⥼	left fish tail	arrows
+⥽	right fish tail	arrows
+⥾	up fish tail	arrows
+⥿	down fish tail	arrows
+⨀	n-ary circled dot operator	maths
+⨁	n-ary circled plus operator	maths
+⨂	n-ary circled times operator	maths
+⨃	n-ary union operator with dot	maths
+⨄	n-ary union operator with plus	maths
+⨅	n-ary square intersection operator	maths
+⨆	n-ary square union operator	maths
+⨇	two logical and operator	maths
+⨈	two logical or operator	maths
+⨉	n-ary times operator	maths
+⨊	modulo two sum	maths
+⨋	summation with integral	maths
+⨌	quadruple integral operator	maths
+⨍	finite part integral	maths
+⨎	integral with double stroke	maths
+⨏	integral average with slash	maths
+⨐	circulation function	maths
+⨑	anticlockwise integration	maths
+⨒	line integration with rectangular path around pole	maths
+⨓	line integration with semicircular path around pole	maths
+⨔	line integration not including the pole	maths
+⨕	integral around a point operator	maths
+⨖	quaternion integral operator	maths
+⨗	integral with leftwards arrow with hook	maths
+⨘	integral with times sign	maths
+⨙	integral with intersection	maths
+⨚	integral with union	maths
+⨛	integral with overbar	maths
+⨜	integral with underbar	maths
+⨝	join	maths
+⨞	large left triangle operator	maths
+⨟	z notation schema composition	maths
+⨠	z notation schema piping	maths
+⨡	z notation schema projection	maths
+⨢	plus sign with small circle above	maths
+⨣	plus sign with circumflex accent above	maths
+⨤	plus sign with tilde above	maths
+⨥	plus sign with dot below	maths
+⨦	plus sign with tilde below	maths
+⨧	plus sign with subscript two	maths
+⨨	plus sign with black triangle	maths
+⨩	minus sign with comma above	maths
+⨪	minus sign with dot below	maths
+⨫	minus sign with falling dots	maths
+⨬	minus sign with rising dots	maths
+⨭	plus sign in left half circle	maths
+⨮	plus sign in right half circle	maths
+⨯	vector or cross product	maths
+⨰	multiplication sign with dot above	maths
+⨱	multiplication sign with underbar	maths
+⨲	semidirect product with bottom closed	maths
+⨳	smash product	maths
+⨴	multiplication sign in left half circle	maths
+⨵	multiplication sign in right half circle	maths
+⨶	circled multiplication sign with circumflex accent	maths
+⨷	multiplication sign in double circle	maths
+⨸	circled division sign	maths
+⨹	plus sign in triangle	maths
+⨺	minus sign in triangle	maths
+⨻	multiplication sign in triangle	maths
+⨼	interior product	maths
+⨽	righthand interior product	maths
+⨾	z notation relational composition	maths
+⨿	amalgamation or coproduct	maths
+⩀	intersection with dot	maths
+⩁	union with minus sign	maths
+⩂	union with overbar	maths
+⩃	intersection with overbar	maths
+⩄	intersection with logical and	maths
+⩅	union with logical or	maths
+⩆	union above intersection	maths
+⩇	intersection above union	maths
+⩈	union above bar above intersection	maths
+⩉	intersection above bar above union	maths
+⩊	union beside and joined with union	maths
+⩋	intersection beside and joined with intersection	maths
+⩌	closed union with serifs	maths
+⩍	closed intersection with serifs	maths
+⩎	double square intersection	maths
+⩏	double square union	maths
+⩐	closed union with serifs and smash product	maths
+⩑	logical and with dot above	maths
+⩒	logical or with dot above	maths
+⩓	double logical and	maths
+⩔	double logical or	maths
+⩕	two intersecting logical and	maths
+⩖	two intersecting logical or	maths
+⩗	sloping large or	maths
+⩘	sloping large and	maths
+⩙	logical or overlapping logical and	maths
+⩚	logical and with middle stem	maths
+⩛	logical or with middle stem	maths
+⩜	logical and with horizontal dash	maths
+⩝	logical or with horizontal dash	maths
+⩞	logical and with double overbar	maths
+⩟	logical and with underbar	maths
+⩠	logical and with double underbar	maths
+⩡	small vee with underbar	maths
+⩢	logical or with double overbar	maths
+⩣	logical or with double underbar	maths
+⩤	z notation domain antirestriction	maths
+⩥	z notation range antirestriction	maths
+⩦	equals sign with dot below	maths
+⩧	identical with dot above	maths
+⩨	triple horizontal bar with double vertical stroke	maths
+⩩	triple horizontal bar with triple vertical stroke	maths
+⩪	tilde operator with dot above	maths
+⩫	tilde operator with rising dots	maths
+⩬	similar minus similar	maths
+⩭	congruent with dot above	maths
+⩮	equals with asterisk	maths
+⩯	almost equal to with circumflex accent	maths
+⩰	approximately equal or equal to	maths
+⩱	equals sign above plus sign	maths
+⩲	plus sign above equals sign	maths
+⩳	equals sign above tilde operator	maths
+⩴	double colon equal	maths
+⩵	two consecutive equals signs	maths
+⩶	three consecutive equals signs	maths
+⩷	equals sign with two dots above and two dots below	maths
+⩸	equivalent with four dots above	maths
+⩹	less-than with circle inside	maths
+⩺	greater-than with circle inside	maths
+⩻	less-than with question mark above	maths
+⩼	greater-than with question mark above	maths
+⩽	less-than or slanted equal to	maths
+⩾	greater-than or slanted equal to	maths
+⩿	less-than or slanted equal to with dot inside	maths
+⪀	greater-than or slanted equal to with dot inside	maths
+⪁	less-than or slanted equal to with dot above	maths
+⪂	greater-than or slanted equal to with dot above	maths
+⪃	less-than or slanted equal to with dot above right	maths
+⪄	greater-than or slanted equal to with dot above left	maths
+⪅	less-than or approximate	maths
+⪆	greater-than or approximate	maths
+⪇	less-than and single-line not equal to	maths
+⪈	greater-than and single-line not equal to	maths
+⪉	less-than and not approximate	maths
+⪊	greater-than and not approximate	maths
+⪋	less-than above double-line equal above greater-than	maths
+⪌	greater-than above double-line equal above less-than	maths
+⪍	less-than above similar or equal	maths
+⪎	greater-than above similar or equal	maths
+⪏	less-than above similar above greater-than	maths
+⪐	greater-than above similar above less-than	maths
+⪑	less-than above greater-than above double-line equal	maths
+⪒	greater-than above less-than above double-line equal	maths
+⪓	less-than above slanted equal above greater-than above slanted equal	maths
+⪔	greater-than above slanted equal above less-than above slanted equal	maths
+⪕	slanted equal to or less-than	maths
+⪖	slanted equal to or greater-than	maths
+⪗	slanted equal to or less-than with dot inside	maths
+⪘	slanted equal to or greater-than with dot inside	maths
+⪙	double-line equal to or less-than	maths
+⪚	double-line equal to or greater-than	maths
+⪛	double-line slanted equal to or less-than	maths
+⪜	double-line slanted equal to or greater-than	maths
+⪝	similar or less-than	maths
+⪞	similar or greater-than	maths
+⪟	similar above less-than above equals sign	maths
+⪠	similar above greater-than above equals sign	maths
+⪡	double nested less-than	maths
+⪢	double nested greater-than	maths
+⪣	double nested less-than with underbar	maths
+⪤	greater-than overlapping less-than	maths
+⪥	greater-than beside less-than	maths
+⪦	less-than closed by curve	maths
+⪧	greater-than closed by curve	maths
+⪨	less-than closed by curve above slanted equal	maths
+⪩	greater-than closed by curve above slanted equal	maths
+⪪	smaller than	maths
+⪫	larger than	maths
+⪬	smaller than or equal to	maths
+⪭	larger than or equal to	maths
+⪮	equals sign with bumpy above	maths
+⪯	precedes above single-line equals sign	maths
+⪰	succeeds above single-line equals sign	maths
+⪱	precedes above single-line not equal to	maths
+⪲	succeeds above single-line not equal to	maths
+⪳	precedes above equals sign	maths
+⪴	succeeds above equals sign	maths
+⪵	precedes above not equal to	maths
+⪶	succeeds above not equal to	maths
+⪷	precedes above almost equal to	maths
+⪸	succeeds above almost equal to	maths
+⪹	precedes above not almost equal to	maths
+⪺	succeeds above not almost equal to	maths
+⪻	double precedes	maths
+⪼	double succeeds	maths
+⪽	subset with dot	maths
+⪾	superset with dot	maths
+⪿	subset with plus sign below	maths
+⫀	superset with plus sign below	maths
+⫁	subset with multiplication sign below	maths
+⫂	superset with multiplication sign below	maths
+⫃	subset of or equal to with dot above	maths
+⫄	superset of or equal to with dot above	maths
+⫅	subset of above equals sign	maths
+⫆	superset of above equals sign	maths
+⫇	subset of above tilde operator	maths
+⫈	superset of above tilde operator	maths
+⫉	subset of above almost equal to	maths
+⫊	superset of above almost equal to	maths
+⫋	subset of above not equal to	maths
+⫌	superset of above not equal to	maths
+⫍	square left open box operator	maths
+⫎	square right open box operator	maths
+⫏	closed subset	maths
+⫐	closed superset	maths
+⫑	closed subset or equal to	maths
+⫒	closed superset or equal to	maths
+⫓	subset above superset	maths
+⫔	superset above subset	maths
+⫕	subset above subset	maths
+⫖	superset above superset	maths
+⫗	superset beside subset	maths
+⫘	superset beside and joined by dash with subset	maths
+⫙	element of opening downwards	maths
+⫚	pitchfork with tee top	maths
+⫛	transversal intersection	maths
+⫝̸	forking	maths
+⫝	nonforking	maths
+⫞	short left tack	maths
+⫟	short down tack	maths
+⫠	short up tack	maths
+⫡	perpendicular with s	maths
+⫢	vertical bar triple right turnstile	maths
+⫣	double vertical bar left turnstile	maths
+⫤	vertical bar double left turnstile	maths
+⫥	double vertical bar double left turnstile	maths
+⫦	long dash from left member of double vertical	maths
+⫧	short down tack with overbar	maths
+⫨	short up tack with underbar	maths
+⫩	short up tack above short down tack	maths
+⫪	double down tack	maths
+⫫	double up tack	maths
+⫬	double stroke not sign	maths
+⫭	reversed double stroke not sign	maths
+⫮	does not divide with reversed negation slash	maths
+⫯	vertical line with circle above	maths
+⫰	vertical line with circle below	maths
+⫱	down tack with circle below	maths
+⫲	parallel with horizontal stroke	maths
+⫳	parallel with tilde operator	maths
+⫴	triple vertical bar binary relation	maths
+⫵	triple vertical bar with horizontal stroke	maths
+⫶	triple colon operator	maths
+⫷	triple nested less-than	maths
+⫸	triple nested greater-than	maths
+⫹	double-line slanted less-than or equal to	maths
+⫺	double-line slanted greater-than or equal to	maths
+⫻	triple solidus binary relation	maths
+⫼	large triple vertical bar operator	maths
+⫽	double solidus operator	maths
+⫾	white vertical bar	maths
+⫿	n-ary white vertical bar	maths
+⬀	north east white arrow	arrows symbols
+⬁	north west white arrow	arrows symbols
+⬂	south east white arrow	arrows symbols
+⬃	south west white arrow	arrows symbols
+⬄	left right white arrow	arrows symbols
+⬈	north east black arrow	arrows symbols
+⬉	north west black arrow	arrows symbols
+⬊	south east black arrow	arrows symbols
+⬋	south west black arrow	arrows symbols
+⬌	left right black arrow	arrows symbols
+⬍	up down black arrow	arrows symbols
+⬎	rightwards arrow with tip downwards	arrows symbols
+⬏	rightwards arrow with tip upwards	arrows symbols
+⬐	leftwards arrow with tip downwards	arrows symbols
+⬑	leftwards arrow with tip upwards	arrows symbols
+⬒	square with top half black	arrows symbols
+⬓	square with bottom half black	arrows symbols
+⬔	square with upper right diagonal half black	arrows symbols
+⬕	square with lower left diagonal half black	arrows symbols
+⬖	diamond with left half black	arrows symbols
+⬗	diamond with right half black	arrows symbols
+⬘	diamond with top half black	arrows symbols
+⬙	diamond with bottom half black	arrows symbols
+⬚	dotted square	arrows symbols
+⬝	black very small square	arrows symbols
+⬞	white very small square	arrows symbols
+⬟	black pentagon	arrows symbols
+⬠	white pentagon	arrows symbols
+⬡	white hexagon	arrows symbols
+⬢	black hexagon	arrows symbols
+⬣	horizontal black hexagon	arrows symbols
+⬤	black large circle	arrows symbols
+⬥	black medium diamond	arrows symbols
+⬦	white medium diamond	arrows symbols
+⬧	black medium lozenge	arrows symbols
+⬨	white medium lozenge	arrows symbols
+⬩	black small diamond	arrows symbols
+⬪	black small lozenge	arrows symbols
+⬫	white small lozenge	arrows symbols
+⬬	black horizontal ellipse	arrows symbols
+⬭	white horizontal ellipse	arrows symbols
+⬮	black vertical ellipse	arrows symbols
+⬯	white vertical ellipse	arrows symbols
+⬰	left arrow with small circle	arrows symbols
+⬱	three leftwards arrows	arrows symbols
+⬲	left arrow with circled plus	arrows symbols
+⬳	long leftwards squiggle arrow	arrows symbols
+⬴	leftwards two-headed arrow with vertical stroke	arrows symbols
+⬵	leftwards two-headed arrow with double vertical stroke	arrows symbols
+⬶	leftwards two-headed arrow from bar	arrows symbols
+⬷	leftwards two-headed triple dash arrow	arrows symbols
+⬸	leftwards arrow with dotted stem	arrows symbols
+⬹	leftwards arrow with tail with vertical stroke	arrows symbols
+⬺	leftwards arrow with tail with double vertical stroke	arrows symbols
+⬻	leftwards two-headed arrow with tail	arrows symbols
+⬼	leftwards two-headed arrow with tail with vertical stroke	arrows symbols
+⬽	leftwards two-headed arrow with tail with double vertical stroke	arrows symbols
+⬾	leftwards arrow through x	arrows symbols
+⬿	wave arrow pointing directly left	arrows symbols
+⭀	equals sign above leftwards arrow	arrows symbols
+⭁	reverse tilde operator above leftwards arrow	arrows symbols
+⭂	leftwards arrow above reverse almost equal to	arrows symbols
+⭃	rightwards arrow through greater-than	arrows symbols
+⭄	rightwards arrow through superset	arrows symbols
+⭅	leftwards quadruple arrow	arrows symbols
+⭆	rightwards quadruple arrow	arrows symbols
+⭇	reverse tilde operator above rightwards arrow	arrows symbols
+⭈	rightwards arrow above reverse almost equal to	arrows symbols
+⭉	tilde operator above leftwards arrow	arrows symbols
+⭊	leftwards arrow above almost equal to	arrows symbols
+⭋	leftwards arrow above reverse tilde operator	arrows symbols
+⭌	rightwards arrow above reverse tilde operator	arrows symbols
+⭍	downwards triangle-headed zigzag arrow	arrows symbols
+⭎	short slanted north arrow	arrows symbols
+⭏	short backslanted south arrow	arrows symbols
+⭑	black small star	arrows symbols
+⭒	white small star	arrows symbols
+⭓	black right-pointing pentagon	arrows symbols
+⭔	white right-pointing pentagon	arrows symbols
+⭖	heavy oval with oval inside	arrows symbols
+⭗	heavy circle with circle inside	arrows symbols
+⭘	heavy circle	arrows symbols
+⭙	heavy circled saltire	arrows symbols
+⭚	slanted north arrow with hooked head	arrows symbols
+⭛	backslanted south arrow with hooked tail	arrows symbols
+⭜	slanted north arrow with horizontal tail	arrows symbols
+⭝	backslanted south arrow with horizontal tail	arrows symbols
+⭞	bent arrow pointing downwards then north east	arrows symbols
+⭟	short bent arrow pointing downwards then north east	arrows symbols
+⭠	leftwards triangle-headed arrow	arrows symbols
+⭡	upwards triangle-headed arrow	arrows symbols
+⭢	rightwards triangle-headed arrow	arrows symbols
+⭣	downwards triangle-headed arrow	arrows symbols
+⭤	left right triangle-headed arrow	arrows symbols
+⭥	up down triangle-headed arrow	arrows symbols
+⭦	north west triangle-headed arrow	arrows symbols
+⭧	north east triangle-headed arrow	arrows symbols
+⭨	south east triangle-headed arrow	arrows symbols
+⭩	south west triangle-headed arrow	arrows symbols
+⭪	leftwards triangle-headed dashed arrow	arrows symbols
+⭫	upwards triangle-headed dashed arrow	arrows symbols
+⭬	rightwards triangle-headed dashed arrow	arrows symbols
+⭭	downwards triangle-headed dashed arrow	arrows symbols
+⭮	clockwise triangle-headed open circle arrow	arrows symbols
+⭯	anticlockwise triangle-headed open circle arrow	arrows symbols
+⭰	leftwards triangle-headed arrow to bar	arrows symbols
+⭱	upwards triangle-headed arrow to bar	arrows symbols
+⭲	rightwards triangle-headed arrow to bar	arrows symbols
+⭳	downwards triangle-headed arrow to bar	arrows symbols
+⭶	north west triangle-headed arrow to bar	arrows symbols
+⭷	north east triangle-headed arrow to bar	arrows symbols
+⭸	south east triangle-headed arrow to bar	arrows symbols
+⭹	south west triangle-headed arrow to bar	arrows symbols
+⭺	leftwards triangle-headed arrow with double horizontal stroke	arrows symbols
+⭻	upwards triangle-headed arrow with double horizontal stroke	arrows symbols
+⭼	rightwards triangle-headed arrow with double horizontal stroke	arrows symbols
+⭽	downwards triangle-headed arrow with double horizontal stroke	arrows symbols
+⭾	horizontal tab key	arrows symbols
+⭿	vertical tab key	arrows symbols
+⮀	leftwards triangle-headed arrow over rightwards triangle-headed arrow	arrows symbols
+⮁	upwards triangle-headed arrow leftwards of downwards triangle-headed arrow	arrows symbols
+⮂	rightwards triangle-headed arrow over leftwards triangle-headed arrow	arrows symbols
+⮃	downwards triangle-headed arrow leftwards of upwards triangle-headed arrow	arrows symbols
+⮄	leftwards triangle-headed paired arrows	arrows symbols
+⮅	upwards triangle-headed paired arrows	arrows symbols
+⮆	rightwards triangle-headed paired arrows	arrows symbols
+⮇	downwards triangle-headed paired arrows	arrows symbols
+⮈	leftwards black circled white arrow	arrows symbols
+⮉	upwards black circled white arrow	arrows symbols
+⮊	rightwards black circled white arrow	arrows symbols
+⮋	downwards black circled white arrow	arrows symbols
+⮌	anticlockwise triangle-headed right u-shaped arrow	arrows symbols
+⮍	anticlockwise triangle-headed bottom u-shaped arrow	arrows symbols
+⮎	anticlockwise triangle-headed left u-shaped arrow	arrows symbols
+⮏	anticlockwise triangle-headed top u-shaped arrow	arrows symbols
+⮐	return left	arrows symbols
+⮑	return right	arrows symbols
+⮒	newline left	arrows symbols
+⮓	newline right	arrows symbols
+⮔	four corner arrows circling anticlockwise	arrows symbols
+⮕	rightwards black arrow	arrows symbols
+⮖	equals sign with infinity above	arrows symbols
+⮗	symbol for type a electronics	arrows symbols
+⮘	three-d top-lighted leftwards equilateral arrowhead	arrows symbols
+⮙	three-d right-lighted upwards equilateral arrowhead	arrows symbols
+⮚	three-d top-lighted rightwards equilateral arrowhead	arrows symbols
+⮛	three-d left-lighted downwards equilateral arrowhead	arrows symbols
+⮜	black leftwards equilateral arrowhead	arrows symbols
+⮝	black upwards equilateral arrowhead	arrows symbols
+⮞	black rightwards equilateral arrowhead	arrows symbols
+⮟	black downwards equilateral arrowhead	arrows symbols
+⮠	downwards triangle-headed arrow with long tip leftwards	arrows symbols
+⮡	downwards triangle-headed arrow with long tip rightwards	arrows symbols
+⮢	upwards triangle-headed arrow with long tip leftwards	arrows symbols
+⮣	upwards triangle-headed arrow with long tip rightwards	arrows symbols
+⮤	leftwards triangle-headed arrow with long tip upwards	arrows symbols
+⮥	rightwards triangle-headed arrow with long tip upwards	arrows symbols
+⮦	leftwards triangle-headed arrow with long tip downwards	arrows symbols
+⮧	rightwards triangle-headed arrow with long tip downwards	arrows symbols
+⮨	black curved downwards and leftwards arrow	arrows symbols
+⮩	black curved downwards and rightwards arrow	arrows symbols
+⮪	black curved upwards and leftwards arrow	arrows symbols
+⮫	black curved upwards and rightwards arrow	arrows symbols
+⮬	black curved leftwards and upwards arrow	arrows symbols
+⮭	black curved rightwards and upwards arrow	arrows symbols
+⮮	black curved leftwards and downwards arrow	arrows symbols
+⮯	black curved rightwards and downwards arrow	arrows symbols
+⮰	ribbon arrow down left	arrows symbols
+⮱	ribbon arrow down right	arrows symbols
+⮲	ribbon arrow up left	arrows symbols
+⮳	ribbon arrow up right	arrows symbols
+⮴	ribbon arrow left up	arrows symbols
+⮵	ribbon arrow right up	arrows symbols
+⮶	ribbon arrow left down	arrows symbols
+⮷	ribbon arrow right down	arrows symbols
+⮸	upwards white arrow from bar with horizontal bar	arrows symbols
+⮹	up arrowhead in a rectangle box	arrows symbols
+⮺	overlapping white squares	arrows symbols
+⮻	overlapping white and black squares	arrows symbols
+⮼	overlapping black squares	arrows symbols
+⮽	ballot box with light x	arrows symbols
+⮾	circled x	arrows symbols
+⮿	circled bold x	arrows symbols
+⯀	black square centred	arrows symbols
+⯁	black diamond centred	arrows symbols
+⯂	turned black pentagon	arrows symbols
+⯃	horizontal black octagon	arrows symbols
+⯄	black octagon	arrows symbols
+⯅	black medium up-pointing triangle centred	arrows symbols
+⯆	black medium down-pointing triangle centred	arrows symbols
+⯇	black medium left-pointing triangle centred	arrows symbols
+⯈	black medium right-pointing triangle centred	arrows symbols
+⯉	neptune form two	arrows symbols
+⯊	top half black circle	arrows symbols
+⯋	bottom half black circle	arrows symbols
+⯌	light four pointed black cusp	arrows symbols
+⯍	rotated light four pointed black cusp	arrows symbols
+⯎	white four pointed cusp	arrows symbols
+⯏	rotated white four pointed cusp	arrows symbols
+⯐	square position indicator	arrows symbols
+⯑	uncertainty sign	arrows symbols
+⯒	group mark	arrows symbols
+⯓	pluto form two	arrows symbols
+⯔	pluto form three	arrows symbols
+⯕	pluto form four	arrows symbols
+⯖	pluto form five	arrows symbols
+⯗	transpluto	arrows symbols
+⯘	proserpina	arrows symbols
+⯙	astraea	arrows symbols
+⯚	hygiea	arrows symbols
+⯛	pholus	arrows symbols
+⯜	nessus	arrows symbols
+⯝	white moon selena	arrows symbols
+⯞	black diamond on cross	arrows symbols
+⯟	true light moon arta	arrows symbols
+⯠	cupido	arrows symbols
+⯡	hades	arrows symbols
+⯢	zeus	arrows symbols
+⯣	kronos	arrows symbols
+⯤	apollon	arrows symbols
+⯥	admetos	arrows symbols
+⯦	vulcanus	arrows symbols
+⯧	poseidon	arrows symbols
+⯨	left half black star	arrows symbols
+⯩	right half black star	arrows symbols
+⯪	star with left half black	arrows symbols
+⯫	star with right half black	arrows symbols
+⯬	leftwards two-headed arrow with triangle arrowheads	arrows symbols
+⯭	upwards two-headed arrow with triangle arrowheads	arrows symbols
+⯮	rightwards two-headed arrow with triangle arrowheads	arrows symbols
+⯯	downwards two-headed arrow with triangle arrowheads	arrows symbols
+⯰	eris form one	arrows symbols
+⯱	eris form two	arrows symbols
+⯲	sedna	arrows symbols
+⯳	russian astrological symbol vigintile	arrows symbols
+⯴	russian astrological symbol novile	arrows symbols
+⯵	russian astrological symbol quintile	arrows symbols
+⯶	russian astrological symbol binovile	arrows symbols
+⯷	russian astrological symbol sentagon	arrows symbols
+⯸	russian astrological symbol tredecile	arrows symbols
+⯹	equals sign with infinity below	arrows symbols
+⯺	united symbol	arrows symbols
+⯻	separated symbol	arrows symbols
+⯼	doubled symbol	arrows symbols
+⯽	passed symbol	arrows symbols
+⯾	reversed right angle	arrows symbols
+⯿	hellschreiber pause symbol	arrows symbols

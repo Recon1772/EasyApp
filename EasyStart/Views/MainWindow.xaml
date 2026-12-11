@@ -1,0 +1,1141 @@
+<Window x:Class="EasyStart.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:EasyStart.ViewModels"
+        xmlns:nt="clr-namespace:EasyApp.Theme;assembly=EasyApp.Theme"
+        xmlns:local="clr-namespace:EasyStart.Views"
+        xmlns:qt="clr-namespace:EasyStart.Services.QuickToggles"
+        Title="EasyStart" Width="900" Height="620"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        FontFamily="{StaticResource BodyFont}" Foreground="{DynamicResource FgBrush}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        PreviewKeyDown="Window_PreviewKeyDown" PreviewTextInput="Window_PreviewTextInput"
+        Deactivated="Window_Deactivated">
+
+    <Window.Resources>
+        <!-- App icon with a placeholder glyph until the icon has been extracted -->
+        <DataTemplate x:Key="AppIcon" DataType="{x:Type vm:LaunchItem}">
+            <Grid>
+                <TextBlock x:Name="Ph" Text="{Binding Glyph}" Style="{StaticResource Glyph}" FontSize="18" Foreground="{DynamicResource SubBrush}" Visibility="Collapsed" />
+                <Image Source="{Binding Icon}" RenderOptions.BitmapScalingMode="HighQuality" />
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Icon}" Value="{x:Null}">
+                    <Setter TargetName="Ph" Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:LetterHeader}">
+            <TextBlock Text="{Binding Letter}" Style="{StaticResource Header}" FontSize="16" Margin="10,14,0,4" Foreground="{DynamicResource FgBrush}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:AppEntry}">
+            <nt:AccessibleBorder Role="ListItem" AutomationProperties.Name="{Binding Name}" Style="{StaticResource HoverBorder}" CornerRadius="{x:Static nt:Radius.Control}" Padding="10,6" Focusable="True" KeyDown="Item_KeyDown"
+                    MouseLeftButtonUp="AppRow_Click" MouseRightButtonUp="App_RightClick">
+                <StackPanel Orientation="Horizontal">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource AppIcon}" Width="24" Height="24" />
+                    <TextBlock Text="{Binding Name}" Margin="12,0,0,0" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </nt:AccessibleBorder>
+        </DataTemplate>
+        <!-- Quick toggle: filled with the accent while on (Tag = on/off) -->
+        <Style x:Key="QuickTile" TargetType="Button">
+            <!-- Screen readers: the tooltip, else the visible text (never an icon glyph) -->
+            <Setter Property="AutomationProperties.Name">
+                <Setter.Value>
+                    <MultiBinding Converter="{StaticResource AccessibleNameConverter}">
+                        <Binding Path="ToolTip" RelativeSource="{RelativeSource Self}" />
+                        <Binding Path="Content" RelativeSource="{RelativeSource Self}" />
+                        <!-- re-read after layout: content built in XAML has no text yet when Content is first set -->
+                        <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
+                    </MultiBinding>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource NothingFocus}" />
+            <Setter Property="Foreground" Value="{DynamicResource FgBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="{x:Static nt:Radius.Panel}" Background="{DynamicResource HoverBrush}" Padding="9,7" Margin="2">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectBrush}" />
+                                <Setter TargetName="Bd" Property="TextElement.Foreground" Value="{DynamicResource SelectFgBrush}" />
+                            </Trigger>
+                            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Thin slider with a round thumb (same look as Icon Studio's) -->
+        <Style x:Key="QuickSliderThumb" TargetType="Thumb">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Ellipse Width="12" Height="12" Fill="{DynamicResource FgBrush}" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="QuickSlider" TargetType="Slider">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource NothingFocus}" />
+            <Setter Property="IsMoveToPointEnabled" Value="True" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid Height="18" Background="Transparent">
+                            <Border Height="4" CornerRadius="2" Background="{DynamicResource TrackBrush}" VerticalAlignment="Center" />
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge" Focusable="False" OverridesDefaultStyle="True">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="4" CornerRadius="2" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge" Focusable="False" OverridesDefaultStyle="True">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource QuickSliderThumb}" />
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ResultItem" TargetType="ListBoxItem">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+            <Setter Property="Foreground" Value="{DynamicResource FgBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd" CornerRadius="{x:Static nt:Radius.Panel}" Padding="12,8" Margin="0,1" Background="Transparent" Cursor="Hand">
+                            <Grid>
+                                <Border x:Name="Bar" Width="3" Height="18" CornerRadius="1.5" Background="{DynamicResource AccentBrush}"
+                                        HorizontalAlignment="Left" Margin="-8,0,0,0" Visibility="Hidden" />
+                                <ContentPresenter />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectBrush}" />
+                                <Setter TargetName="Bd" Property="TextElement.Foreground" Value="{DynamicResource SelectFgBrush}" />
+                                <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ===== Widget cards (one template per widget type) ===== -->
+        <DataTemplate DataType="{x:Type vm:CalendarWidget}">
+            <Border Style="{StaticResource Card}" Padding="12,9,10,9">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding DayName}" Style="{StaticResource Header}" FontSize="10.5" HorizontalAlignment="Left" />
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding DayNumber}" FontFamily="{StaticResource DotoFont}" FontSize="34" LineHeight="36" LineStackingStrategy="BlockLineHeight" />
+                            <Ellipse Width="5" Height="5" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Top" Margin="3,6,0,0" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding Month}" Style="{StaticResource Header}" FontSize="10.5" HorizontalAlignment="Left" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Status}" Foreground="{DynamicResource SubBrush}" FontSize="11.5" TextWrapping="Wrap">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Status}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <ItemsControl ItemsSource="{Binding Lines}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:AgendaLine}">
+                                    <StackPanel Margin="0,1,0,3" ToolTip="{Binding Tip}" Background="Transparent">
+                                        <TextBlock Text="{Binding When}" FontFamily="{StaticResource DotoFont}" FontSize="11" Foreground="{DynamicResource AccentTextBrush}" />
+                                        <TextBlock Text="{Binding Subject}" FontSize="11.5" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:MediaWidget}">
+            <Border Style="{StaticResource Card}" Padding="10,9,10,6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <!-- Album art, or a note glyph when the app gives none -->
+                    <Grid Width="40" Height="40" VerticalAlignment="Top">
+                        <Border CornerRadius="{x:Static nt:Radius.Small}" Background="{DynamicResource HoverBrush}">
+                            <TextBlock Text="&#xE8D6;" Style="{StaticResource Glyph}" FontSize="15" Foreground="{DynamicResource SubBrush}" />
+                        </Border>
+                        <Border CornerRadius="{x:Static nt:Radius.Small}" Visibility="{Binding HasArt, Converter={StaticResource BoolToVis}}">
+                            <Border.Background>
+                                <ImageBrush ImageSource="{Binding Art}" Stretch="UniformToFill" />
+                            </Border.Background>
+                        </Border>
+                    </Grid>
+                    <StackPanel Grid.Column="1" Margin="9,1,0,0" VerticalAlignment="Top">
+                        <TextBlock Text="{Binding Title}" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}" />
+                        <TextBlock Text="{Binding Artist}" FontSize="11" Foreground="{DynamicResource SubBrush}" TextTrimming="CharacterEllipsis"
+                                   Visibility="{Binding HasArtist, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button Style="{StaticResource GhostButton}" Padding="9,4" Click="MediaPrevious_Click" IsEnabled="{Binding CanPrevious}" ToolTip="Previous">
+                            <TextBlock Text="&#xE892;" Style="{StaticResource Glyph}" FontSize="11" />
+                        </Button>
+                        <Button Style="{StaticResource GhostButton}" Padding="9,4" Margin="4,0" Click="MediaPlayPause_Click" ToolTip="Play or pause">
+                            <TextBlock Text="{Binding PlayGlyph}" Style="{StaticResource Glyph}" FontSize="13" Foreground="{DynamicResource AccentTextBrush}" />
+                        </Button>
+                        <Button Style="{StaticResource GhostButton}" Padding="9,4" Click="MediaNext_Click" IsEnabled="{Binding CanNext}" ToolTip="Next">
+                            <TextBlock Text="&#xE893;" Style="{StaticResource Glyph}" FontSize="11" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:WeatherWidget}">
+            <nt:AccessibleBorder AutomationProperties.HelpText="Weather" Style="{StaticResource Card}" Padding="12,9,10,8" ToolTip="{Binding Tip}" Background="{DynamicResource CardBrush}"
+                    MouseLeftButtonUp="Weather_Click" Focusable="True" KeyDown="Item_KeyDown" FocusVisualStyle="{StaticResource NothingFocus}">
+                <Grid>
+                    <!-- No reading yet: say why (click opens Settings) -->
+                    <TextBlock Text="{Binding Message}" Foreground="{DynamicResource SubBrush}" FontSize="11.5" TextWrapping="Wrap" VerticalAlignment="Center"
+                               Cursor="Hand" Visibility="{Binding HasMessage, Converter={StaticResource BoolToVis}}" />
+                    <Grid Visibility="{Binding HasReading, Converter={StaticResource BoolToVis}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="{Binding Place}" Style="{StaticResource Header}" FontSize="10.5" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" />
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Temperature}" FontFamily="{StaticResource DotoFont}" FontSize="30" LineHeight="32" LineStackingStrategy="BlockLineHeight" />
+                            <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Condition}" FontFamily="{StaticResource DotoFont}" FontSize="11" Foreground="{DynamicResource AccentTextBrush}" TextWrapping="Wrap" MaxWidth="80" />
+                                <TextBlock Text="{Binding HighLow}" FontSize="10.5" Foreground="{DynamicResource SubBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock Grid.Row="2" Text="{Binding Updated}" FontFamily="{StaticResource DotoFont}" FontSize="10" Foreground="{DynamicResource SubBrush}" />
+                    </Grid>
+                </Grid>
+            </nt:AccessibleBorder>
+        </DataTemplate>
+
+        <!-- An outside plugin's card: text only, from theme brushes -->
+        <DataTemplate DataType="{x:Type vm:PluginWidget}">
+            <Border Style="{StaticResource Card}" Padding="12,9,12,8" AutomationProperties.Name="{Binding CardName}">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" Style="{StaticResource Header}" FontSize="10.5" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" Margin="0,0,0,2" />
+                    <TextBlock Text="{Binding Value}" FontFamily="{StaticResource DotoFont}" FontSize="24" TextTrimming="CharacterEllipsis"
+                               Visibility="{Binding HasValue, Converter={StaticResource BoolToVis}}" />
+                    <ItemsControl ItemsSource="{Binding Lines}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" FontSize="11" Foreground="{DynamicResource SubBrush}" TextTrimming="CharacterEllipsis" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:SystemWidget}">
+            <Border Style="{StaticResource Card}" Padding="12,9,12,8">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="SYSTEM" Style="{StaticResource Header}" FontSize="10.5" HorizontalAlignment="Left" Margin="0,0,0,1" />
+                    <Grid Margin="0,3,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="36" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="CPU" FontFamily="{StaticResource DotoFont}" FontSize="11" Foreground="{DynamicResource SubBrush}" VerticalAlignment="Center" />
+                        <Grid Grid.Column="1" Height="4" VerticalAlignment="Center">
+                            <Border CornerRadius="2" Background="{DynamicResource TrackBrush}" />
+                            <Border CornerRadius="2" Background="{DynamicResource AccentBrush}" RenderTransformOrigin="0,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform ScaleX="{Binding CpuFraction}" />
+                                </Border.RenderTransform>
+                            </Border>
+                        </Grid>
+                        <TextBlock Grid.Column="2" Text="{Binding CpuText}" FontFamily="{StaticResource DotoFont}" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Grid Margin="0,3,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="36" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="GPU" FontFamily="{StaticResource DotoFont}" FontSize="11" Foreground="{DynamicResource SubBrush}" VerticalAlignment="Center" />
+                        <Grid Grid.Column="1" Height="4" VerticalAlignment="Center">
+                            <Border CornerRadius="2" Background="{DynamicResource TrackBrush}" />
+                            <Border CornerRadius="2" Background="{DynamicResource AccentBrush}" RenderTransformOrigin="0,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform ScaleX="{Binding GpuFraction}" />
+                                </Border.RenderTransform>
+                            </Border>
+                        </Grid>
+                        <TextBlock Grid.Column="2" Text="{Binding GpuText}" FontFamily="{StaticResource DotoFont}" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Grid Margin="0,3,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="36" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="DISK" FontFamily="{StaticResource DotoFont}" FontSize="11" Foreground="{DynamicResource SubBrush}" VerticalAlignment="Center" />
+                        <Grid Grid.Column="1" Height="4" VerticalAlignment="Center">
+                            <Border CornerRadius="2" Background="{DynamicResource TrackBrush}" />
+                            <Border CornerRadius="2" Background="{DynamicResource AccentBrush}" RenderTransformOrigin="0,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform ScaleX="{Binding DiskFraction}" />
+                                </Border.RenderTransform>
+                            </Border>
+                        </Grid>
+                        <TextBlock Grid.Column="2" Text="{Binding DiskText}" FontFamily="{StaticResource DotoFont}" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <!-- Quick toggles and system shortcuts: one host in each column (layout editor), so moving one never
+             takes loaded elements out of the tree. Host Tag: toggle columns (5 or 2) / "wide" or "narrow". -->
+        <DataTemplate x:Key="TogglesTemplate">
+            <!-- Quick toggles: anything this PC doesn't have is hidden -->
+            <StackPanel>
+                <TextBlock Text="QUICK" Style="{StaticResource Header}" FontSize="12" Margin="8,0,0,4" />
+                <UniformGrid Columns="{Binding Tag, RelativeSource={RelativeSource AncestorType=ContentControl}}">
+                    <Button Style="{StaticResource QuickTile}" Tag="{Binding WifiOn}" Click="QuickWifi_Click" ToolTip="Wi-Fi"
+                            Visibility="{Binding HasWifi, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE701;" Style="{StaticResource Glyph}" FontSize="12" />
+                            <TextBlock Text="Wi-Fi" FontSize="11.5" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource QuickTile}" Tag="{Binding BluetoothOn}" Click="QuickBluetooth_Click" ToolTip="Bluetooth"
+                            Visibility="{Binding HasBluetooth, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE702;" Style="{StaticResource Glyph}" FontSize="12" />
+                            <TextBlock Text="Bluetooth" FontSize="11.5" Margin="7,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource QuickTile}" Tag="{Binding FocusOn}" Click="QuickFocus_Click"
+                            ToolTip="Focus session (Windows turns on Do not disturb during it)"
+                            Visibility="{Binding HasFocus, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE708;" Style="{StaticResource Glyph}" FontSize="12" />
+                            <TextBlock Text="Focus" FontSize="11.5" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource QuickTile}" Tag="{Binding DarkOn}" Click="QuickDark_Click" ToolTip="Windows dark mode">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE793;" Style="{StaticResource Glyph}" FontSize="12" />
+                            <TextBlock Text="Dark" FontSize="11.5" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource QuickTile}" Tag="{Binding ExpansionOn}" Click="QuickExpand_Click"
+                            ToolTip="Text expansion: typing a pinned snippet's code replaces it with the snippet">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8D2;" Style="{StaticResource Glyph}" FontSize="12" />
+                            <TextBlock Text="Expand" FontSize="11.5" Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </UniformGrid>
+                <Grid Margin="2,8,0,0" Visibility="{Binding HasVolume, Converter={StaticResource BoolToVis}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button Style="{StaticResource GhostButton}" Padding="6,4" Click="QuickMute_Click" ToolTip="Mute">
+                        <TextBlock Text="{Binding VolumeGlyph}" Style="{StaticResource Glyph}" FontSize="12" Width="14" />
+                    </Button>
+                    <Slider Grid.Column="1" Style="{StaticResource QuickSlider}" Minimum="0" Maximum="100" Margin="6,0,0,0"
+                            SmallChange="2" LargeChange="10" Value="{Binding Volume}" ToolTip="Volume" AutomationProperties.Name="Volume" />
+                    <Button Grid.Column="2" Style="{StaticResource GhostButton}" Padding="5,4" Margin="2,0,0,0" Click="QuickMixer_Click"
+                            ToolTip="Volume mixer: apps and output device">
+                        <TextBlock Text="{Binding MixerGlyph}" Style="{StaticResource Glyph}" FontSize="10" />
+                    </Button>
+                </Grid>
+                <!-- Volume mixer: each app playing sound, then the output devices -->
+                <StackPanel Margin="2,4,6,0" Visibility="{Binding MixerOpen, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="No app is playing sound" FontSize="11.5" Foreground="{DynamicResource SubBrush}" Margin="8,2,0,4"
+                               Visibility="{Binding NoMixerApps, Converter={StaticResource BoolToVis}}" />
+                    <ItemsControl ItemsSource="{Binding MixerApps}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:MixerAppItem}">
+                                <StackPanel Margin="0,2,0,2">
+                                    <StackPanel Orientation="Horizontal" Margin="8,0,0,0">
+                                        <Image Source="{Binding Icon}" Width="14" Height="14" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Name}" FontSize="11.5" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" MaxWidth="170" Foreground="{DynamicResource SubBrush}" />
+                                    </StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Button Style="{StaticResource GhostButton}" Padding="6,4" Click="MixerMute_Click" ToolTip="{Binding MuteTip}">
+                                            <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" FontSize="12" Width="14" />
+                                        </Button>
+                                        <Slider Grid.Column="1" Style="{StaticResource QuickSlider}" Minimum="0" Maximum="100" Margin="6,0,0,0"
+                                                SmallChange="2" LargeChange="10" Value="{Binding Level}" ToolTip="{Binding SliderName}"
+                                                AutomationProperties.Name="{Binding SliderName}" />
+                                    </Grid>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="OUTPUT" Style="{StaticResource Header}" FontSize="11" Margin="8,8,0,4"
+                               Visibility="{Binding CanSwitchOutput, Converter={StaticResource BoolToVis}}" />
+                    <ItemsControl ItemsSource="{Binding Outputs}" Focusable="False" Margin="6,0,0,0"
+                                  Visibility="{Binding CanSwitchOutput, Converter={StaticResource BoolToVis}}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type qt:OutputDevice}">
+                                <RadioButton Style="{StaticResource Pill}" GroupName="audioOutput" Margin="0,0,6,6" FontSize="11.5"
+                                             IsChecked="{Binding IsDefault, Mode=OneWay}" Click="MixerOutput_Click" ToolTip="{Binding Name}">
+                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" MaxWidth="150" />
+                                </RadioButton>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <Grid Margin="2,4,6,0" Visibility="{Binding HasBrightness, Converter={StaticResource BoolToVis}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="&#xE706;" Style="{StaticResource Glyph}" FontSize="12" Width="14" Margin="6,4" />
+                    <Slider Grid.Column="1" Style="{StaticResource QuickSlider}" Minimum="0" Maximum="100" Margin="6,0,0,0"
+                            SmallChange="5" LargeChange="10" Value="{Binding Brightness}" ToolTip="Brightness" AutomationProperties.Name="Brightness" />
+                </Grid>
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate x:Key="ShortcutsTemplate">
+            <ItemsControl ItemsSource="{Binding ShortcutGroups}">
+                <!-- In the wide left part the groups sit side by side (host Tag "wide") -->
+                <ItemsControl.Style>
+                    <Style TargetType="ItemsControl">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=ContentControl}}" Value="wide">
+                                <Setter Property="ItemsPanel">
+                                    <Setter.Value>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Rows="1" />
+                                        </ItemsPanelTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.Style>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:ShortcutGroup}">
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="{Binding Title}" Style="{StaticResource Header}" FontSize="12" Margin="8,0,0,4" />
+                            <ItemsControl ItemsSource="{Binding Items}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type vm:ShortcutItem}">
+                                        <Button Style="{StaticResource GhostButton}" Padding="8,5" HorizontalAlignment="Stretch" Click="Shortcut_Click" ToolTip="{Binding Name}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" FontSize="13" Width="18" Foreground="{DynamicResource SubBrush}" />
+                                                <TextBlock Text="{Binding Name}" FontSize="12.5" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DataTemplate>
+
+        <!-- Dot-matrix clock: lit dots in the text colour, the colon in the accent, unlit dots faint -->
+        <DataTemplate DataType="{x:Type vm:DotClockWidget}">
+            <Border Style="{StaticResource Card}" Padding="12,10" AutomationProperties.Name="{Binding TimeText}" ToolTip="{Binding TimeText}">
+                <Viewbox Stretch="Uniform">
+                    <ItemsControl ItemsSource="{Binding Dots}" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="7" Columns="{Binding Columns}" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:DotCell}">
+                                <Ellipse x:Name="Dot" Width="6" Height="6" Margin="1" Fill="{DynamicResource LineBrush}" />
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding On}" Value="True">
+                                        <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource FgBrush}" />
+                                    </DataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding On}" Value="True" />
+                                            <Condition Binding="{Binding Accent}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource AccentBrush}" />
+                                    </MultiDataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Viewbox>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:FocusTimerWidget}">
+            <Border Style="{StaticResource Card}" Padding="12,9,10,6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="{Binding PhaseText}" Style="{StaticResource Header}" FontSize="10.5" HorizontalAlignment="Left" />
+                    <TextBlock Grid.Row="1" Text="{Binding TimeText}" FontFamily="{StaticResource DotoFont}" FontSize="26" VerticalAlignment="Center"
+                               AutomationProperties.Name="{Binding TimeText, StringFormat=Time left {0}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource FgBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsBreak}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <Button Style="{StaticResource GhostButton}" Padding="9,4" Click="TimerStartPause_Click" ToolTip="{Binding StartName}" AutomationProperties.Name="{Binding StartName}">
+                            <TextBlock Text="{Binding StartGlyph}" Style="{StaticResource Glyph}" FontSize="12" Foreground="{DynamicResource AccentTextBrush}" />
+                        </Button>
+                        <Button Style="{StaticResource GhostButton}" Padding="9,4" Margin="4,0" Click="TimerSkip_Click" IsEnabled="{Binding CanSkip}" ToolTip="Skip to the next phase" AutomationProperties.Name="Skip">
+                            <TextBlock Text="&#xE893;" Style="{StaticResource Glyph}" FontSize="11" />
+                        </Button>
+                        <Button Style="{StaticResource GhostButton}" Padding="9,4" Click="TimerReset_Click" IsEnabled="{Binding CanReset}" ToolTip="Reset (stop and clear the rounds)" AutomationProperties.Name="Reset">
+                            <TextBlock Text="&#xE72C;" Style="{StaticResource Glyph}" FontSize="11" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Border x:Name="RootBorder" CornerRadius="{DynamicResource CardCornerRadius}" Background="{DynamicResource BgBrush}" KeyboardNavigation.TabNavigation="Cycle"
+            BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+            RenderTransformOrigin="0,1">
+        <!-- Zooms out of / back into the bottom-left corner, where the Start button is -->
+        <Border.RenderTransform>
+            <ScaleTransform x:Name="Zoom" />
+        </Border.RenderTransform>
+        <Grid>
+            <!-- Subtle dot grid -->
+            <Border x:Name="DotGridLayer" CornerRadius="{DynamicResource CardCornerRadius}" Background="{DynamicResource DotGridBrush}" IsHitTestVisible="False" />
+            <!-- Screen readers: result counts and the selected result are spoken from here (keyboard focus stays in search) -->
+            <TextBlock x:Name="LiveText" AutomationProperties.LiveSetting="Polite" Width="1" Height="1" Opacity="0"
+                       IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+            <Grid Margin="22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="200" />
+                </Grid.ColumnDefinitions>
+
+                <!-- ================= LEFT / CENTRE ================= -->
+                <!-- Tab order: search, the page below it, then the top bar (settings), then the right column -->
+                <Grid x:Name="LeftGrid" Grid.Column="0" KeyboardNavigation.TabNavigation="Local">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="14" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="14" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Top bar: clock, date, greeting, readouts -->
+                    <Grid Grid.Row="0" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding ClockText}" FontFamily="{StaticResource DotoFont}" FontSize="58" LineHeight="58" LineStackingStrategy="BlockLineHeight" />
+                                <Ellipse x:Name="ClockDot" Width="8" Height="8" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Top" Margin="6,10,0,0"
+                                         RenderTransformOrigin="0.5,0.5">
+                                    <Ellipse.RenderTransform>
+                                        <ScaleTransform x:Name="ClockDotScale" />
+                                    </Ellipse.RenderTransform>
+                                </Ellipse>
+                            </StackPanel>
+                            <TextBlock Text="{Binding DateText}" FontFamily="{StaticResource DotoFont}" FontSize="16" Foreground="{DynamicResource SubBrush}" Margin="2,4,0,0" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding Greeting}" FontSize="17" VerticalAlignment="Bottom" Margin="26,0,0,2" TextTrimming="CharacterEllipsis" />
+                        <StackPanel Grid.Column="2" VerticalAlignment="Top" HorizontalAlignment="Right">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <StackPanel Margin="0,0,18,0" ToolTip="Battery">
+                                    <TextBlock Text="BAT" Style="{StaticResource Header}" FontSize="11" HorizontalAlignment="Right" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Ellipse Width="5" Height="5" Fill="{DynamicResource AccentBrush}" Margin="0,0,5,0" VerticalAlignment="Center"
+                                                 Visibility="{Binding BatteryLow, Converter={StaticResource BoolToVis}}" />
+                                        <TextBlock Text="{Binding BatteryText}" FontFamily="{StaticResource DotoFont}" FontSize="18" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,0" ToolTip="Memory in use">
+                                    <TextBlock Text="RAM" Style="{StaticResource Header}" FontSize="11" HorizontalAlignment="Right" />
+                                    <TextBlock Text="{Binding RamText}" FontFamily="{StaticResource DotoFont}" FontSize="18" HorizontalAlignment="Right" />
+                                </StackPanel>
+                                <!-- Opt-in update check: red dot + version; opens the release page -->
+                                <Button Style="{StaticResource GhostButton}" Padding="8" VerticalAlignment="Top" Click="Update_Click"
+                                        Visibility="{Binding HasUpdate, Converter={StaticResource BoolToVis}}"
+                                        ToolTip="A newer EasyStart is available. Click to open the release page.">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Update.Version, StringFormat=v{0}}" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <!-- Profile pill: click to switch, add or edit profiles -->
+                                <Button Style="{StaticResource GhostButton}" Padding="8" VerticalAlignment="Top" Click="Profile_Click"
+                                        ToolTip="Profile: switch, or make a new one" AutomationProperties.Name="{Binding ProfileName, StringFormat=Profile {0}}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="5" Height="5" Fill="{DynamicResource AccentBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding ProfileName}" FontFamily="{StaticResource DotoFont}" FontSize="13" VerticalAlignment="Center"
+                                                   MaxWidth="110" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource GhostButton}" Padding="8" VerticalAlignment="Top" ToolTip="EasyStart settings" Click="Settings_Click">
+                                    <TextBlock Text="&#xE713;" Style="{StaticResource Glyph}" FontSize="15" />
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Search -->
+                    <Border x:Name="SearchCard" Grid.Row="2" Height="46" Style="{StaticResource Card}" CornerRadius="{x:Static nt:Radius.Large}"
+                            KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
+                        <Grid Margin="16,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="&#xE721;" Style="{StaticResource Glyph}" Foreground="{DynamicResource SubBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding Placeholder}" Foreground="{DynamicResource SubBrush}" FontSize="14"
+                                       VerticalAlignment="Center" Margin="12,0,0,0" IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HasQuery}" Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBox x:Name="SearchBox" AutomationProperties.Name="Search apps, settings, files and commands" Grid.Column="1" Style="{StaticResource BareTextBox}" FontSize="14" Margin="10,0,0,0"
+                                     VerticalContentAlignment="Center" VerticalAlignment="Center"
+                                     Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+                    </Border>
+
+                    <!-- ===== HOME ===== -->
+                    <!-- Sections are placed in rows by MainWindow.Layout.cs (order, size and visibility from the layout editor) -->
+                    <Grid x:Name="HomeGrid" Grid.Row="4" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1" Visibility="{Binding IsHome, Converter={StaticResource BoolToVis}}">
+                      <Grid x:Name="PinsSection">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="4,0,0,6">
+                            <!-- Group (page) name: double-click to rename, right-click for the group menu -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                            <Image Source="{Binding GroupIcon}" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"
+                                   Visibility="{Binding HasGroupIcon, Converter={StaticResource BoolToVis}}" />
+                            <TextBlock x:Name="PageTitleText" Text="{Binding PageTitle}" Style="{StaticResource Header}" Background="Transparent"
+                                       HorizontalAlignment="Left" VerticalAlignment="Center" Cursor="Hand" ToolTip="Double-click to rename. Right-click for groups."
+                                       MouseLeftButtonDown="PageTitle_MouseDown" MouseRightButtonUp="PageTitle_RightClick" Focusable="True" KeyDown="Item_KeyDown" FocusVisualStyle="{StaticResource NothingFocus}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Style="{StaticResource GhostButton}" Click="AddPin_Click" Padding="9,4" Margin="0,0,4,0" ToolTip="Pin a folder or web address, or add a group">
+                                    <TextBlock Text="&#xE710;" Style="{StaticResource Glyph}" FontSize="11" />
+                                </Button>
+                                <Button Style="{StaticResource GhostButton}" Click="AllApps_Click" Padding="10,4">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="ALL APPS" FontFamily="{StaticResource DotoFont}" FontSize="13" VerticalAlignment="Center" />
+                                        <TextBlock Text="&#xE76C;" Style="{StaticResource Glyph}" FontSize="10" Margin="8,0,0,0" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                            <!-- Page dots: click to switch group, drop a tile on one to move it there -->
+                            <ItemsControl ItemsSource="{Binding PageDots}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          Visibility="{Binding HasPages, Converter={StaticResource BoolToVis}}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type vm:PageDot}">
+                                        <nt:AccessibleBorder AutomationProperties.Name="{Binding Name, StringFormat=Group {0}}" Background="Transparent" Padding="5,6" Cursor="Hand" ToolTip="{Binding Name}" AllowDrop="True" Focusable="True" KeyDown="Item_KeyDown" FocusVisualStyle="{StaticResource NothingFocus}"
+                                                MouseLeftButtonUp="PageDot_Click" DragOver="PageDot_DragOver" Drop="PageDot_Drop">
+                                            <Border x:Name="Dot" Width="6" Height="6" CornerRadius="3" Background="{DynamicResource TrackBrush}" />
+                                        </nt:AccessibleBorder>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                                <Setter TargetName="Dot" Property="Background" Value="{DynamicResource AccentBrush}" />
+                                                <Setter TargetName="Dot" Property="Width" Value="16" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+
+                        <DockPanel Grid.Row="1">
+                            <ScrollViewer x:Name="PinnedScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                          PreviewMouseWheel="Pinned_MouseWheel">
+                                <Grid>
+                                    <TextBlock Text="Nothing pinned here yet. Right-click an app to pin it, or drop a tile on this group's dot."
+                                               Foreground="{DynamicResource SubBrush}" FontSize="12.5" Margin="6,8" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Pinned.Count}" Value="0">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <ItemsControl x:Name="PinnedList" AutomationProperties.Name="Pinned" ItemsSource="{Binding Pinned}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="{Binding DataContext.GridColumns, RelativeSource={RelativeSource AncestorType=Window}}" VerticalAlignment="Top" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="{x:Type vm:PinTile}">
+                                                <nt:AccessibleBorder Role="ListItem" AutomationProperties.Name="{Binding Name}" x:Name="TileBd" Style="{StaticResource HoverBorder}" Height="{Binding DataContext.TileHeight, RelativeSource={RelativeSource AncestorType=Window}}" Margin="2" AllowDrop="True" ToolTip="{Binding Tip}" Focusable="True" KeyDown="Item_KeyDown"
+                                                        PreviewMouseLeftButtonDown="Tile_MouseDown" PreviewMouseMove="Tile_MouseMove"
+                                                        MouseLeftButtonUp="Tile_MouseUp" MouseRightButtonUp="Tile_RightClick"
+                                                        DragOver="Tile_DragOver" Drop="Tile_Drop">
+                                                    <Grid>
+                                                        <!-- Glyph-style hover: an accent dot lights up and the tile lifts a little (not with reduce motion) -->
+                                                        <Ellipse x:Name="GlyphDot" Width="5" Height="5" Fill="{DynamicResource AccentBrush}" Opacity="0" IsHitTestVisible="False"
+                                                                 HorizontalAlignment="Left" VerticalAlignment="Top" Margin="9,9,0,0" />
+                                                        <StackPanel x:Name="TileBody" VerticalAlignment="Center">
+                                                            <StackPanel.RenderTransform>
+                                                                <TranslateTransform />
+                                                            </StackPanel.RenderTransform>
+                                                            <!-- The icon pack's icon replaces the app's own while there is one -->
+                                                            <Grid Width="{Binding DataContext.TileIconSize, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                  Height="{Binding DataContext.TileIconSize, RelativeSource={RelativeSource AncestorType=Window}}">
+                                                                <ContentPresenter Content="{Binding IconSource}" ContentTemplate="{StaticResource AppIcon}"
+                                                                                  Visibility="{Binding ShowOriginalIcon, Converter={StaticResource BoolToVis}}" />
+                                                                <Image Source="{Binding PackIcon}" RenderOptions.BitmapScalingMode="HighQuality"
+                                                                       Visibility="{Binding HasPackIcon, Converter={StaticResource BoolToVis}}" />
+                                                            </Grid>
+                                                            <TextBlock Text="{Binding Name}" FontSize="11.5" Margin="6,8,6,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                        </StackPanel>
+                                                        <!-- Jump list arrow, shown while hovering an app tile -->
+                                                        <Border x:Name="JumpArrow" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,4,0" Padding="5,3"
+                                                                CornerRadius="{x:Static nt:Radius.Small}" Background="Transparent" Cursor="Hand" ToolTip="Recent and tasks"
+                                                                Visibility="Collapsed" MouseLeftButtonUp="JumpArrow_Click">
+                                                            <TextBlock Text="&#xE70D;" Style="{StaticResource Glyph}" FontSize="10" Foreground="{DynamicResource SubBrush}" />
+                                                        </Border>
+                                                    </Grid>
+                                                </nt:AccessibleBorder>
+                                                <DataTemplate.Triggers>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding IsMouseOver, ElementName=TileBd}" Value="True" />
+                                                            <Condition Binding="{Binding ShowJumpArrow}" Value="True" />
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter TargetName="JumpArrow" Property="Visibility" Value="Visible" />
+                                                    </MultiDataTrigger>
+                                                    <Trigger SourceName="JumpArrow" Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="JumpArrow" Property="Background" Value="{DynamicResource HoverBrush}" />
+                                                    </Trigger>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding IsMouseOver, ElementName=TileBd}" Value="True" />
+                                                            <Condition Binding="{Binding Path=(nt:Motion.Reduced)}" Value="False" />
+                                                        </MultiDataTrigger.Conditions>
+                                                        <MultiDataTrigger.EnterActions>
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <DoubleAnimation Storyboard.TargetName="GlyphDot" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.14" />
+                                                                    <DoubleAnimation Storyboard.TargetName="TileBody" Storyboard.TargetProperty="RenderTransform.(TranslateTransform.Y)" To="-2" Duration="0:0:0.14" />
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </MultiDataTrigger.EnterActions>
+                                                        <MultiDataTrigger.ExitActions>
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <DoubleAnimation Storyboard.TargetName="GlyphDot" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                                                                    <DoubleAnimation Storyboard.TargetName="TileBody" Storyboard.TargetProperty="RenderTransform.(TranslateTransform.Y)" To="0" Duration="0:0:0.2" />
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </MultiDataTrigger.ExitActions>
+                                                    </MultiDataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                            </ScrollViewer>
+                        </DockPanel>
+                      </Grid>
+
+                        <!-- Pinned folders -->
+                        <ScrollViewer x:Name="FoldersSection" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                            <StackPanel Orientation="Horizontal">
+                                <ItemsControl ItemsSource="{Binding Folders}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type vm:FolderItem}">
+                                            <nt:AccessibleBorder AutomationProperties.Name="{Binding Name}" Style="{StaticResource HoverBorder}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Panel}"
+                                                    Padding="12,7" Margin="0,0,8,0" ToolTip="{Binding Path}"
+                                                    MouseLeftButtonUp="Folder_Click" MouseRightButtonUp="Folder_RightClick" Focusable="True" KeyDown="Item_KeyDown">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" FontSize="13"
+                                                               Visibility="{Binding ShowGlyph, Converter={StaticResource BoolToVis}}" />
+                                                    <Image Source="{Binding PackIcon}" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality"
+                                                           Visibility="{Binding HasPackIcon, Converter={StaticResource BoolToVis}}" />
+                                                    <TextBlock Text="{Binding Name}" FontSize="12.5" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </nt:AccessibleBorder>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <nt:AccessibleBorder x:Name="AddFolderChip" Style="{StaticResource HoverBorder}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Panel}"
+                                        Padding="11,7" ToolTip="Pin a folder" MouseLeftButtonUp="AddFolder_Click" Focusable="True" KeyDown="Item_KeyDown">
+                                    <TextBlock Text="&#xE710;" Style="{StaticResource Glyph}" FontSize="12" />
+                                </nt:AccessibleBorder>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Widgets row: cards in the order chosen in Settings; the window is 108 px taller while it is on -->
+                        <ItemsControl x:Name="WidgetsSection" ItemsSource="{Binding Widgets.Shown}" Height="96" Margin="-5,0,-5,0" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemContainerStyle>
+                                <Style TargetType="ContentPresenter">
+                                    <Setter Property="Margin" Value="5,0" />
+                                </Style>
+                            </ItemsControl.ItemContainerStyle>
+                            <!-- Screen readers: each card is one named group; the card's own template is picked by type inside -->
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <nt:AccessibleBorder Role="Group" AutomationProperties.Name="{Binding CardName}">
+                                        <ContentPresenter Content="{Binding}" />
+                                    </nt:AccessibleBorder>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <ContentControl x:Name="TogglesLeft" Content="{Binding Quick}" ContentTemplate="{StaticResource TogglesTemplate}" Tag="5" Focusable="False" IsTabStop="False" Visibility="Collapsed" />
+                        <ContentControl x:Name="ShortcutsLeft" Content="{Binding}" ContentTemplate="{StaticResource ShortcutsTemplate}" Tag="wide" Focusable="False" IsTabStop="False" Visibility="Collapsed" />
+
+                        <!-- Recent + notes -->
+                        <Grid x:Name="RecentSection" Height="150">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Style="{StaticResource Card}" Padding="14,12,10,10">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Top" Text="RECENT" Style="{StaticResource Header}" Margin="2,0,0,6" />
+                                    <Grid>
+                                        <TextBlock Text="Nothing yet." Foreground="{DynamicResource SubBrush}" FontSize="12" Margin="2,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Recent.Count}" Value="0">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                            <ItemsControl ItemsSource="{Binding Recent}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate DataType="{x:Type vm:RecentItem}">
+                                                        <nt:AccessibleBorder Role="ListItem" AutomationProperties.Name="{Binding Name}" Style="{StaticResource HoverBorder}" CornerRadius="6" Padding="4,1" ToolTip="{Binding Target}"
+                                                                MouseLeftButtonUp="Recent_Click" MouseRightButtonUp="Recent_RightClick" Focusable="True" KeyDown="Item_KeyDown">
+                                                            <DockPanel>
+                                                                <TextBlock DockPanel.Dock="Right" Text="{Binding When}" FontSize="11" Foreground="{DynamicResource SubBrush}" Margin="8,0,0,0" />
+                                                                <TextBlock Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                                            </DockPanel>
+                                                        </nt:AccessibleBorder>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </DockPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="14,12,10,10">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Top" Text="NOTES" Style="{StaticResource Header}" Margin="2,0,0,6" />
+                                    <TextBox x:Name="NotesBox" AutomationProperties.Name="Notes" Style="{StaticResource BareTextBox}" FontSize="12.5" AcceptsReturn="True" AcceptsTab="True"
+                                             TextWrapping="Wrap" Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" />
+                                </DockPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+
+                    <!-- ===== ALL APPS ===== -->
+                    <Grid Grid.Row="4" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1" Visibility="{Binding IsAllApps, Converter={StaticResource BoolToVis}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid Margin="4,0,0,6">
+                            <TextBlock Text="ALL APPS" Style="{StaticResource Header}" />
+                            <Button Style="{StaticResource GhostButton}" HorizontalAlignment="Right" Click="Back_Click" Padding="10,4">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE76B;" Style="{StaticResource Glyph}" FontSize="10" Margin="0,0,8,0" />
+                                    <TextBlock Text="PINNED" FontFamily="{StaticResource DotoFont}" FontSize="13" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                        <ItemsControl Grid.Row="1" ItemsSource="{Binding Letters}" Margin="0,0,0,6">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:LetterItem}">
+                                    <Button Style="{StaticResource GhostButton}" Padding="0,3" HorizontalContentAlignment="Center"
+                                            IsEnabled="{Binding Enabled}" Click="Letter_Click" ToolTip="{Binding Letter, StringFormat=Jump to {0}}">
+                                        <TextBlock Text="{Binding Letter}" FontFamily="{StaticResource DotoFont}" FontSize="12" />
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ScrollViewer x:Name="AllAppsScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl x:Name="AllAppsList" ItemsSource="{Binding AllAppsItems}" />
+                        </ScrollViewer>
+                    </Grid>
+
+                    <!-- ===== CLIPBOARD HISTORY ===== -->
+                    <Grid Grid.Row="4" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1" Visibility="{Binding IsClipboard, Converter={StaticResource BoolToVis}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid Margin="4,0,0,6">
+                            <TextBlock Text="CLIPBOARD" Style="{StaticResource Header}" VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Style="{StaticResource GhostButton}" Click="ClearClips_Click" Padding="10,4" Margin="0,0,4,0"
+                                        ToolTip="Remove every entry that is not pinned">
+                                    <TextBlock Text="CLEAR" FontFamily="{StaticResource DotoFont}" FontSize="13" VerticalAlignment="Center" />
+                                </Button>
+                                <Button Style="{StaticResource GhostButton}" Click="Back_Click" Padding="10,4">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE76B;" Style="{StaticResource Glyph}" FontSize="10" Margin="0,0,8,0" />
+                                        <TextBlock Text="PINNED" FontFamily="{StaticResource DotoFont}" FontSize="13" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Grid.Row="1" Foreground="{DynamicResource SubBrush}" FontSize="12.5" Margin="8,6" TextWrapping="Wrap"
+                                   Text="Nothing copied yet. Text you copy anywhere shows up here. Enter pastes, Shift+Enter only copies.">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Clips.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <ListBox x:Name="ClipsList" AutomationProperties.Name="Clipboard history" Grid.Row="1" ItemsSource="{Binding Clips}" SelectedIndex="{Binding ClipIndex}"
+                                 Background="Transparent" BorderThickness="0" Focusable="False"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemContainerStyle="{StaticResource ResultItem}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:ClipItem}">
+                                    <Grid Background="Transparent" ToolTip="{Binding Entry.Text}"
+                                          MouseLeftButtonUp="Clip_Click" MouseRightButtonUp="Clip_RightClick">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" FontSize="13" Width="18" Foreground="{DynamicResource SubBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="2" Text="{Binding When}" FontFamily="{StaticResource DotoFont}" FontSize="12" Foreground="{DynamicResource SubBrush}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+
+                    <!-- ===== SEARCH RESULTS ===== -->
+                    <ListBox x:Name="ResultsList" AutomationProperties.Name="Search results" Grid.Row="4" KeyboardNavigation.TabIndex="1" ItemsSource="{Binding Results}" SelectedIndex="{Binding SelectedIndex}"
+                             Visibility="{Binding ShowResults, Converter={StaticResource BoolToVis}}"
+                             Background="Transparent" BorderThickness="0" Focusable="False"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemContainerStyle="{StaticResource ResultItem}">
+                        <ListBox.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="GroupHeader" Text="{Binding Name}" Style="{StaticResource Header}" FontSize="12" Margin="12,8,0,2" />
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Name}" Value="">
+                                                <Setter TargetName="GroupHeader" Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </ListBox.GroupStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:LaunchItem}">
+                                <Grid Background="Transparent" MouseLeftButtonUp="Result_Click" MouseRightButtonUp="App_RightClick">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource AppIcon}" Width="26" Height="26" />
+                                    <TextBlock x:Name="ResultName" Grid.Column="1" Text="{Binding Name}" FontSize="13.5" Margin="14,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Kind}" FontFamily="{StaticResource DotoFont}" FontSize="12" Foreground="{DynamicResource SubBrush}" VerticalAlignment="Center" />
+                                </Grid>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding IsNotice}" Value="True">
+                                        <Setter TargetName="ResultName" Property="Foreground" Value="{DynamicResource SubBrush}" />
+                                        <Setter TargetName="ResultName" Property="FontSize" Value="12.5" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+
+                <!-- ================= RIGHT COLUMN ================= -->
+                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="8,14,8,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                          <Grid x:Name="RightHost">
+                            <ContentControl x:Name="TogglesRight" Content="{Binding Quick}" ContentTemplate="{StaticResource TogglesTemplate}" Tag="2" Focusable="False" IsTabStop="False" />
+                            <ContentControl x:Name="ShortcutsRight" Content="{Binding}" ContentTemplate="{StaticResource ShortcutsTemplate}" Tag="narrow" Focusable="False" IsTabStop="False" />
+                          </Grid>
+                        </ScrollViewer>
+
+                        <StackPanel Grid.Row="1">
+                            <Border Height="1" Background="{DynamicResource LineBrush}" Margin="6,4,6,8" />
+                            <TextBlock Text="POWER" Style="{StaticResource Header}" FontSize="12" Margin="8,0,0,4" />
+                            <ItemsControl ItemsSource="{Binding PowerItems}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="2" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type vm:ShortcutItem}">
+                                        <Button Style="{StaticResource PowerButton}" Padding="6,6" Margin="1" Click="Shortcut_Click" ToolTip="{Binding Name}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" FontSize="12" Width="14" />
+                                                <TextBlock Text="{Binding Label}" FontSize="11.5" Margin="6,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Quick preview (Space after arrowing to a file result), over the right part of the results -->
+                <local:PreviewPanel x:Name="PreviewPane" Grid.Column="0" Grid.ColumnSpan="3" HorizontalAlignment="Right" Width="420" />
+            </Grid>
+            <!-- Toast: short confirmation of what an action did (same look as Files). Click to dismiss. -->
+            <Border x:Name="ToastBox" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,18"
+                    Background="{DynamicResource MenuBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+                    CornerRadius="{x:Static nt:Radius.Panel}" Padding="14,10" MaxWidth="460" Visibility="Collapsed"
+                    MouseLeftButtonUp="Toast_Click" Cursor="Hand">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse x:Name="ToastDot" Width="6" Height="6" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <TextBlock x:Name="ToastText" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" FontSize="12.5"
+                               Foreground="{DynamicResource FgBrush}" MaxWidth="420" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

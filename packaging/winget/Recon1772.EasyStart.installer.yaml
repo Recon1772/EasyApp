@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+PackageIdentifier: Recon1772.EasyStart
+PackageVersion: {{VERSION}}
+MinimumOSVersion: 10.0.19041.0
+InstallerType: inno
+Scope: machine
+ElevationRequirement: elevatesSelf
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+UpgradeBehavior: install
+Dependencies:
+  PackageDependencies:
+    - PackageIdentifier: Microsoft.DotNet.DesktopRuntime.10
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/Recon1772/EasyApp/releases/download/v{{VERSION}}/EasyStart-{{VERSION}}-setup.exe
+    InstallerSha256: {{SHA256}}
+ManifestType: installer
+ManifestVersion: 1.9.0

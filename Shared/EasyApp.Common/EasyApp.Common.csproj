@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Small shared plumbing for all the Nothing apps: logging, settings files and commands.
+       No WPF and no packages. It loads at EasyStart's startup, so keep it tiny and never let it
+       reference EasyFile.Core or Icon Studio (those must stay lazy-loaded). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>EasyApp.Common</RootNamespace>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+</Project>

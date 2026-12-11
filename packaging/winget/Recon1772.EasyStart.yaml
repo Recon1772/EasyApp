@@ -1,0 +1,9 @@
+# Version manifest. build-release.ps1 fills in {{VERSION}} and writes the result to artifacts\winget.
+# Submit the three filled files to https://github.com/microsoft/winget-pkgs under
+# manifests/r/Recon1772/EasyApp/{{VERSION}}/ (see README.md, "winget").
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.9.0.schema.json
+PackageIdentifier: Recon1772.EasyStart
+PackageVersion: {{VERSION}}
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.9.0

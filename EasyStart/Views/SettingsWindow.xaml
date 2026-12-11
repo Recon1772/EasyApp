@@ -1,0 +1,760 @@
+<Window x:Class="EasyStart.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:nt="clr-namespace:EasyApp.Theme;assembly=EasyApp.Theme"
+        xmlns:vm="clr-namespace:EasyStart.ViewModels"
+        Title="EasyStart settings" Width="900" Height="740" MinWidth="720" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource SolidBgBrush}" Foreground="{DynamicResource FgBrush}"
+        FontFamily="{StaticResource BodyFont}" FontSize="13.5" UseLayoutRounding="True">
+
+    <Window.Resources>
+        <Style x:Key="Section" TargetType="TextBlock" BasedOn="{StaticResource Header}">
+            <Setter Property="Margin" Value="0,22,0,10" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style x:Key="PageTitle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource DotoFont}" />
+            <Setter Property="FontSize" Value="26" />
+            <Setter Property="Margin" Value="0,0,0,2" />
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource SubBrush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,2,0,6" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="{DynamicResource DotGridBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar: one entry per page (Tag = page name) -->
+        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="18,24,14,24" x:Name="Nav">
+                    <StackPanel Orientation="Horizontal" Margin="12,0,0,18">
+                        <TextBlock Text="SETTINGS" FontFamily="{StaticResource DotoFont}" FontSize="30" />
+                        <Ellipse Width="8" Height="8" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Top" Margin="6,8,0,0" />
+                    </StackPanel>
+                    <!-- Search box (EasyApp.Theme.SettingsSearch), filled in code -->
+                    <ContentControl x:Name="SearchHost" Focusable="False" IsTabStop="False" Margin="0,0,0,14" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Content="General" Tag="General" Checked="Nav_Checked" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Content="Appearance" Tag="Appearance" Checked="Nav_Checked" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Content="Start menu" Tag="StartMenu" Checked="Nav_Checked" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Content="Search" Tag="Search" Checked="Nav_Checked" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Content="Productivity" Tag="Productivity" Checked="Nav_Checked" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Content="File manager" Tag="FileManager" Checked="Nav_Checked" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Content="Keyboard shortcuts" Tag="Keyboard" Checked="Nav_Checked" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Content="Icons" Tag="Icons" Checked="Nav_Checked" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Content="Privacy &amp; data" Tag="Privacy" Checked="Nav_Checked" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Content="Advanced" Tag="Advanced" Checked="Nav_Checked" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" Content="About" Tag="About" Checked="Nav_Checked" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Search results, shown in place of the page while the search box has text -->
+        <ScrollViewer Grid.Column="1" x:Name="SearchScroll" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <ContentControl x:Name="SearchResultsHost" Focusable="False" IsTabStop="False" Margin="32,24,32,24" />
+        </ScrollViewer>
+
+        <ScrollViewer Grid.Column="1" x:Name="PageScroll" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="32,24,32,24" x:Name="Pages">
+
+                <!-- ===== General ===== -->
+                <StackPanel x:Name="PageGeneral">
+                    <TextBlock Text="GENERAL" Style="{StaticResource PageTitle}" />
+
+                    <TextBlock Text="OPENING" Style="{StaticResource Section}" />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding WinKeyTakeover}">
+                        <StackPanel>
+                            <TextBlock Text="Windows key opens EasyStart" />
+                            <TextBlock Style="{StaticResource Hint}" Text="A lone press of Win opens this menu. Over an admin window, Windows keeps the Win key." ToolTip="A lone press of Win opens this menu. Win+key shortcuts are untouched, and Ctrl+Esc always opens the real Start menu. While an admin (elevated) window is in front, Windows doesn't pass the Win key to EasyStart, so the Windows Start menu opens; use the fallback key or click the Start button instead." />
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding StartButtonTakeover}">
+                        <StackPanel>
+                            <TextBlock Text="Start button opens EasyStart" />
+                            <TextBlock Style="{StaticResource Hint}" Text="A left click on the taskbar's Start button opens this menu; right-click is untouched." ToolTip="A left click on the Start button of any taskbar opens this menu, also while an admin window is in front. Right-click (the Win+X menu) is untouched. Uses a mouse hook that only checks where left clicks land; nothing is saved or logged." />
+                        </StackPanel>
+                    </CheckBox>
+                    <TextBlock Text="Fallback hotkey" Margin="0,12,0,8" />
+                    <WrapPanel x:Name="HotkeyPills" />
+                    <TextBlock x:Name="HotkeyStatus" Style="{StaticResource Hint}" />
+
+                    <TextBlock Text="OPEN THE MENU ON" Style="{StaticResource Section}" />
+                    <WrapPanel>
+                        <RadioButton Style="{StaticResource Pill}" Content="Monitor with the mouse" GroupName="MenuMonitor" Tag="mouse" Checked="MenuMonitor_Checked" x:Name="MonitorMouse" />
+                        <RadioButton Style="{StaticResource Pill}" Content="Taskbar or window last used" GroupName="MenuMonitor" Tag="active" Checked="MenuMonitor_Checked" x:Name="MonitorActive" />
+                        <RadioButton Style="{StaticResource Pill}" Content="Main monitor" GroupName="MenuMonitor" Tag="primary" Checked="MenuMonitor_Checked" x:Name="MonitorPrimary" />
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="Only matters with more than one monitor." ToolTip="With several monitors. Clicking a taskbar puts the mouse on it, so both of the first two open there." />
+
+                    <TextBlock Text="STARTUP" Style="{StaticResource Section}" />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding StartAtLogin}">
+                        <StackPanel>
+                            <TextBlock Text="Start at login" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Creates a Task Scheduler logon task called EasyStart." />
+                        </StackPanel>
+                    </CheckBox>
+
+                    <TextBlock x:Name="ProfilesSection" Text="PROFILES" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Each profile has its own pins, widgets, layout and theme." ToolTip="Each profile has its own pins, groups, pinned folders, widgets, layout and theme. Switch with the profile button at the top of the menu or in the command palette; a new profile starts as a copy of the current one. Switch to another profile before deleting this one." />
+                    <ItemsControl ItemsSource="{Binding Profiles}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ProfileRow}">
+                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="10,5" VerticalAlignment="Center">
+                                        <TextBox AutomationProperties.Name="Profile name" Style="{StaticResource BareTextBox}" Width="200" MaxLength="40"
+                                                 Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                                    </Border>
+                                    <TextBlock Text="IN USE" Style="{StaticResource Header}" FontSize="11" Margin="12,0" VerticalAlignment="Center"
+                                               Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}" />
+                                    <Button Style="{StaticResource GhostButton}" Padding="8,4" Margin="6,0,0,0" Click="RemoveProfile_Click" ToolTip="Delete profile"
+                                            AutomationProperties.Name="{Binding Name, StringFormat=Delete profile {0}}"
+                                            Visibility="{Binding CanDelete, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock Text="&#xE711;" Style="{StaticResource Glyph}" FontSize="11" />
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding ProfileAutoSwitch}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Switch by time of day" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Switches profile when a time rule starts; checked when the menu opens." ToolTip="Checked when the menu opens. A rule switches once when its time starts, so a profile you pick by hand stays until the next rule starts. 22:00 to 06:00 passes midnight." />
+                        </StackPanel>
+                    </CheckBox>
+                    <ItemsControl ItemsSource="{Binding ProfileRules}" IsEnabled="{Binding ProfileAutoSwitch}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ProfileRuleRow}">
+                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <Button Style="{StaticResource OutlineButton}" Click="RuleProfile_Click" MinWidth="120" ToolTip="Profile to switch to"
+                                            AutomationProperties.Name="{Binding ProfileName, StringFormat=Switch to {0}}">
+                                        <TextBlock Text="{Binding ProfileName}" TextTrimming="CharacterEllipsis" MaxWidth="140" />
+                                    </Button>
+                                    <TextBlock Text="from" VerticalAlignment="Center" Margin="10,0,6,0" />
+                                    <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="8,3">
+                                        <TextBox AutomationProperties.Name="From time" Style="{StaticResource BareTextBox}" Width="46" MaxLength="5" FontFamily="{StaticResource MonoFont}"
+                                                 Text="{Binding From, UpdateSourceTrigger=PropertyChanged}" />
+                                    </Border>
+                                    <TextBlock Text="to" VerticalAlignment="Center" Margin="8,0,6,0" />
+                                    <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="8,3">
+                                        <TextBox AutomationProperties.Name="To time" Style="{StaticResource BareTextBox}" Width="46" MaxLength="5" FontFamily="{StaticResource MonoFont}"
+                                                 Text="{Binding To, UpdateSourceTrigger=PropertyChanged}" />
+                                    </Border>
+                                    <Button Style="{StaticResource GhostButton}" Padding="8,4" Margin="6,0,0,0" Click="RemoveRule_Click" ToolTip="Remove rule" AutomationProperties.Name="Remove rule">
+                                        <TextBlock Text="&#xE711;" Style="{StaticResource Glyph}" FontSize="11" />
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Style="{StaticResource OutlineButton}" Content="Add time rule" Click="AddRule_Click" HorizontalAlignment="Left" Margin="0,6,0,0"
+                            IsEnabled="{Binding ProfileAutoSwitch}" />
+                </StackPanel>
+
+                <!-- ===== Appearance ===== -->
+                <StackPanel x:Name="PageAppearance" Visibility="Collapsed">
+                    <TextBlock Text="APPEARANCE" Style="{StaticResource PageTitle}" />
+
+                    <TextBlock Text="THEME" Style="{StaticResource Section}" />
+                    <WrapPanel>
+                        <RadioButton Style="{StaticResource Pill}" Content="Follow Windows" GroupName="Theme" Tag="auto" Checked="Theme_Checked" x:Name="ThemeAuto" />
+                        <RadioButton Style="{StaticResource Pill}" Content="Dark" GroupName="Theme" Tag="dark" Checked="Theme_Checked" x:Name="ThemeDark" />
+                        <RadioButton Style="{StaticResource Pill}" Content="Light" GroupName="Theme" Tag="light" Checked="Theme_Checked" x:Name="ThemeLight" />
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="Follow Windows uses the Windows app light/dark setting." ToolTip="Follow Windows uses the Windows app light/dark setting. Files opened from EasyStart uses the same theme and accent." />
+
+                    <TextBlock Text="ACCENT" Style="{StaticResource Section}" />
+                    <StackPanel Orientation="Horizontal">
+                        <ItemsControl x:Name="AccentList">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource GhostButton}" Padding="4" Margin="0,0,6,0" Click="Accent_Click" Tag="{Binding}" ToolTip="{Binding}">
+                                        <Ellipse Width="22" Height="22" Fill="{Binding}" Stroke="{DynamicResource LineBrush}" StrokeThickness="1" />
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="10,5" Margin="8,0,0,0" VerticalAlignment="Center">
+                            <TextBox AutomationProperties.Name="Custom accent colour" Style="{StaticResource BareTextBox}" Width="80" Text="{Binding Accent, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}"
+                                     ToolTip="Custom colour, e.g. #D71921" />
+                        </Border>
+                        <Ellipse Width="22" Height="22" Margin="8,0,0,0" Fill="{Binding AccentPreview}" Stroke="{DynamicResource LineBrush}" StrokeThickness="1"
+                                 VerticalAlignment="Center" ToolTip="Preview" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="Pick a preset or type any #RRGGBB colour (Nothing red is the default)." ToolTip="Nothing red is the default. Pick a preset or type any #RRGGBB colour." />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding AccentFromWallpaper}">
+                        <StackPanel>
+                            <TextBlock Text="Accent from wallpaper" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Uses your wallpaper's main colour, adjusted so text stays readable." ToolTip="Uses the main colour of your desktop wallpaper, made darker or lighter so text on it and in it stays readable in both themes. Follows a new wallpaper or slideshow. A grey wallpaper keeps the colour above." />
+                        </StackPanel>
+                    </CheckBox>
+
+                    <TextBlock Text="EFFECTS" Style="{StaticResource Section}" />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding BlurBehind}">
+                        <StackPanel>
+                            <TextBlock Text="Blur behind the menu" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Adds a blur under the 96 % black background where Windows supports it." />
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding ReduceMotion}">
+                        <StackPanel>
+                            <TextBlock Text="Reduce animations" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Reduce motion: no zoom or slide animations; Files follows this too." ToolTip="No zoom or slide animations. Also on when Windows &quot;Animation effects&quot; is off. Files follows this." />
+                        </StackPanel>
+                    </CheckBox>
+                </StackPanel>
+
+                <!-- ===== Start menu ===== -->
+                <StackPanel x:Name="PageStartMenu" Visibility="Collapsed">
+                    <TextBlock Text="START MENU" Style="{StaticResource PageTitle}" />
+
+                    <TextBlock x:Name="LayoutSection" Text="LAYOUT" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Order, size and visibility of the menu's sections." ToolTip="Order, size and visibility of the menu's sections. Quick toggles and system shortcuts can also sit in the left part. A hidden search box still takes what you type and appears once you start." />
+                    <ItemsControl ItemsSource="{Binding LayoutRows}" Margin="0,4,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:LayoutRow}">
+                                <Grid Margin="0,1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding Visible}" Margin="0,2" AutomationProperties.Name="{Binding Name, StringFormat=Show {0}}">
+                                        <TextBlock Text="{Binding Name}" />
+                                    </CheckBox>
+                                    <CheckBox Grid.Column="1" Style="{StaticResource Toggle}" IsChecked="{Binding Right}" Margin="0,0,10,0" VerticalAlignment="Center"
+                                              Visibility="{Binding CanMove, Converter={StaticResource BoolToVis}}" ToolTip="Show it in the narrow right column instead of the left part"
+                                              AutomationProperties.Name="{Binding Name, StringFormat={}{0} in the right column}">
+                                        <TextBlock Text="Right" />
+                                    </CheckBox>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,6,0">
+                                        <RadioButton Style="{StaticResource Pill}" Content="S" GroupName="{Binding SizeGroup}" IsChecked="{Binding IsS}" ToolTip="Small" AutomationProperties.Name="{Binding Name, StringFormat={}{0} small}" />
+                                        <RadioButton Style="{StaticResource Pill}" Content="M" GroupName="{Binding SizeGroup}" IsChecked="{Binding IsM}" ToolTip="Medium" AutomationProperties.Name="{Binding Name, StringFormat={}{0} medium}" />
+                                        <RadioButton Style="{StaticResource Pill}" Content="L" GroupName="{Binding SizeGroup}" IsChecked="{Binding IsL}" ToolTip="Large" AutomationProperties.Name="{Binding Name, StringFormat={}{0} large}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="3" Style="{StaticResource GhostButton}" Padding="8,4" Click="SectionUp_Click" ToolTip="Move up" AutomationProperties.Name="{Binding Name, StringFormat=Move {0} up}">
+                                        <TextBlock Text="&#xE70E;" Style="{StaticResource Glyph}" FontSize="11" />
+                                    </Button>
+                                    <Button Grid.Column="4" Style="{StaticResource GhostButton}" Padding="8,4" Click="SectionDown_Click" ToolTip="Move down" AutomationProperties.Name="{Binding Name, StringFormat=Move {0} down}">
+                                        <TextBlock Text="&#xE70D;" Style="{StaticResource Glyph}" FontSize="11" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding Compact}" Margin="0,10,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Compact mode" />
+                            <TextBlock Style="{StaticResource Hint}" Text="A smaller menu for small screens; turns on by itself when the full menu doesn't fit." ToolTip="A smaller menu for small screens: 4 columns, small tiles, no widgets row or Recent and notes. It also turns on by itself on a screen too small for the full menu." />
+                        </StackPanel>
+                    </CheckBox>
+                    <Button Style="{StaticResource OutlineButton}" Content="Reset to default layout" Click="ResetLayout_Click" HorizontalAlignment="Left" Margin="0,8,0,0" />
+
+                    <TextBlock Text="PINNED" Style="{StaticResource Section}" />
+                    <TextBlock Text="Grid columns" Margin="0,0,0,8" />
+                    <WrapPanel x:Name="ColumnPills" />
+                    <TextBlock Style="{StaticResource Hint}" Text="How many tiles fit in a row of the pinned grid." />
+                    <CheckBox Style="{StaticResource Toggle}" Margin="0,14,0,4" IsChecked="{Binding ShowJumpLists}">
+                        <StackPanel>
+                            <TextBlock Text="Jump lists on pinned apps" />
+                            <TextBlock Style="{StaticResource Hint}" Text="{Binding JumpListHint}" />
+                        </StackPanel>
+                    </CheckBox>
+
+                    <TextBlock Text="SHORTCUT COLUMN" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Choose which shortcuts appear on the right and their order; hidden ones can still be searched." ToolTip="Choose which shortcuts appear on the right, and move them up or down within their group. Hidden ones can still be found by search." />
+                    <ItemsControl ItemsSource="{Binding Shortcuts}" Margin="0,6,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ShortcutToggle}">
+                                <Grid Margin="0,1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding Visible}" Margin="0,2" AutomationProperties.Name="{Binding Name}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" Width="20" Foreground="{DynamicResource SubBrush}" />
+                                            <TextBlock Text="{Binding Name}" Margin="10,0,0,0" />
+                                            <TextBlock Text="{Binding Group}" Margin="10,0,0,0" Foreground="{DynamicResource SubBrush}" FontFamily="{StaticResource DotoFont}" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </CheckBox>
+                                    <Button Grid.Column="1" Style="{StaticResource GhostButton}" Padding="8,4" Click="ShortcutUp_Click" ToolTip="Move up in its group" AutomationProperties.Name="{Binding Name, StringFormat=Move {0} up}">
+                                        <TextBlock Text="&#xE70E;" Style="{StaticResource Glyph}" FontSize="11" />
+                                    </Button>
+                                    <Button Grid.Column="2" Style="{StaticResource GhostButton}" Padding="8,4" Click="ShortcutDown_Click" ToolTip="Move down in its group" AutomationProperties.Name="{Binding Name, StringFormat=Move {0} down}">
+                                        <TextBlock Text="&#xE70D;" Style="{StaticResource Glyph}" FontSize="11" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock x:Name="WidgetsSection" Text="WIDGETS" Style="{StaticResource Section}" />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding ShowWidgets}">
+                        <StackPanel>
+                            <TextBlock Text="Widgets row" />
+                            <TextBlock Style="{StaticResource Hint}" Text="A row of cards above Recent and Notes; nothing runs while the menu is closed." ToolTip="A row of cards above Recent and Notes. The menu grows to make room. Widgets only work while the menu is open; nothing runs while it is closed." />
+                        </StackPanel>
+                    </CheckBox>
+                    <ItemsControl ItemsSource="{Binding Widgets}" Margin="0,4,0,0" IsEnabled="{Binding ShowWidgets}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:WidgetToggle}">
+                                <Grid Margin="0,1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding Visible}" Margin="0,2" AutomationProperties.Name="{Binding Name}">
+                                        <TextBlock Text="{Binding Name}" />
+                                    </CheckBox>
+                                    <Button Grid.Column="1" Style="{StaticResource GhostButton}" Padding="8,4" Click="WidgetUp_Click" ToolTip="Move left in the row" AutomationProperties.Name="{Binding Name, StringFormat=Move {0} left}">
+                                        <TextBlock Text="&#xE70E;" Style="{StaticResource Glyph}" FontSize="11" />
+                                    </Button>
+                                    <Button Grid.Column="2" Style="{StaticResource GhostButton}" Padding="8,4" Click="WidgetDown_Click" ToolTip="Move right in the row" AutomationProperties.Name="{Binding Name, StringFormat=Move {0} right}">
+                                        <TextBlock Text="&#xE70D;" Style="{StaticResource Glyph}" FontSize="11" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBlock Text="Weather city" VerticalAlignment="Center" />
+                        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="10,5" Margin="12,0,0,0">
+                            <TextBox AutomationProperties.Name="Weather city" Style="{StaticResource BareTextBox}" Width="200" Text="{Binding WeatherCity, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="For example: London, or Pune" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="Needs the Weather widget and &quot;Allow network features&quot;; only the city name goes online." ToolTip="Weather is off until you switch it on above, and only works while &quot;Allow network features&quot; (Privacy &amp; data) is on. Only the city name goes online (to Open-Meteo.com, free, no account; data CC BY 4.0): no location tracking. It updates at most every 30 minutes, when the menu opens." />
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="Focus timer: work" VerticalAlignment="Center" />
+                        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="8,3" Margin="10,0,6,0">
+                            <TextBox AutomationProperties.Name="Focus timer work minutes" Style="{StaticResource BareTextBox}" Width="34" MaxLength="3" Text="{Binding TimerWork, UpdateSourceTrigger=PropertyChanged}" />
+                        </Border>
+                        <TextBlock Text="min, break" VerticalAlignment="Center" />
+                        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="8,3" Margin="10,0,6,0">
+                            <TextBox AutomationProperties.Name="Focus timer break minutes" Style="{StaticResource BareTextBox}" Width="34" MaxLength="2" Text="{Binding TimerBreak, UpdateSourceTrigger=PropertyChanged}" />
+                        </Border>
+                        <TextBlock Text="min" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="Work and break lengths in minutes; new lengths apply from the next phase." />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding TimerFocusMode}" Margin="0,8,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Focus mode during work" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Turns on Windows Do not disturb during the focus timer's work phases." ToolTip="The focus timer turns Windows focus (Do not disturb) on for work and off for breaks, where Windows lets EasyStart do it. A quiet notification shows when each phase ends. New lengths apply from the next phase." />
+                        </StackPanel>
+                    </CheckBox>
+                </StackPanel>
+
+                <!-- ===== Search ===== -->
+                <StackPanel x:Name="PageSearch" Visibility="Collapsed">
+                    <TextBlock Text="SEARCH" Style="{StaticResource PageTitle}" />
+
+                    <TextBlock x:Name="SearchSection" Text="SOURCES" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Extra sources for the search box; a prefix such as &gt;ipconfig asks one source only." ToolTip="Extra sources for the search box. Start a search with a prefix to ask one source only, e.g. &gt;ipconfig or =2^10. Prefixes are 1 to 3 symbols." />
+                    <ItemsControl ItemsSource="{Binding Plugins}" Margin="0,6,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:PluginToggle}">
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding Enabled}" AutomationProperties.Name="{Binding Name}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" />
+                                            <TextBlock Style="{StaticResource Hint}" Text="{Binding Description}" />
+                                        </StackPanel>
+                                    </CheckBox>
+                                    <Border Grid.Column="1" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="10,5" Margin="12,0,0,0"
+                                            VerticalAlignment="Center" Visibility="{Binding HasPrefix, Converter={StaticResource BoolToVis}}">
+                                        <TextBox AutomationProperties.Name="{Binding Name, StringFormat={}{0} prefix}" Style="{StaticResource BareTextBox}" Width="40" MaxLength="3" Text="{Binding Prefix, UpdateSourceTrigger=PropertyChanged}"
+                                                 FontFamily="{StaticResource MonoFont}" ToolTip="Prefix" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="ENGINES" Style="{StaticResource Section}" />
+                    <TextBlock Text="Command runner shell" Margin="0,0,0,8" />
+                    <WrapPanel x:Name="ShellPills" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Runs the commands you type after &gt; in the search box." />
+                    <TextBlock Text="Web search engine" Margin="0,12,0,8" />
+                    <WrapPanel x:Name="EnginePills" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Opens &quot;Search the web&quot; results." />
+                    <TextBlock Text="File name search" Margin="0,12,0,8" />
+                    <WrapPanel x:Name="FileSourcePills" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Everything is used while it runs; otherwise the Windows Search index." ToolTip="Everything (voidtools) finds file names instantly when it's installed and running. If it isn't, the Windows Search index is used instead." />
+
+                    <TextBlock x:Name="AliasesSection" Text="ALIASES" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Typing an alias exactly puts its result first; add one from a result's right-click menu." ToolTip="Typing an alias exactly puts its result first. Add one from a result's right-click menu (Set alias…). Empty an alias or press Remove to delete it." />
+                    <TextBlock Text="No aliases yet.">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource Hint}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Aliases.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <ItemsControl ItemsSource="{Binding Aliases}" Margin="0,6,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:AliasRow}">
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="10,5" VerticalAlignment="Center">
+                                        <TextBox AutomationProperties.Name="{Binding Name, StringFormat=Alias for {0}}" Style="{StaticResource BareTextBox}" Width="110" MaxLength="20"
+                                                 Text="{Binding Alias, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Style="{StaticResource Hint}" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Detail}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="2" Style="{StaticResource GhostButton}" Padding="8,4" Click="RemoveAlias_Click" ToolTip="Remove alias"
+                                            AutomationProperties.Name="{Binding Name, StringFormat=Remove alias for {0}}">
+                                        <TextBlock Text="&#xE711;" Style="{StaticResource Glyph}" FontSize="11" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- ===== Productivity ===== -->
+                <StackPanel x:Name="PageProductivity" Visibility="Collapsed">
+                    <TextBlock Text="PRODUCTIVITY" Style="{StaticResource PageTitle}" />
+
+                    <TextBlock Text="CLIPBOARD" Style="{StaticResource Section}" />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding ClipboardHistory}">
+                        <StackPanel>
+                            <TextBlock Text="Clipboard history" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Keeps copied text, encrypted for your Windows account. Password-manager copies are skipped." />
+                        </StackPanel>
+                    </CheckBox>
+
+                    <TextBlock Text="TEXT EXPANSION" Style="{StaticResource Section}" />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding TextExpansion}">
+                        <StackPanel>
+                            <TextBlock Text="Text expansion" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Typing a pinned snippet's code in any app replaces it with the snippet." ToolTip="Typing a pinned snippet's code (right-click it > Set expansion code, e.g. ;addr) in any app replaces it with the snippet. Snippets can use {date}, {time}, {date:yyyy-MM-dd} and {clipboard}. Works through a keyboard hook that keeps only the last 32 characters in memory and never saves or logs them. Pauses in password boxes, in the apps below and in apps running as administrator." />
+                        </StackPanel>
+                    </CheckBox>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0" IsEnabled="{Binding TextExpansion}">
+                        <TextBlock Text="Never expand in" VerticalAlignment="Center" />
+                        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="10,5" Margin="12,0,0,0">
+                            <TextBox AutomationProperties.Name="Apps where text expansion never runs" Style="{StaticResource BareTextBox}" Width="320"
+                                     Text="{Binding ExcludedApps, UpdateSourceTrigger=PropertyChanged}" ToolTip="Program file names, separated by commas. For example: KeePass.exe, Code.exe" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="Program file names, separated by commas." />
+
+                    <TextBlock x:Name="MacrosSection" Text="MACROS" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="A macro runs palette actions one after another, with optional waits." ToolTip="A macro runs palette actions one after another, with an optional wait after each step. It shows in the command palette as &quot;Macro: name&quot; and can get a shortcut under Keyboard shortcuts (after saving)." />
+                    <ItemsControl ItemsSource="{Binding Macros}" Margin="0,6,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:MacroRow}">
+                                <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Panel}" Padding="12,10" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Delete macro" Click="RemoveMacro_Click"
+                                                    AutomationProperties.Name="{Binding Name, StringFormat=Delete macro {0}}" />
+                                            <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="10,5" HorizontalAlignment="Left">
+                                                <TextBox AutomationProperties.Name="Macro name" Style="{StaticResource BareTextBox}" Width="240" MaxLength="60"
+                                                         Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                                            </Border>
+                                        </DockPanel>
+                                        <ItemsControl ItemsSource="{Binding Steps}" Margin="0,8,0,0">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate DataType="{x:Type vm:MacroStepRow}">
+                                                    <Grid Margin="0,2">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Command}" />
+                                                        <TextBlock Grid.Column="1" Text="then wait" Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="10,0,6,0" />
+                                                        <Border Grid.Column="2" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="8,3">
+                                                            <TextBox Style="{StaticResource BareTextBox}" Width="36" MaxLength="4" Text="{Binding Delay, UpdateSourceTrigger=PropertyChanged}"
+                                                                     AutomationProperties.Name="{Binding Title, StringFormat=Seconds to wait after {0}}" ToolTip="Seconds (0 to 10)" />
+                                                        </Border>
+                                                        <Button Grid.Column="3" Style="{StaticResource GhostButton}" Padding="8,4" Click="StepUp_Click" ToolTip="Move up"
+                                                                AutomationProperties.Name="{Binding Title, StringFormat=Move {0} up}">
+                                                            <TextBlock Text="&#xE70E;" Style="{StaticResource Glyph}" FontSize="11" />
+                                                        </Button>
+                                                        <Button Grid.Column="4" Style="{StaticResource GhostButton}" Padding="8,4" Click="StepDown_Click" ToolTip="Move down"
+                                                                AutomationProperties.Name="{Binding Title, StringFormat=Move {0} down}">
+                                                            <TextBlock Text="&#xE70D;" Style="{StaticResource Glyph}" FontSize="11" />
+                                                        </Button>
+                                                        <Button Grid.Column="5" Style="{StaticResource GhostButton}" Padding="8,4" Click="RemoveStep_Click" ToolTip="Remove step"
+                                                                AutomationProperties.Name="{Binding Title, StringFormat=Remove step {0}}">
+                                                            <TextBlock Text="&#xE711;" Style="{StaticResource Glyph}" FontSize="11" />
+                                                        </Button>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <Button Style="{StaticResource OutlineButton}" Content="Add step…" Click="AddStep_Click" HorizontalAlignment="Left" Margin="0,8,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Style="{StaticResource OutlineButton}" Content="New macro" Click="NewMacro_Click" HorizontalAlignment="Left" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <!-- ===== File manager: Files' own settings, built when the page is first shown ===== -->
+                <StackPanel x:Name="PageFileManager" Visibility="Collapsed">
+                    <TextBlock Text="FILE MANAGER" Style="{StaticResource PageTitle}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Settings of Files (EasyFile), saved in its own settings file. Its Windows integration is under Advanced." />
+                    <StackPanel x:Name="FilesPagePanel" />
+                </StackPanel>
+
+                <!-- ===== Keyboard shortcuts ===== -->
+                <StackPanel x:Name="PageKeyboard" Visibility="Collapsed">
+                    <TextBlock Text="KEYBOARD SHORTCUTS" Style="{StaticResource PageTitle}" />
+
+                    <TextBlock x:Name="KeysSection" Text="EASYSTART" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Click a shortcut box and press the new keys; Backspace clears it." ToolTip="Ctrl+Shift+P opens the command palette while the menu is open. Click a shortcut box and press the new keys; Backspace clears it. Shortcuts need Ctrl, Alt or Win, or an F-key." />
+                    <ItemsControl ItemsSource="{Binding Bindings}" Margin="0,6,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ShortcutBinding}">
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Title}" />
+                                            <TextBlock Text="{Binding Category}" Margin="10,0,0,0" Foreground="{DynamicResource SubBrush}" FontFamily="{StaticResource DotoFont}" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Problem}" Foreground="{DynamicResource AccentTextBrush}" FontSize="12">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Problem}" Value="">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <Border Grid.Column="1" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Padding="10,5" Width="170">
+                                        <TextBox AutomationProperties.Name="{Binding Title, StringFormat=Shortcut for {0}}" Style="{StaticResource BareTextBox}" Text="{Binding Gesture, Mode=OneWay}" IsReadOnly="True" IsReadOnlyCaretVisible="False"
+                                                 FontFamily="{StaticResource MonoFont}" FontSize="12.5" ToolTip="Click, then press the new shortcut"
+                                                 PreviewKeyDown="Gesture_PreviewKeyDown" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Style="{StaticResource OutlineButton}" Content="Reset all shortcuts" Click="ResetKeys_Click" HorizontalAlignment="Left" Margin="0,10,0,0" />
+
+                    <TextBlock Text="GRAB TEXT KEY" Style="{StaticResource Section}" />
+                    <WrapPanel x:Name="TextGrabPills" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Press it in any app, then drag a box around text to copy it." ToolTip="Press it in any app, then drag a box around text on screen to read it and copy it. The command palette's &quot;Grab text from screen&quot; also works with Off." />
+
+                    <TextBlock Text="FILES" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Files has its own shortcut list: press F1 in Files." />
+                </StackPanel>
+
+                <!-- ===== Icons ===== -->
+                <StackPanel x:Name="PageIcons" Visibility="Collapsed">
+                    <TextBlock Text="ICONS" Style="{StaticResource PageTitle}" />
+
+                    <TextBlock Text="ICON PACK" Style="{StaticResource Section}" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource OutlineButton}" Content="Choose pack…" Click="ChooseIconPack_Click" />
+                        <Button Style="{StaticResource GhostButton}" Content="Stop using it" Click="ClearIconPack_Click" Margin="8,0,0,0"
+                                IsEnabled="{Binding HasIconPack}" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="{Binding IconPackText}" />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding IconPackAll}" IsEnabled="{Binding HasIconPack}">
+                        <StackPanel>
+                            <TextBlock Text="Use it for every pinned app, folder and group" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Off: only the items you pick one by one get pack icons." ToolTip="Each item gets the pack icon that fits it. Off: only items you pick one by one (right-click > Icon from pack). Anything the pack has no icon for keeps its own. Each profile has its own pack." />
+                        </StackPanel>
+                    </CheckBox>
+                    <Button x:Name="ForgetPackIconsButton" Style="{StaticResource OutlineButton}" Content="Forget the icons picked one by one" Click="ForgetPackIcons_Click"
+                            IsEnabled="{Binding HasPackOverrides}" HorizontalAlignment="Left" Margin="0,8,0,0" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Forgotten when you press Save; Cancel keeps them."
+                               Visibility="{Binding ResetPackIcons, Converter={StaticResource BoolToVis}}" />
+
+                    <TextBlock Text="DISPLAY" Style="{StaticResource Section}" />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding GreyscaleIcons}">
+                        <StackPanel>
+                            <TextBlock Text="Greyscale app icons" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Off shows the original colours." />
+                        </StackPanel>
+                    </CheckBox>
+
+                    <TextBlock Text="ICON STUDIO" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Changes icons in Windows itself; every change can be undone there." ToolTip="Changes the icons of folders, drives, file types, shortcuts and desktop items in Windows itself, and exports icon packs. Each change is backed up and can be undone there (Backups &amp; Cache)." />
+                    <Button Style="{StaticResource OutlineButton}" Content="Open Icon Studio" Click="OpenIconStudio_Click" HorizontalAlignment="Left" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <!-- ===== Privacy & data ===== -->
+                <StackPanel x:Name="PagePrivacy" Visibility="Collapsed">
+                    <TextBlock Text="PRIVACY &amp; DATA" Style="{StaticResource PageTitle}" />
+
+                    <TextBlock Text="NETWORK" Style="{StaticResource Section}" />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding AllowNetwork}">
+                        <StackPanel>
+                            <TextBlock Text="Allow network features" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Off by default; the weather, update check and remote locations need it." ToolTip="Off by default. Opt-in online features (the weather widget, the update check and remote locations) only work while this is on. It also applies to Files opened from EasyStart." />
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding CheckForUpdates}">
+                        <StackPanel>
+                            <TextBlock Text="Check for updates" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Once a day, asks GitHub for a newer release; nothing is downloaded." ToolTip="Off by default. Once a day, asks GitHub for the latest EasyStart release (needs &quot;Allow network features&quot;). Only shows a red dot and a link: nothing is downloaded or installed." />
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding IncludePreReleases}">
+                        <StackPanel>
+                            <TextBlock Text="Include pre-releases" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Also tell me about test versions (for example 1.12.0-beta.1)." />
+                        </StackPanel>
+                    </CheckBox>
+                    <StackPanel x:Name="UpdateRow" Orientation="Horizontal" Margin="0,8,0,0" Visibility="Collapsed">
+                        <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBlock VerticalAlignment="Center">
+                            <Run x:Name="UpdateVersionRun" />
+                            <Run Text=" · " />
+                            <Hyperlink Click="UpdateLink_Click" Foreground="{DynamicResource AccentTextBrush}">Open release page</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <TextBlock Text="HISTORY" Style="{StaticResource Section}" />
+                    <WrapPanel>
+                        <Button Style="{StaticResource OutlineButton}" Content="Clear recent files…" Click="ClearRecent_Click" Margin="0,0,10,8" />
+                        <Button x:Name="ClearHistoryButton" Style="{StaticResource OutlineButton}" Content="Clear command history" Click="ClearHistory_Click" Margin="0,0,10,8" />
+                        <Button x:Name="ResetSearchHistoryButton" Style="{StaticResource OutlineButton}" Content="Reset search history" Click="ResetSearchHistory_Click" Margin="0,0,0,8" />
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="Recent files is Windows' list for every app; command and search history are EasyStart's own." ToolTip="Recent files: Windows' list for every app (the RECENT card, jump lists, File Explorer's Recent). Command history: the last 20 commands, kept in command-history.json, outside settings backups. Search history: results you open often and recently move up; kept in config.json and part of settings backups." />
+
+                    <TextBlock Text="BACKUP" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Everything in one file: both apps' settings, pins, notes and shortcuts." ToolTip="One file with EasyStart and Files settings, pins, notes, shortcuts, theme and (if you choose) pinned clipboard snippets. Local files only. Import shows what will change and saves your current settings first." />
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Style="{StaticResource OutlineButton}" Content="Export…" Click="ExportBackup_Click" Margin="0,0,10,0" />
+                        <Button Style="{StaticResource OutlineButton}" Content="Import…" Click="ImportBackup_Click" />
+                    </StackPanel>
+                    <TextBlock Text="Settings only" Margin="0,14,0,0" />
+                    <TextBlock Style="{StaticResource Hint}" Text="A .json file with EasyStart's preferences only: no pins, profiles, macros, aliases or history." />
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Style="{StaticResource OutlineButton}" Content="Export settings…" Click="ExportSettings_Click" Margin="0,0,10,0" />
+                        <Button Style="{StaticResource OutlineButton}" Content="Import settings…" Click="ImportSettings_Click" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- ===== Advanced ===== -->
+                <StackPanel x:Name="PageAdvanced" Visibility="Collapsed">
+                    <TextBlock Text="ADVANCED" Style="{StaticResource PageTitle}" />
+                    <Border BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Panel}" Padding="14,10" Margin="0,12,0,0">
+                        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource AccentTextBrush}"
+                                   Text="These change how Windows and other programs reach EasyStart, or run programs from outside it. Only change them if you know why." />
+                    </Border>
+
+                    <TextBlock x:Name="PluginsSection" Text="PLUGINS" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Outside plugins run as their own programs with your rights: only turn on ones you trust." ToolTip="Outside plugins add search results, palette actions and widgets. Each runs as its own program with your rights, so only turn on plugins you trust. One that crashes or doesn't answer in time 3 times in a row is turned off. Changes here apply at once (Cancel doesn't undo them)." />
+                    <TextBlock x:Name="PluginsBlocked" Style="{StaticResource Hint}" Foreground="{DynamicResource AccentTextBrush}" Visibility="Collapsed" />
+                    <TextBlock x:Name="PluginsEmpty" Style="{StaticResource Hint}" Text="No plugins found. Put a plugin's folder in the plugins folder, then press Reload." Visibility="Collapsed" />
+                    <ItemsControl x:Name="PluginList" Margin="0,6,0,0" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:PluginRow}">
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+                                        <TextBlock Style="{StaticResource Hint}" Text="{Binding Details}" />
+                                        <TextBlock Style="{StaticResource Hint}" Text="{Binding Description}" Visibility="{Binding HasDescription, Converter={StaticResource BoolToVis}}" />
+                                        <TextBlock Style="{StaticResource Hint}" Text="{Binding Status}" Foreground="{DynamicResource AccentTextBrush}"
+                                                   Visibility="{Binding HasStatus, Converter={StaticResource BoolToVis}}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,0,0,0">
+                                        <Button Style="{StaticResource OutlineButton}" Content="{Binding ToggleText}" Click="PluginToggle_Click"
+                                                IsEnabled="{Binding CanToggle}" AutomationProperties.Name="{Binding ToggleName}" />
+                                        <Button Style="{StaticResource OutlineButton}" Content="Remove" Click="PluginRemove_Click" Margin="8,0,0,0"
+                                                Visibility="{Binding CanRemove, Converter={StaticResource BoolToVis}}" AutomationProperties.Name="{Binding RemoveName}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Style="{StaticResource OutlineButton}" Content="Open plugins folder" Click="OpenPluginsFolder_Click" Margin="0,0,10,0" />
+                        <Button Style="{StaticResource OutlineButton}" Content="Reload" Click="ReloadPlugins_Click" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="How to write one: PLUGINS.md in the EasyStart repository." />
+
+                    <TextBlock Text="LINKS" Style="{StaticResource Section}" />
+                    <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding LinkScheme}">
+                        <StackPanel>
+                            <TextBlock Text="Open easystart:// and easyfile:// links" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Lets other apps and web pages run EasyStart actions through links; it asks first." ToolTip="Off by default. Lets other apps, shortcuts and web pages run a registered action (easystart://action/theme.dark), open a workspace or a search, or open a local folder in Files. EasyStart asks before a link runs an action or opens a workspace. The command line (EasyStart.exe action theme.dark) works without this." />
+                        </StackPanel>
+                    </CheckBox>
+
+                    <!-- Files' Windows integration, filled with the File manager page -->
+                    <StackPanel x:Name="FilesIntegrationPanel" />
+                </StackPanel>
+
+                <!-- ===== About ===== -->
+                <StackPanel x:Name="PageAbout" Visibility="Collapsed">
+                    <TextBlock Text="ABOUT" Style="{StaticResource PageTitle}" />
+                    <TextBlock x:Name="VersionText" Style="{StaticResource Hint}" Margin="0,14,0,0" />
+                    <TextBlock Text="FILES" Style="{StaticResource Section}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Settings, notes and caches of EasyStart; Files keeps its own. Logs of both are in one folder." ToolTip="Settings, notes and caches of EasyStart (Files keeps its own next to it, EasyFile). Logs: %LOCALAPPDATA%\EasyApp\logs." />
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Button Style="{StaticResource OutlineButton}" Content="Open data folder" Click="OpenData_Click" Margin="0,0,10,0" />
+                        <Button Style="{StaticResource OutlineButton}" Content="Open log folder" Click="OpenLogFolder_Click" Margin="0,0,10,0" />
+                        <Button x:Name="CopyDiagnosticsButton" Style="{StaticResource OutlineButton}" Content="Copy diagnostic info" Click="CopyDiagnostics_Click"
+                                ToolTip="Copies the version, Windows and .NET versions, folders and the last warnings/errors from the logs, to paste into a bug report." />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Grid.Row="1" Grid.ColumnSpan="2" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Background="{DynamicResource SolidBgBrush}" Padding="32,14">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource OutlineButton}" Content="Cancel" Margin="0,0,10,0" Click="Cancel_Click" IsCancel="True" />
+                <Button Style="{StaticResource PrimaryButton}" Content="Save" Click="Save_Click" IsDefault="True" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

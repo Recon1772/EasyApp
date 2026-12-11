@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Same Windows SDK version as EasyStart, which it references. -->
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\EasyFile.Core\EasyFile.Core.csproj" />
+    <!-- For EasyStart's ClipboardStore tests. -->
+    <ProjectReference Include="..\..\EasyStart\EasyStart.csproj" />
+    <!-- The colour plugin's parser (the plugin is its own exe; its tests stay here). -->
+    <ProjectReference Include="..\..\plugins\colour\ColourPlugin.csproj" />
+    <ProjectReference Include="..\..\Shared\EasyApp.Plugins\EasyApp.Plugins.csproj" />
+  </ItemGroup>
+
+  <!-- The tests run in portable mode, so settings, logs and caches go to Data next to the test DLL, never to the user's own. -->
+  <ItemGroup>
+    <None Include="..\..\packaging\portable.txt" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

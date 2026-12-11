@@ -1,0 +1,96 @@
+name: Release
+
+# Push a tag like v2.3.0 (matching <Version> in both csproj files) to build, test and publish a release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      # Not VERSION: MSBuild reads environment variables as properties, and "v2.3.0" as $(Version) breaks restore.
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check the tag matches the app version
+        shell: pwsh
+        run: |
+          $v = $env:TAG.TrimStart('v')
+          foreach ($p in 'EasyStart/EasyStart.csproj', 'EasyFile/EasyFile.csproj') {
+            $csv = (Select-String -Path $p -Pattern '<Version>(.+)</Version>').Matches[0].Groups[1].Value
+            if ($csv -ne $v) { throw "$p has version $csv, tag is $env:TAG" }
+          }
+          if (-not (Select-String -Path CHANGELOG.md -SimpleMatch "## [$v]")) { throw "CHANGELOG.md has no '## [$v]' section" }
+
+      - name: Build and test
+        run: |
+          dotnet build EasyApp.sln -c Release
+          dotnet test EasyApp.sln -c Release --no-build
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      # Code signing (off until set up). Add the secret EASYAPP_SIGN_COMMAND: a command line that signs the
+      # file path appended to it, e.g. signtool with Azure Trusted Signing's dlib (see README.md, "Code signing").
+      # For Azure Trusted Signing also add a login step here (azure/login) and install its dlib before the build.
+      - name: Build release files
+        shell: pwsh
+        env:
+          EASYAPP_SIGN_COMMAND: ${{ secrets.EASYAPP_SIGN_COMMAND }}
+        run: ./packaging/build-release.ps1 -Version $env:TAG.TrimStart('v')
+
+      - name: Release notes from CHANGELOG.md
+        shell: pwsh
+        run: |
+          $v = $env:TAG.TrimStart('v')
+          $lines = Get-Content CHANGELOG.md
+          $start = [Array]::FindIndex($lines, [Predicate[string]]{ param($l) $l.StartsWith("## [$v]") })
+          $end = [Array]::FindIndex($lines, $start + 1, [Predicate[string]]{ param($l) $l.StartsWith('## [') })
+          if ($end -lt 0) { $end = $lines.Count }
+          $section = ($lines[($start + 1)..($end - 1)] -join "`n").Trim()
+          $sums = (Get-Content artifacts/SHA256SUMS.txt) -join "`n"
+          @"
+          Needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64).
+
+          ## What's new
+          $section
+
+          ## Downloads
+          - **EasyStart-$v-setup.exe**: installer; asks for administrator rights once and installs to Program Files. Optional start with Windows; uninstall from Settings > Apps.
+          - **EasyStart-$v-portable.zip**: unzip anywhere and run; settings stay in the Data folder next to the exes.
+
+          ## Code signing policy
+          See the [code signing policy](https://github.com/Recon1772/EasyApp/blob/main/CODE_SIGNING.md) and the [privacy policy](https://github.com/Recon1772/EasyApp/blob/main/PRIVACY.md).
+
+          ## SHA-256
+          ``````
+          $sums
+          ``````
+          "@ | Set-Content release-notes.md -Encoding utf8
+
+      - name: Create the GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = $env:TAG.TrimStart('v')
+          $flag = if ($v -match '-') { '--prerelease' } else { '--latest' }
+          gh release create $env:TAG `
+            "artifacts/EasyStart-$v-setup.exe" "artifacts/EasyStart-$v-portable.zip" `
+            artifacts/SHA256SUMS.txt `
+            --title "EasyStart $env:TAG" --notes-file release-notes.md $flag
+
+      - name: Keep the filled-in winget manifests
+        uses: actions/upload-artifact@v4
+        with:
+          name: winget-manifests-${{ github.ref_name }}
+          path: artifacts/winget/

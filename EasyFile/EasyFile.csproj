@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Thin launcher for the standalone EasyFile.exe: single instance, command-line folders,
+       tray icon and Win+E. The file manager itself lives in Shared\EasyFile.Core. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Implicit usings are off; the code uses explicit usings. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>EasyFile</AssemblyName>
+    <RootNamespace>EasyFile</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\Shared\EasyFile.Core\Assets\EasyFile.ico</ApplicationIcon>
+    <Version>4.0.5</Version>
+    <Product>EasyFile</Product>
+    <Description>A Nothing OS styled dual-pane file manager for Windows.</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <!-- publish.ps1 writes its output next to this project; keep it out of the build. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);publish/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shared\EasyFile.Core\EasyFile.Core.csproj" />
+  </ItemGroup>
+
+  <!-- The terminal pane's native parts (Microsoft.Terminal.Control.dll, conpty.dll) go inside the single-file exe
+       and are extracted once on first run; their 85 MB debug file is not published. -->
+  <PropertyGroup>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <Target Name="DropTerminalPdb" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'Microsoft.Terminal.Control.pdb'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- The Windows SDK version gives the WinRT APIs the quick toggles use (Windows.Devices.Radios,
+         Windows.UI.Shell.FocusSessionManager). Built into the .NET SDK; it still runs on Windows 10 2004+. -->
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <!-- Implicit usings are off; the code uses explicit usings. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>EasyStart</AssemblyName>
+    <RootNamespace>EasyStart</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\EasyStart.ico</ApplicationIcon>
+    <!-- Find .NET only in its admin-only install location, never through DOTNET_ROOT (the elevated Icon Studio helper
+         is this exe; POLISH_Security #4). -->
+    <AppHostDotNetSearch>Global</AppHostDotNetSearch>
+    <Version>4.0.5</Version>
+    <Product>EasyStart</Product>
+    <Description>A Nothing OS styled Start menu that runs alongside Windows.</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- publish.ps1 writes its output next to this project; keep it out of the build. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);publish/**</DefaultItemExcludes>
+    <!-- Features/* are separate projects (loaded on demand); don't compile them into EasyStart.dll. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Features/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\EasyStart.ico" />
+    <!-- Emoji and symbol names for the ":" search (from Unicode data, Unicode License v3). -->
+    <EmbeddedResource Include="Search\symbols.txt" LogicalName="EasyStart.symbols.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Palette, Doto font (and its OFL licence) and base styles. -->
+    <ProjectReference Include="..\Shared\EasyApp.Theme\EasyApp.Theme.csproj" />
+    <!-- The "Files" shortcut. Loaded on first use only, through Services\FilesLauncher.cs. -->
+    <ProjectReference Include="..\Shared\EasyFile.Core\EasyFile.Core.csproj" />
+    <!-- Icon Studio. Loaded on first use only, through Services\IconStudioLauncher.cs. -->
+    <ProjectReference Include="Features\IconStudio\EasyStart.IconStudio.csproj" />
+    <!-- Shared logging, settings files and commands (small; loads at startup). -->
+    <ProjectReference Include="..\Shared\EasyApp.Common\EasyApp.Common.csproj" />
+    <!-- Outside plugins: manifests, the process runner and plugins.json (see PLUGINS.md). -->
+    <ProjectReference Include="..\Shared\EasyApp.Plugins\EasyApp.Plugins.csproj" />
+    <!-- The bundled colour plugin: built first, then copied to plugins\colour (not referenced as code). -->
+    <ProjectReference Include="..\plugins\colour\ColourPlugin.csproj" ReferenceOutputAssembly="false"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishSingleFile" />
+  </ItemGroup>
+
+  <!-- Bundled plugins sit in "plugins" next to the exe (publish.ps1 does the same for releases). -->
+  <Target Name="CopyBundledPlugins" AfterTargets="Build">
+    <ItemGroup>
+      <ColourPluginFiles Include="..\plugins\colour\bin\$(Configuration)\net10.0\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ColourPluginFiles)" DestinationFolder="$(OutDir)plugins\colour" SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- The terminal pane's native parts (Microsoft.Terminal.Control.dll, conpty.dll) go inside the single-file exe
+       and are extracted once on first run; their 85 MB debug file is not published. -->
+  <PropertyGroup>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <Target Name="DropTerminalPdb" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'Microsoft.Terminal.Control.pdb'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

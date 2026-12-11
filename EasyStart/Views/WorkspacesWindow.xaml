@@ -1,0 +1,118 @@
+<Window x:Class="EasyStart.Views.WorkspacesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:nt="clr-namespace:EasyApp.Theme;assembly=EasyApp.Theme"
+        Title="EasyStart workspaces" Width="820" Height="620" MinWidth="640" MinHeight="460"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource SolidBgBrush}" Foreground="{DynamicResource FgBrush}"
+        FontFamily="{StaticResource BodyFont}" FontSize="13.5" UseLayoutRounding="True">
+
+    <Window.Resources>
+        <Style x:Key="Section" TargetType="TextBlock" BasedOn="{StaticResource Header}">
+            <Setter Property="Margin" Value="0,18,0,8" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource SubBrush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,2,0,6" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="{DynamicResource DotGridBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- The list of workspaces -->
+        <DockPanel Margin="24,24,12,24">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,14">
+                <TextBlock Text="WORKSPACES" FontFamily="{StaticResource DotoFont}" FontSize="24" />
+                <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Top" Margin="5,6,0,0" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                <Button Content="New workspace" Style="{StaticResource OutlineButton}" Click="New_Click" Margin="0,0,0,8" HorizontalAlignment="Stretch" />
+                <Button Content="Save current windows" Style="{StaticResource OutlineButton}" Click="Capture_Click" HorizontalAlignment="Stretch"
+                        ToolTip="A new workspace with every open window's app and the folders open in Files" />
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="ListPanel" />
+            </ScrollViewer>
+        </DockPanel>
+
+        <!-- The selected workspace -->
+        <Grid Grid.Column="1" Margin="12,24,24,24" x:Name="Editor">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock x:Name="NameLabel" Text="NAME" Style="{StaticResource Section}" Margin="0,4,0,8" />
+                    <Border Style="{StaticResource Card}" CornerRadius="{x:Static nt:Radius.Panel}" Padding="10,6">
+                        <TextBox x:Name="NameBox" AutomationProperties.LabeledBy="{Binding ElementName=NameLabel}" Style="{StaticResource BareTextBox}"
+                                 FontSize="13.5" LostKeyboardFocus="NameBox_LostFocus" KeyDown="NameBox_KeyDown" />
+                    </Border>
+
+                    <TextBlock Text="OPENS" Style="{StaticResource Section}" />
+                    <ItemsControl x:Name="ItemsList" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}" CornerRadius="{x:Static nt:Radius.Control}" Padding="12,6" Margin="0,0,0,6">
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Remove" Click="RemoveItem_Click"
+                                                ToolTip="{Binding RemoveTip}" VerticalAlignment="Center" />
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Forget spot" Click="ForgetSpot_Click"
+                                                ToolTip="{Binding ForgetTip}" VerticalAlignment="Center"
+                                                Visibility="{Binding HasSpot, Converter={StaticResource BoolToVis}}" />
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{DynamicResource SubBrush}" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="EmptyText" Style="{StaticResource Hint}" Text="Nothing yet. Add apps, folders, files or web addresses below." />
+                    <WrapPanel Margin="0,4,0,0">
+                        <Button Content="Add app…" Style="{StaticResource OutlineButton}" Click="AddApp_Click" Margin="0,0,8,8" />
+                        <Button Content="Add folder…" Style="{StaticResource OutlineButton}" Click="AddFolder_Click" Margin="0,0,8,8" />
+                        <Button Content="Add file…" Style="{StaticResource OutlineButton}" Click="AddFile_Click" Margin="0,0,8,8" />
+                        <Button Content="Add web address…" Style="{StaticResource OutlineButton}" Click="AddUrl_Click" Margin="0,0,8,8" />
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="Folders open as tabs in one Files window. Apps that are already open are reused, not opened twice." />
+
+                    <TextBlock Text="WINDOW SPOTS" Style="{StaticResource Section}" />
+                    <Button Content="Remember where the windows are now" Style="{StaticResource OutlineButton}" Click="RememberSpots_Click" HorizontalAlignment="Left" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Arrange the workspace's open windows (apps, and Files for the folders), then press this. On launch each window goes back to its spot, also apps that take a while to open (up to 30 seconds). A window whose monitor is missing goes to the main screen. Web addresses and files open where their app puts them." />
+                    <TextBlock x:Name="SpotsResult" Style="{StaticResource Hint}" AutomationProperties.LiveSetting="Polite" />
+
+                    <TextBlock Text="WHEN IT LAUNCHES" Style="{StaticResource Section}" />
+                    <CheckBox x:Name="FocusBox" Style="{StaticResource Toggle}" Content="Turn on focus (Do not disturb)" Click="Focus_Click" />
+                    <TextBlock Style="{StaticResource Hint}" Text="Only works where Windows lets EasyStart start a focus session (the Focus quick toggle shows when it can)." />
+                    <DockPanel>
+                        <CheckBox x:Name="VolumeBox" Style="{StaticResource Toggle}" Content="Set the volume to" Click="Volume_Click" VerticalAlignment="Center" />
+                        <Border Style="{StaticResource Card}" CornerRadius="{x:Static nt:Radius.Control}" Padding="8,4" Margin="10,0,0,0" Width="70" HorizontalAlignment="Left">
+                            <TextBox x:Name="VolumeText" Style="{StaticResource BareTextBox}" AutomationProperties.Name="Volume percent" MaxLength="3"
+                                     LostKeyboardFocus="VolumeText_LostFocus" />
+                        </Border>
+                        <TextBlock Text="%" Margin="6,0,0,0" VerticalAlignment="Center" />
+                    </DockPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <DockPanel Grid.Row="1" Margin="0,16,0,0">
+                <Button DockPanel.Dock="Left" Content="Delete" Style="{StaticResource DangerButton}" Click="Delete_Click" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="PinButton" Content="Pin to Start" Style="{StaticResource OutlineButton}" Click="Pin_Click" Margin="0,0,10,0" />
+                    <Button Content="Launch" Style="{StaticResource PrimaryButton}" Click="Launch_Click" />
+                </StackPanel>
+            </DockPanel>
+        </Grid>
+        <TextBlock x:Name="NoneText" Grid.Column="1" Style="{StaticResource Hint}" Margin="12,70,24,0" Visibility="Collapsed"
+                   Text="No workspaces yet. Make a new one, or save the windows you have open now as a starting point." />
+    </Grid>
+</Window>

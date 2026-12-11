@@ -1,0 +1,57 @@
+# Build output
+bin/
+obj/
+publish/
+*.exe
+*.dll
+*.pdb
+
+# Test results
+TestResults/
+*.trx
+coverage*/
+
+# IDE / user files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.rsuser
+
+# Editor backups made while testing
+*.bak
+
+# Secrets / local settings
+.env
+*.pfx
+*.snk
+.claude/settings.local.json
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Release build output (packaging/build-release.ps1)
+artifacts/
+
+# Local app data that must never be committed (settings, Icon Studio backups, logs)
+config.json
+config.lastgood.json
+folders.json
+session.json
+plugins.json
+*.easybackup
+backups.json
+PatchedIcons/
+clipboard.dat
+logs/
+*.log
+Data/
+
+# Private notes kept beside the code
+.private/
+/CLAUDE.md
+/KNOWN_ISSUES.md
+/ROADMAP.md
+/PERFORMANCE.md

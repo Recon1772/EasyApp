@@ -1,0 +1,6 @@
+<Project>
+  <!-- Native DLLs from System32 only (security review #13). -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\DllSearchPaths.cs" Link="Properties\DllSearchPaths.cs" Visible="false" />
+  </ItemGroup>
+</Project>

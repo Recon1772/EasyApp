@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The whole file manager: windows, views, view models and logic. Used by the standalone
+       EasyFile.exe launcher and loaded on demand by EasyStart. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>EasyFile.Core</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>EasyFile</Product>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Windows-only by design (Recycle Bin, NTFS, shell). -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+    <PackageReference Include="DiffPlex" Version="1.9.0" />
+    <PackageReference Include="EasyWindowsTerminalControl" Version="1.0.38" />
+    <PackageReference Include="FluentFTP" Version="55.1.0" />
+    <PackageReference Include="Markdig" Version="1.6.0" />
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EasyApp.Theme\EasyApp.Theme.csproj" />
+    <ProjectReference Include="..\EasyApp.Common\EasyApp.Common.csproj" />
+    <ProjectReference Include="..\EasyApp.Plugins\EasyApp.Plugins.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\EasyFile.ico" />
+    <EmbeddedResource Include="Highlighting\*.xshd" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- UseWPF drops System.IO from the implicit usings; both halves of the old app relied on it. -->
+    <Using Include="System.IO" />
+    <InternalsVisibleTo Include="EasyApp.Tests" />
+  </ItemGroup>
+
+</Project>

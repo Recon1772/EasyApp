@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Outside plugins for EasyStart and EasyFile: manifest loading, the process runner (time limits,
+       Job object) and the on/off state in plugins.json. No WPF and no packages. Plugin code never runs
+       inside the apps: every request starts the plugin as its own process. See PLUGINS.md. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>EasyApp.Plugins</RootNamespace>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EasyApp.Common\EasyApp.Common.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="EasyApp.Tests" />
+  </ItemGroup>
+
+</Project>

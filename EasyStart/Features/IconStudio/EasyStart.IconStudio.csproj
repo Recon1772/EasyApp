@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Icon Studio (formerly the standalone Win11IconStudio app). A library that EasyStart loads
+       only when the user opens Icon Studio or runs one of its command-line modes. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>EasyStart.IconStudio</AssemblyName>
+    <RootNamespace>EasyStart.IconStudio</RootNamespace>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Palette, Doto font and shared styles (resolved from EasyStart's application resources). -->
+    <ProjectReference Include="..\..\..\Shared\EasyApp.Theme\EasyApp.Theme.csproj" />
+    <!-- FileLog for Icon Studio's own log (P9). -->
+    <ProjectReference Include="..\..\..\Shared\EasyApp.Common\EasyApp.Common.csproj" />
+  </ItemGroup>
+
+</Project>

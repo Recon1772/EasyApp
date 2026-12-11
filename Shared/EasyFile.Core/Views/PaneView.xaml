@@ -1,0 +1,289 @@
+<UserControl x:Class="EasyFile.Views.PaneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nt="clr-namespace:EasyApp.Theme;assembly=EasyApp.Theme"
+             xmlns:c="clr-namespace:EasyFile.Controls"
+             xmlns:v="clr-namespace:EasyFile.Views"
+             FontSize="{DynamicResource BodyFontSize}">
+    <UserControl.Resources>
+        <v:BoolToVisConverter x:Key="Vis" />
+        <v:BoolToVisConverter x:Key="NotVis" Invert="True" />
+        <v:NullToVisConverter x:Key="HasValue" />
+        <v:CategoryBrushConverter x:Key="CatBrush" />
+        <v:GitBrushConverter x:Key="GitBrush" />
+        <v:CloudBrushConverter x:Key="CloudBrush" />
+        <v:FractionToBrushConverter x:Key="FracBrush" />
+        <v:FractionToWidthConverter x:Key="FracWidth" />
+
+        <!-- Icon: glyph with category dot, or the real Windows icon -->
+        <DataTemplate x:Key="SmallIcon">
+            <Grid Width="20" Height="18">
+                <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" FontSize="14" Foreground="{DynamicResource FgBrush}"
+                           Visibility="{Binding ShowGlyph, Converter={StaticResource Vis}}" />
+                <Ellipse Width="5" Height="5" Fill="{Binding Category, Converter={StaticResource CatBrush}}" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                         Visibility="{Binding ShowGlyph, Converter={StaticResource Vis}}" Margin="0,0,-1,0" />
+                <Image Source="{Binding Icon}" Width="16" Height="16" Visibility="{Binding ShowGlyph, Converter={StaticResource NotVis}}" RenderOptions.BitmapScalingMode="HighQuality" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="NameCell">
+            <Grid Opacity="{Binding RowOpacity}" Margin="2,0,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ContentPresenter ContentTemplate="{StaticResource SmallIcon}" Content="{Binding}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding DisplayName}" Margin="10,0,0,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding CloudGlyph}" ToolTip="{Binding CloudTip}" Style="{StaticResource Glyph}" FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center"
+                               Foreground="{Binding Cloud, Converter={StaticResource CloudBrush}}" />
+                    <TextBlock Text="{Binding GitMark}" Foreground="{Binding Git, Converter={StaticResource GitBrush}}" FontFamily="{StaticResource DotoFont}"
+                               FontWeight="Bold" Margin="8,0,4,0" VerticalAlignment="Center" FontSize="12" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ListTemplate">
+            <Grid Height="{DynamicResource RowHeight}" Opacity="{Binding RowOpacity}" Margin="6,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ContentPresenter ContentTemplate="{StaticResource SmallIcon}" Content="{Binding}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding DisplayName}" Margin="10,0,0,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding CloudGlyph}" ToolTip="{Binding CloudTip}" Style="{StaticResource Glyph}" FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center"
+                               Foreground="{Binding Cloud, Converter={StaticResource CloudBrush}}" />
+                    <TextBlock Text="{Binding GitMark}" Foreground="{Binding Git, Converter={StaticResource GitBrush}}" FontFamily="{StaticResource DotoFont}" FontWeight="Bold" Margin="8,0" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Grid.Column="3" Text="{Binding SizeText}" Style="{StaticResource Dim}" Margin="8,0,4,0" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="TileTemplate">
+            <Grid Margin="6" Opacity="{Binding RowOpacity}" ToolTip="{Binding Name}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="52" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" FontSize="30" Visibility="{Binding ShowGlyph, Converter={StaticResource Vis}}" />
+                    <Ellipse Width="7" Height="7" Fill="{Binding Category, Converter={StaticResource CatBrush}}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,0"
+                             Visibility="{Binding ShowGlyph, Converter={StaticResource Vis}}" />
+                    <Image Source="{Binding Icon}" Width="32" Height="32" Visibility="{Binding ShowGlyph, Converter={StaticResource NotVis}}" />
+                </Grid>
+                <StackPanel Grid.Row="1">
+                    <TextBlock Text="{Binding DisplayName}" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="34" FontSize="12" />
+                    <Grid Height="3" Margin="10,5,10,0" Visibility="{Binding IsDrive, Converter={StaticResource Vis}}">
+                        <Border Background="{DynamicResource TrackBrush}" CornerRadius="1.5" />
+                        <Border CornerRadius="1.5" HorizontalAlignment="Left" Background="{Binding DriveUsedFraction, Converter={StaticResource FracBrush}}"
+                                Width="{Binding DriveUsedFraction, Converter={StaticResource FracWidth}, ConverterParameter=104}" />
+                    </Grid>
+                    <TextBlock Text="{Binding Detail}" Style="{StaticResource Dim}" HorizontalAlignment="Center" FontSize="10.5" TextTrimming="CharacterEllipsis"
+                               Visibility="{Binding IsDrive, Converter={StaticResource Vis}}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <ItemsPanelTemplate x:Key="StackPanelTemplate">
+            <VirtualizingStackPanel IsItemsHost="True" />
+        </ItemsPanelTemplate>
+        <ItemsPanelTemplate x:Key="WrapPanelTemplate">
+            <c:VirtualizingWrapPanel ItemWidth="124" ItemHeight="112" IsItemsHost="True" />
+        </ItemsPanelTemplate>
+    </UserControl.Resources>
+
+    <Border x:Name="Frame" CornerRadius="{x:Static nt:Radius.Large}" BorderThickness="1" BorderBrush="{DynamicResource LineBrush}" Background="{DynamicResource SolidBgBrush}" ClipToBounds="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="2" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Active pane: a thin red top line -->
+            <Border Background="{DynamicResource AccentBrush}" Margin="18,0" CornerRadius="0,0,2,2"
+                    Visibility="{Binding IsActive, Converter={StaticResource Vis}}" />
+
+            <!-- Tabs -->
+            <DockPanel Grid.Row="1" Margin="8,6,8,0" AllowDrop="True" Background="Transparent" DragOver="Strip_DragOver" Drop="Strip_Drop">
+                <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE710;" FontSize="11" ToolTip="New tab (Ctrl+T)" Click="NewTab_Click" Width="26" Height="26" />
+                <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" x:Name="TabScroller">
+                    <ItemsControl x:Name="TabStrip" AutomationProperties.Name="Tabs" ItemsSource="{Binding Tabs}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <nt:AccessibleBorder Role="TabItem" AutomationProperties.Name="{Binding Title}" x:Name="TabBd" CornerRadius="{x:Static nt:Radius.Small}" Padding="10,4,4,4" Margin="0,0,4,0" Background="Transparent" Cursor="Hand"
+                                        MouseLeftButtonDown="Tab_MouseDown" MouseUp="Tab_MouseUp" Tag="{Binding}" MaxWidth="200" AllowDrop="True" DragOver="Tab_DragOver"
+                                        Drop="Tab_Drop" PreviewMouseLeftButtonDown="Tab_PreviewDown" ToolTip="{Binding Path}"
+                                        Focusable="True" FocusVisualStyle="{StaticResource NothingFocus}" KeyDown="Tab_KeyDown">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Title}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="160" />
+                                        <Button Style="{StaticResource GhostButton}" Padding="4" Margin="4,0,0,0" Click="CloseTab_Click" Tag="{Binding}" ToolTip="Close tab (Ctrl+W)">
+                                            <TextBlock Text="&#xE711;" FontFamily="{StaticResource IconFont}" FontSize="8" Foreground="{DynamicResource SubBrush}" />
+                                        </Button>
+                                    </StackPanel>
+                                </nt:AccessibleBorder>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Value="True">
+                                        <DataTrigger.Binding>
+                                            <MultiBinding Converter="{x:Static v:PaneView.IsActiveTab}">
+                                                <Binding />
+                                                <Binding Path="DataContext.Active" RelativeSource="{RelativeSource AncestorType=ItemsControl}" />
+                                            </MultiBinding>
+                                        </DataTrigger.Binding>
+                                        <Setter TargetName="TabBd" Property="Background" Value="{DynamicResource SelectBrush}" />
+                                        <Setter TargetName="TabBd" Property="TextElement.Foreground" Value="{DynamicResource SelectFgBrush}" />
+                                        <Setter TargetName="TabBd" Property="AutomationProperties.ItemStatus" Value="Current tab" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+
+            <!-- Navigation + breadcrumb path bar -->
+            <Grid Grid.Row="2" Margin="8,6,8,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource IconButton}" Content="&#xE72B;" ToolTip="Back (Alt+Left)" Click="Back_Click" IsEnabled="{Binding Active.CanGoBack}" />
+                    <Button Style="{StaticResource IconButton}" Content="&#xE72A;" ToolTip="Forward (Alt+Right)" Click="Forward_Click" IsEnabled="{Binding Active.CanGoForward}" />
+                    <Button Style="{StaticResource IconButton}" Content="&#xE74A;" ToolTip="Up (Backspace)" Click="Up_Click" />
+                    <Button Style="{StaticResource IconButton}" Content="&#xE72C;" ToolTip="Refresh (Ctrl+R)" Click="Refresh_Click" />
+                </StackPanel>
+                <Border Grid.Column="1" x:Name="PathBar" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+                        CornerRadius="{x:Static nt:Radius.Control}" Margin="6,0" MinHeight="32" MouseLeftButtonDown="PathBar_MouseDown" Cursor="IBeam">
+                    <Grid>
+                        <DockPanel x:Name="CrumbPanel" LastChildFill="True">
+                            <Border DockPanel.Dock="Right" Visibility="{Binding Active.IsUnencrypted, Converter={StaticResource Vis}}" Margin="0,0,6,0"
+                                    CornerRadius="{x:Static nt:Radius.Small}" Background="{DynamicResource AccentBrush}" Padding="7,2" VerticalAlignment="Center" Cursor="Arrow"
+                                    ToolTip="Plain FTP: your password and files cross the network unencrypted.">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE785;" FontFamily="{StaticResource IconFont}" FontSize="10" VerticalAlignment="Center" Foreground="{DynamicResource OnAccentBrush}" />
+                                    <TextBlock Text="UNENCRYPTED" FontSize="11" FontWeight="SemiBold" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource OnAccentBrush}" />
+                                </StackPanel>
+                            </Border>
+                            <Border DockPanel.Dock="Right" Visibility="{Binding Active.GitBranch, Converter={StaticResource HasValue}}" Margin="0,0,6,0"
+                                    CornerRadius="{x:Static nt:Radius.Small}" Background="{DynamicResource HoverBrush}" Padding="7,2" VerticalAlignment="Center" Cursor="Arrow"
+                                    ToolTip="Git branch (read-only)">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE8AD;" FontFamily="{StaticResource IconFont}" FontSize="10" VerticalAlignment="Center" Foreground="{DynamicResource SubBrush}" />
+                                    <TextBlock Text="{Binding Active.GitBranch}" FontSize="11.5" Margin="5,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                            <ScrollViewer x:Name="CrumbScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" Cursor="Arrow">
+                                <ItemsControl ItemsSource="{Binding Active.Segments}" VerticalAlignment="Center" Margin="4,0">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Style="{StaticResource GhostButton}" Padding="6,3" Click="Crumb_Click" Tag="{Binding Path}" ToolTip="{Binding Path}" AllowDrop="True" Drop="Crumb_Drop" DragOver="Crumb_DragOver">
+                                                    <TextBlock x:Name="T" Text="{Binding Name}" FontSize="12.5" Foreground="{DynamicResource SubBrush}" />
+                                                </Button>
+                                                <TextBlock x:Name="Sep" Text="&#xE76C;" FontFamily="{StaticResource IconFont}" FontSize="8" Foreground="{DynamicResource SubBrush}" VerticalAlignment="Center" Margin="1,0" Opacity="0.6" />
+                                            </StackPanel>
+                                            <DataTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding IsLast}" Value="True">
+                                                    <Setter TargetName="T" Property="FontFamily" Value="{StaticResource DotoFont}" />
+                                                    <Setter TargetName="T" Property="FontSize" Value="15" />
+                                                    <Setter TargetName="T" Property="FontWeight" Value="Bold" />
+                                                    <Setter TargetName="T" Property="Foreground" Value="{DynamicResource FgBrush}" />
+                                                    <Setter TargetName="Sep" Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </DockPanel>
+                        <TextBox x:Name="PathEdit" AutomationProperties.Name="Folder path" Visibility="Collapsed" Style="{StaticResource BareTextBox}" VerticalAlignment="Center" Margin="10,0"
+                                 FontFamily="{StaticResource MonoFont}" FontSize="12.5" KeyDown="PathEdit_KeyDown" LostKeyboardFocus="PathEdit_LostFocus" />
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Control}" Width="170" MinHeight="32" Margin="0,0,6,0"
+                            Cursor="IBeam" MouseLeftButtonDown="FilterFrame_MouseDown">
+                        <Grid>
+                            <TextBlock Text="&#xE71C;" FontFamily="{StaticResource IconFont}" FontSize="11" Foreground="{DynamicResource SubBrush}" VerticalAlignment="Center" Margin="10,0,0,0" IsHitTestVisible="False" />
+                            <TextBlock x:Name="FilterHint" Text="Filter" Foreground="{DynamicResource SubBrush}" VerticalAlignment="Center" Margin="30,0,0,0" FontSize="12.5" IsHitTestVisible="False" />
+                            <TextBox x:Name="FilterBox" AutomationProperties.Name="Filter this folder" Style="{StaticResource BareTextBox}" VerticalAlignment="Center" Margin="28,0,8,0" FontSize="12.5"
+                                     TextChanged="FilterBox_TextChanged" PreviewKeyDown="FilterBox_KeyDown"
+                                     ToolTip="Filter this folder as you type. Try: trip type:video size:&gt;1GB modified:thisweek ext:pdf. Enter searches subfolders, Esc clears." />
+                        </Grid>
+                    </Border>
+                    <ToggleButton x:Name="ViewDetails" Style="{StaticResource IconToggle}" Content="&#xE8FD;" ToolTip="Details (Ctrl+1)" Click="View_Click" Tag="details" />
+                    <ToggleButton x:Name="ViewList" Style="{StaticResource IconToggle}" Content="&#xE8EF;" ToolTip="List (Ctrl+2)" Click="View_Click" Tag="list" />
+                    <ToggleButton x:Name="ViewGrid" Style="{StaticResource IconToggle}" Content="&#xF0E2;" ToolTip="Grid (Ctrl+3)" Click="View_Click" Tag="grid" />
+                </StackPanel>
+            </Grid>
+
+            <!-- What the quick filter means -->
+            <DockPanel Grid.Row="3" x:Name="FilterInfo" Margin="16,0,10,6" Visibility="Collapsed">
+                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Padding="8,2" Content="Save search" Click="SaveSearch_Click" FontSize="11.5"
+                        ToolTip="Save this filter as a search of this folder and its subfolders (shown in the sidebar)" />
+                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Padding="8,2" Content="Search subfolders" Click="SearchSubfolders_Click" FontSize="11.5"
+                        ToolTip="Run this filter through all subfolders in a new tab (Enter). It runs in the background; Stop cancels it." />
+                <TextBlock x:Name="FilterText" Style="{StaticResource Dim}" FontSize="11.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+
+            <!-- File list -->
+            <Grid Grid.Row="4" x:Name="ListHost" Background="{DynamicResource DotGridBrush}">
+                <ProgressBar IsIndeterminate="True" VerticalAlignment="Top" Height="2" Panel.ZIndex="2" Visibility="{Binding Active.IsLoading, Converter={StaticResource Vis}}"
+                             Foreground="{DynamicResource SubBrush}" Background="Transparent" />
+                <c:FileListView x:Name="List" ItemsSource="{Binding Active.Items}" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource FgBrush}"
+                                Padding="0,2,0,6" />
+                <StackPanel x:Name="EmptyState" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False"
+                            Visibility="{Binding Active.IsEmpty, Converter={StaticResource Vis}}">
+                    <TextBlock x:Name="EmptyTitle" Text="EMPTY" FontFamily="{StaticResource DotoFont}" FontSize="30" HorizontalAlignment="Center" Foreground="{DynamicResource SubBrush}" />
+                    <TextBlock Text="{Binding Active.Error}" Foreground="{DynamicResource AccentTextBrush}" TextWrapping="Wrap" MaxWidth="360" TextAlignment="Center" Margin="0,8,0,0" />
+                </StackPanel>
+                <!-- The folder has items, but the quick filter hides them all -->
+                <StackPanel x:Name="NoMatches" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed">
+                    <TextBlock Text="NO MATCHES" FontFamily="{StaticResource DotoFont}" FontSize="30" HorizontalAlignment="Center" Foreground="{DynamicResource SubBrush}" />
+                    <TextBlock Text="Nothing here matches the filter. Esc in the filter box clears it." Style="{StaticResource Dim}" HorizontalAlignment="Center" Margin="0,8,0,0" />
+                </StackPanel>
+                <!-- Disk-usage tab: a treemap drawn over the tab's empty file list -->
+                <v:DiskUsageView x:Name="UsageView" Panel.ZIndex="3" Scan="{Binding Active.Usage}"
+                                 Visibility="{Binding Active.IsDiskUsage, Converter={StaticResource Vis}}" />
+            </Grid>
+
+            <!-- Search status / recycle bin actions -->
+            <Border Grid.Row="5" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="12,6" x:Name="SearchBar"
+                    Visibility="{Binding Active.IsSearch, Converter={StaticResource Vis}}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource OutlineButton}" Content="Stop" Padding="12,3" MinWidth="0" Click="StopSearch_Click"
+                            Visibility="{Binding Active.IsSearching, Converter={StaticResource Vis}}" />
+                    <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Save search" Padding="10,3" Margin="0,0,6,0" Click="SaveQuerySearch_Click"
+                            Visibility="{Binding Active.QueryText, Converter={StaticResource HasValue}}" ToolTip="Save this search; it shows in the sidebar" />
+                    <TextBlock Text="{Binding Active.SearchStatus}" Style="{StaticResource Dim}" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+            </Border>
+            <Border Grid.Row="5" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="12,6"
+                    Visibility="{Binding Active.IsRecycleBin, Converter={StaticResource Vis}}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource OutlineButton}" Content="Restore selected" Padding="12,3" Margin="0,0,8,0" Click="Restore_Click" />
+                    <Button Style="{StaticResource DangerButton}" Content="Empty Recycle Bin" Padding="12,3" Click="EmptyBin_Click" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

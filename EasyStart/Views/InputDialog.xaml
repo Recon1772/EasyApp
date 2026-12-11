@@ -1,0 +1,31 @@
+<Window x:Class="EasyStart.Views.InputDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:nt="clr-namespace:EasyApp.Theme;assembly=EasyApp.Theme"
+        Title="EasyStart" AutomationProperties.Name="{Binding Text, ElementName=TitleText}" Width="420" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="{StaticResource BodyFont}" Foreground="{DynamicResource FgBrush}"
+        UseLayoutRounding="True">
+    <Border CornerRadius="{DynamicResource CardCornerRadius}" Background="{DynamicResource SolidBgBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="26,22">
+        <StackPanel>
+            <TextBlock x:Name="TitleText" FontFamily="{StaticResource DotoFont}" FontSize="20" />
+            <TextBlock x:Name="Label1" FontSize="12.5" Foreground="{DynamicResource SubBrush}" Margin="0,16,0,6" />
+            <Border Style="{StaticResource Card}" CornerRadius="{x:Static nt:Radius.Panel}" Padding="10,6">
+                <TextBox x:Name="Field1" AutomationProperties.LabeledBy="{Binding ElementName=Label1}" Style="{StaticResource BareTextBox}" FontSize="13.5" />
+            </Border>
+            <StackPanel x:Name="Second" Visibility="Collapsed">
+                <TextBlock x:Name="Label2" FontSize="12.5" Foreground="{DynamicResource SubBrush}" Margin="0,12,0,6" />
+                <Border Style="{StaticResource Card}" CornerRadius="{x:Static nt:Radius.Panel}" Padding="10,6">
+                    <TextBox x:Name="Field2" AutomationProperties.LabeledBy="{Binding ElementName=Label2}" Style="{StaticResource BareTextBox}" FontSize="13.5" />
+                </Border>
+            </StackPanel>
+            <TextBlock x:Name="ErrorText" AutomationProperties.LiveSetting="Assertive" FontSize="12.5" Foreground="{DynamicResource AccentTextBrush}" Margin="0,10,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+                <Button Content="Cancel" Style="{StaticResource OutlineButton}" Margin="0,0,10,0" IsCancel="True" Click="Cancel_Click" />
+                <Button x:Name="OkButton" Content="OK" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="Ok_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

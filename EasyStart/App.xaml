@@ -1,0 +1,14 @@
+<Application x:Class="EasyStart.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/EasyApp.Theme;component/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- EasyStart's cards are rounder than EasyFile's. -->
+            <CornerRadius x:Key="CardCornerRadius">20</CornerRadius>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

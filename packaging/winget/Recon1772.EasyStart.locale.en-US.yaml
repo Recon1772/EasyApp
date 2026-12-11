@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+PackageIdentifier: Recon1772.EasyStart
+PackageVersion: {{VERSION}}
+PackageLocale: en-US
+Publisher: EasyStart
+PublisherUrl: https://github.com/Recon1772
+PublisherSupportUrl: https://github.com/Recon1772/EasyApp/issues
+PackageName: EasyStart
+PackageUrl: https://github.com/Recon1772/EasyApp
+License: MIT
+LicenseUrl: https://github.com/Recon1772/EasyApp/blob/main/LICENSE
+ShortDescription: A Nothing OS styled Start menu companion and two-pane file manager for Windows 11.
+Description: |-
+  EasyStart opens with the Windows key: pinned apps, search, widgets, clipboard history, quick toggles,
+  notes and Icon Studio. It includes EasyFile, a keyboard-friendly two-pane file manager with tabs,
+  folder compare and sync, archives and SFTP/FTP. It never modifies the Windows Start menu itself.
+Moniker: easystart
+Tags:
+  - start-menu
+  - launcher
+  - file-manager
+  - windows-11
+ReleaseNotesUrl: https://github.com/Recon1772/EasyApp/releases/tag/v{{VERSION}}
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

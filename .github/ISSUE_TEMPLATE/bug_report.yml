@@ -1,0 +1,74 @@
+name: Bug report
+description: Something in EasyStart or EasyFile doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please check the open issues first. Never paste passwords, server names or other private details.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app?
+      options:
+        - EasyStart (Start menu)
+        - EasyFile inside EasyStart
+        - EasyFile on its own
+        - Icon Studio
+        - Installer / uninstaller / portable version
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "Windows Settings > Apps > Installed apps, or right-click the exe > Properties > Details."
+      placeholder: "2.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How is it installed?
+      options:
+        - Installer (setup.exe)
+        - Portable zip
+        - install.ps1 from the repository
+        - winget
+        - Built from source
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: "Win+R, winver. Also mention display scaling, multiple monitors, high contrast or a screen reader if relevant."
+      placeholder: "Windows 11 24H2 (26100), 150 % scaling, two monitors"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: 'The last lines of %APPDATA%\EasyStart\log.txt or %APPDATA%\EasyFile\log.txt (Data\ in portable mode). Remove anything private.'
+      render: text
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Safe mode
+      options:
+        - label: It also happens in safe mode (the "EasyStart (safe mode)" shortcut)

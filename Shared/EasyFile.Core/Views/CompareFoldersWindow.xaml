@@ -1,0 +1,103 @@
+<Window x:Class="EasyFile.Views.CompareFoldersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Compare folders" Width="1180" Height="780" MinWidth="760" MinHeight="460"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource NfWindow}">
+    <Grid Margin="22,16,22,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock x:Name="Heading" Text="COMPARE FOLDERS" FontFamily="{StaticResource DotoFont}" FontSize="24" />
+            <TextBlock x:Name="Summary" Style="{StaticResource Dim}" Margin="16,0,0,0" FontSize="13" />
+        </StackPanel>
+        <Grid Grid.Row="1" Margin="0,14,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="LeftBox" AutomationProperties.Name="Left folder" FontFamily="{StaticResource MonoFont}" ToolTip="Left folder" />
+            <TextBox x:Name="RightBox" AutomationProperties.Name="Right folder" Grid.Column="2" FontFamily="{StaticResource MonoFont}" ToolTip="Right folder" />
+        </Grid>
+        <DockPanel Grid.Row="2" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button x:Name="PairsBtn" Content="Saved pairs" Style="{StaticResource OutlineButton}" Click="Pairs_Click" Margin="0,0,8,0"
+                        ToolTip="Save this pair of folders, or run a saved one" />
+                <Button x:Name="CompareBtn" Content="Compare" Style="{StaticResource PrimaryButton}" Click="Compare_Click" Margin="0,0,8,0" />
+                <Button x:Name="SyncBtn" Content="Sync…" Style="{StaticResource OutlineButton}" Click="Sync_Click" IsEnabled="False" />
+            </StackPanel>
+            <WrapPanel VerticalAlignment="Center">
+                <TextBlock Text="BY" Style="{StaticResource Header}" FontSize="11" Margin="0,0,10,0" />
+                <CheckBox x:Name="BySize" Content="Size" IsChecked="True" Margin="0,0,14,0" />
+                <CheckBox x:Name="ByDate" Content="Date" IsChecked="True" Margin="0,0,14,0" />
+                <CheckBox x:Name="ByHash" Content="Content (hash, slower)" Margin="0,0,14,0" />
+                <CheckBox x:Name="Recursive" Content="Subfolders" IsChecked="True" Margin="0,0,14,0" />
+                <CheckBox x:Name="OnlyDiff" Content="Only differences" IsChecked="True" Checked="Filter_Changed" Unchecked="Filter_Changed" />
+            </WrapPanel>
+        </DockPanel>
+
+        <!-- Sync options (shown in sync mode) -->
+        <Border Grid.Row="3" Style="{StaticResource Card}" Padding="4">
+            <Grid>
+                <ListView x:Name="Results" AutomationProperties.Name="Comparison results" Style="{StaticResource Table}">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="" Width="34">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Ellipse Width="7" Height="7" Fill="{Binding Brush}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Status" Width="120" DisplayMemberBinding="{Binding StatusText}" />
+                            <GridViewColumn Header="Path" Width="440" DisplayMemberBinding="{Binding Rel}" />
+                            <GridViewColumn Header="Left" Width="230" DisplayMemberBinding="{Binding LeftText}" />
+                            <GridViewColumn Header="Right" Width="230" DisplayMemberBinding="{Binding RightText}" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+                <ListView x:Name="Plan" AutomationProperties.Name="Sync plan" Style="{StaticResource Table}" Visibility="Collapsed">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="" Width="40">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding Enabled}" IsEnabled="{Binding CanToggle}" AutomationProperties.Name="Include this step" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Action" Width="170" DisplayMemberBinding="{Binding ActionText}" />
+                            <GridViewColumn Header="Path" Width="460" DisplayMemberBinding="{Binding Rel}" />
+                            <GridViewColumn Header="Why" Width="380" DisplayMemberBinding="{Binding Reason}" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+                <TextBlock x:Name="Busy" Text="COMPARING…" FontFamily="{StaticResource DotoFont}" FontSize="22" Foreground="{DynamicResource SubBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+            </Grid>
+        </Border>
+
+        <DockPanel Grid.Row="4" Margin="0,12,0,0" x:Name="SyncBar" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <CheckBox x:Name="DryRun" Content="Dry run (only write the log)" IsChecked="True" VerticalAlignment="Center" Margin="0,0,14,0"
+                          Checked="DryRun_Changed" Unchecked="DryRun_Changed" ToolTip="Untick to really copy, update and delete" />
+                <Button Content="Logs" Style="{StaticResource GhostButton}" Margin="0,0,8,0" Click="Logs_Click" ToolTip="Open the folder with the sync logs" />
+                <Button Content="Back" Style="{StaticResource OutlineButton}" Margin="0,0,8,0" Click="Back_Click" />
+                <Button x:Name="ApplyBtn" Content="Dry run" Style="{StaticResource PrimaryButton}" Click="Apply_Click" />
+            </StackPanel>
+            <WrapPanel VerticalAlignment="Center">
+                <RadioButton x:Name="DirLR" Content="Mirror left → right" GroupName="Dir" IsChecked="True" Checked="Plan_Changed" />
+                <RadioButton x:Name="DirRL" Content="Mirror right → left" GroupName="Dir" Checked="Plan_Changed" />
+                <RadioButton x:Name="DirTwo" Content="Two-way sync" GroupName="Dir" Checked="Plan_Changed"
+                             ToolTip="Copies new and newer files both ways. With Delete extras, a file deleted on one side since the last sync of this pair is deleted on the other (to the Recycle Bin); without it, it is copied back." />
+                <CheckBox x:Name="Mirror" Content="Delete extras" IsChecked="True" Margin="10,0,0,8" Checked="Plan_Changed" Unchecked="Plan_Changed"
+                          ToolTip="Mirror: items only on the target side go to the Recycle Bin. Two-way: items deleted on one side since the last sync go to the Recycle Bin on the other side." />
+            </WrapPanel>
+        </DockPanel>
+    </Grid>
+</Window>

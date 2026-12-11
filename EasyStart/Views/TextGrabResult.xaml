@@ -1,0 +1,31 @@
+<Window x:Class="EasyStart.Views.TextGrabResult"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:nt="clr-namespace:EasyApp.Theme;assembly=EasyApp.Theme"
+        x:ClassModifier="internal"
+        Title="Grab text" AutomationProperties.Name="Grab text" Width="460" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" Opacity="0"
+        FontFamily="{StaticResource BodyFont}" Foreground="{DynamicResource FgBrush}"
+        UseLayoutRounding="True">
+    <Border CornerRadius="{DynamicResource CardCornerRadius}" Background="{DynamicResource SolidBgBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="22,18">
+        <StackPanel>
+            <TextBlock FontFamily="{StaticResource DotoFont}" FontSize="20" Text="GRAB TEXT" />
+            <TextBlock x:Name="StatusText" AutomationProperties.LiveSetting="Polite" FontSize="12.5" Foreground="{DynamicResource SubBrush}"
+                       Margin="0,10,0,6" TextWrapping="Wrap" Text="Reading…" />
+            <Border Style="{StaticResource Card}" CornerRadius="{x:Static nt:Radius.Panel}" Padding="10,6">
+                <TextBox x:Name="TextField" AutomationProperties.LabeledBy="{Binding ElementName=StatusText}" Style="{StaticResource BareTextBox}"
+                         FontSize="13.5" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="60" MaxHeight="320"
+                         VerticalScrollBarVisibility="Auto" PreviewKeyDown="TextField_PreviewKeyDown" />
+            </Border>
+            <WrapPanel x:Name="LanguagePanel" Margin="0,12,0,0" Visibility="Collapsed" AutomationProperties.Name="OCR language" />
+            <Grid Margin="0,16,0,0">
+                <TextBlock VerticalAlignment="Center" FontSize="11.5" Foreground="{DynamicResource SubBrush}" Text="Enter copies · Shift+Enter new line" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Cancel" Style="{StaticResource OutlineButton}" Margin="0,0,10,0" IsCancel="True" Click="Cancel_Click" />
+                    <Button x:Name="CopyButton" Content="Copy" Style="{StaticResource PrimaryButton}" IsEnabled="False" Click="Copy_Click" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

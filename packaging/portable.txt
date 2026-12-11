@@ -1,0 +1,16 @@
+This file turns on portable mode.
+
+While portable.txt sits next to EasyStart.exe / EasyFile.exe, both apps keep their settings,
+notes, clipboard history, logs and icon cache in the Data folder next to them instead of
+%APPDATA% and %LOCALAPPDATA%. Copy the whole folder to move your setup to another PC or USB stick.
+
+Delete this file to go back to the normal folders (your Data folder is left alone).
+
+Still per-PC in portable mode: "Start at login" (Task Scheduler), the EasyFile context-menu
+entry, and Icon Studio (patched icons belong to this PC, so its backups stay in
+%LOCALAPPDATA%\EasyStart\IconStudio). Icon Studio changes that need administrator rights only
+work in a copy installed by the setup program (Program Files), so a portable copy skips them.
+
+To remove a portable copy cleanly, first run uninstall.ps1 from this folder:
+  powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
+It undoes those per-PC changes for this copy; then delete the folder.

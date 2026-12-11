@@ -1,0 +1,65 @@
+<Window x:Class="EasyFile.Views.SearchDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Search" Width="620" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource NfWindow}" ShowInTaskbar="False">
+    <StackPanel Margin="26,20,26,22">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="SEARCH" FontFamily="{StaticResource DotoFont}" FontSize="26" />
+            <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Top" Margin="6,6,0,0" />
+        </StackPanel>
+
+        <TextBlock Text="LOOK IN" Style="{StaticResource Header}" FontSize="11" Margin="0,16,0,6" />
+        <TextBox x:Name="RootBox" AutomationProperties.Name="Search in folder" FontFamily="{StaticResource MonoFont}" />
+        <WrapPanel Margin="0,8,0,0">
+            <CheckBox x:Name="Recursive" Content="Include subfolders" IsChecked="True" Margin="0,0,16,0" />
+            <CheckBox x:Name="Hidden" Content="Include hidden / system" Margin="0,0,16,0" />
+            <CheckBox x:Name="Folders" Content="Match folders too" IsChecked="True" />
+        </WrapPanel>
+
+        <TextBlock Text="NAME" Style="{StaticResource Header}" FontSize="11" Margin="0,16,0,6" />
+        <TextBox x:Name="NameBox" AutomationProperties.Name="File name pattern" Text="*" FontFamily="{StaticResource MonoFont}" ToolTip="*.jpg;*.png, report-??.docx, a plain word, or a regex" />
+        <WrapPanel Margin="0,8,0,0">
+            <CheckBox x:Name="NameRegex" Content="Regular expression" Margin="0,0,16,0" />
+            <CheckBox x:Name="MatchCase" Content="Match case" />
+        </WrapPanel>
+
+        <TextBlock Text="CONTAINING TEXT (OPTIONAL)" Style="{StaticResource Header}" FontSize="11" Margin="0,16,0,6" />
+        <TextBox x:Name="ContentBox" AutomationProperties.Name="Containing text" FontFamily="{StaticResource MonoFont}" />
+        <Grid Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <CheckBox x:Name="ContentRegex" Content="Regex" Margin="0,0,16,0" />
+            <TextBox x:Name="ContentFilter" AutomationProperties.Name="Only look inside these files" Grid.Column="1" ToolTip="Only look inside these files, e.g. *.cs;*.txt (empty = any text file)" />
+        </Grid>
+
+        <TextBlock Text="SIZE AND DATE (OPTIONAL)" Style="{StaticResource Header}" FontSize="11" Margin="0,16,0,6" />
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="MinSize" AutomationProperties.Name="Minimum size" ToolTip="Min size, e.g. 10MB" />
+            <TextBox x:Name="MaxSize" AutomationProperties.Name="Maximum size" Grid.Column="2" ToolTip="Max size, e.g. 2GB" />
+            <TextBox x:Name="After" AutomationProperties.Name="Modified after" Grid.Column="4" ToolTip="Modified after, e.g. 2024-01-31" />
+            <TextBox x:Name="Before" AutomationProperties.Name="Modified before" Grid.Column="6" ToolTip="Modified before, e.g. 2024-12-31" />
+        </Grid>
+        <TextBlock Style="{StaticResource Dim}" FontSize="11" Margin="2,4,0,0" Text="min size · max size (KB, MB, GB) · modified after · modified before (yyyy-mm-dd)" />
+
+        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource AccentTextBrush}" Margin="0,12,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+        <DockPanel Margin="0,20,0,0">
+            <CheckBox x:Name="NewTab" Content="Results in a new tab" IsChecked="True" VerticalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" Style="{StaticResource OutlineButton}" Margin="0,0,10,0" IsCancel="True" />
+                <Button Content="Search" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="Search_Click" />
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,39 @@
+name: Feature request
+description: An idea for EasyStart or EasyFile.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app?
+      options:
+        - EasyStart (Start menu)
+        - EasyFile
+        - Icon Studio
+        - Both / installing and updating
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The task or problem, not the solution yet.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: How you imagine it working. Shortcuts, settings or screenshots of similar tools are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today instead?
+  - type: checkboxes
+    id: network
+    attributes:
+      label: Network
+      options:
+        - label: This would need the internet (it would then stay behind the "Allow network features" switch)

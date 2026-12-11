@@ -1,0 +1,250 @@
+<Window x:Class="EasyFile.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nt="clr-namespace:EasyApp.Theme;assembly=EasyApp.Theme"
+        xmlns:v="clr-namespace:EasyFile.Views"
+        Title="EasyFile" Width="1400" Height="860" MinWidth="760" MinHeight="460"
+        Style="{StaticResource NfWindow}" Icon="pack://application:,,,/EasyFile.Core;component/Assets/EasyFile.ico">
+    <Window.Resources>
+        <v:BoolToVisConverter x:Key="Vis" />
+        <v:BoolToVisConverter x:Key="NotVis" Invert="True" />
+        <v:NullToVisConverter x:Key="HasValue" />
+        <v:FractionToWidthConverter x:Key="FracWidth" />
+        <v:FractionToBrushConverter x:Key="FracBrush" />
+
+        <DataTemplate x:Key="SideItem">
+            <nt:AccessibleBorder Role="ListItem" AutomationProperties.Name="{Binding Name}" Style="{StaticResource HoverBorder}" CornerRadius="{x:Static nt:Radius.Small}" Padding="10,5" Margin="6,0" Tag="{Binding}" Focusable="True" KeyDown="SideItem_KeyDown"
+                    MouseLeftButtonUp="SideItem_Click" MouseUp="SideItem_MouseUp" MouseRightButtonUp="SideItem_RightClick"
+                    AllowDrop="True" Drop="SideItem_Drop" DragOver="SideItem_DragOver" ToolTip="{Binding Detail}">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="OFFLINE" FontSize="10" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource SubBrush}"
+                                   Visibility="{Binding IsOffline, Converter={StaticResource Vis}}" />
+                        <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" FontSize="13" Width="18" Foreground="{DynamicResource SubBrush}" />
+                        <TextBlock Text="{Binding Name}" Margin="10,0,0,0" FontSize="12.5" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+
+                    </DockPanel>
+                    <Grid Height="3" Margin="28,5,4,1" Visibility="{Binding HasBar, Converter={StaticResource Vis}}" x:Name="BarHost">
+                        <Border Background="{DynamicResource TrackBrush}" CornerRadius="1.5" />
+                        <Border CornerRadius="1.5" HorizontalAlignment="Left" Background="{Binding UsedFraction, Converter={StaticResource FracBrush}}"
+                                Width="{Binding UsedFraction, Converter={StaticResource FracWidth}, ConverterParameter=150}" />
+                    </Grid>
+                </StackPanel>
+            </nt:AccessibleBorder>
+        </DataTemplate>
+
+        <Style x:Key="StripLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{DynamicResource SubBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,3,0,0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel x:Name="HeaderBar" Grid.Row="0" Margin="16,8,12,4">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button Style="{StaticResource GhostButton}" Padding="10,5" Margin="0,0,6,0" Click="Palette_Click" ToolTip="Command palette (Ctrl+Shift+P)">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE721;" FontFamily="{StaticResource IconFont}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource SubBrush}" />
+                        <TextBlock Text="Commands" Margin="8,0,0,0" FontSize="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Ctrl+Shift+P" Margin="10,0,0,0" FontSize="11" Foreground="{DynamicResource SubBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource IconButton}" Content="&#xE8AD;" ToolTip="Quick jump (Ctrl+G)" Click="Jump_Click" />
+                <Button Style="{StaticResource IconButton}" Content="&#xE71E;" ToolTip="Search (Ctrl+F)" Click="Search_Click" />
+                <ToggleButton x:Name="SidebarToggle" Style="{StaticResource IconToggle}" Content="&#xE700;" ToolTip="Sidebar (Ctrl+B)" Click="SidebarToggle_Click" Width="30" Height="30" />
+                <ToggleButton x:Name="SingleToggle" Style="{StaticResource IconToggle}" Content="&#xE745;" ToolTip="Single pane (F9)" Click="SingleToggle_Click" Width="30" Height="30" />
+                <ToggleButton x:Name="PreviewToggle" Style="{StaticResource IconToggle}" Content="&#xE8FF;" ToolTip="Preview (Ctrl+P)" Click="PreviewToggle_Click" Width="30" Height="30" />
+                <ToggleButton x:Name="TerminalToggle" Style="{StaticResource IconToggle}" Content="&#xE756;" ToolTip="Terminal (Ctrl+`)" Click="TerminalToggle_Click" Width="30" Height="30" />
+                <Button Style="{StaticResource IconButton}" Content="&#xE793;" ToolTip="Light / dark" Click="Theme_Click" />
+                <Button Style="{StaticResource IconButton}" Content="&#xE713;" ToolTip="Settings (Ctrl+,)" Click="Settings_Click" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="EASYFILE" FontFamily="{StaticResource DotoFont}" FontSize="20" VerticalAlignment="Center" />
+                <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Top" Margin="5,4,0,0" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Body -->
+        <Grid Grid.Row="1" Margin="10,4,10,6" x:Name="Body">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="SidebarCol" Width="220" MinWidth="0" />
+                <ColumnDefinition x:Name="SidebarSplitCol" Width="8" />
+                <ColumnDefinition Width="*" MinWidth="300" />
+                <ColumnDefinition x:Name="SideSplitCol" Width="0" />
+                <ColumnDefinition x:Name="SideCol" Width="0" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <Border x:Name="Sidebar" Style="{StaticResource Card}" Background="{DynamicResource SolidBgBrush}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,0,10">
+                    <StackPanel>
+                        <TextBlock Text="QUICK ACCESS" Style="{StaticResource SectionHeader}" />
+                        <ItemsControl ItemsSource="{Binding QuickAccess}" ItemTemplate="{StaticResource SideItem}" />
+                        <TextBlock Text="LIBRARIES" Style="{StaticResource SectionHeader}"
+                                   Visibility="{Binding Libraries.Count, Converter={x:Static v:MainWindow.NonZeroToVisible}}" />
+                        <ItemsControl ItemsSource="{Binding Libraries}" ItemTemplate="{StaticResource SideItem}" />
+                        <TextBlock Text="BOOKMARKS" Style="{StaticResource SectionHeader}" />
+                        <ItemsControl ItemsSource="{Binding Bookmarks}" ItemTemplate="{StaticResource SideItem}" />
+                        <TextBlock Text="Ctrl+D bookmarks the current folder" Style="{StaticResource Dim}" Margin="16,0,0,4" FontSize="11"
+                                   Visibility="{Binding Bookmarks.Count, Converter={x:Static v:MainWindow.ZeroToVisible}}" />
+                        <TextBlock Text="SAVED SEARCHES" Style="{StaticResource SectionHeader}"
+                                   Visibility="{Binding SavedSearches.Count, Converter={x:Static v:MainWindow.NonZeroToVisible}}" />
+                        <ItemsControl ItemsSource="{Binding SavedSearches}" ItemTemplate="{StaticResource SideItem}" />
+                        <TextBlock Text="DRIVES" Style="{StaticResource SectionHeader}" />
+                        <ItemsControl ItemsSource="{Binding Drives}" ItemTemplate="{StaticResource SideItem}" />
+                        <TextBlock Text="RECENT" Style="{StaticResource SectionHeader}" />
+                        <ItemsControl ItemsSource="{Binding Recent}" ItemTemplate="{StaticResource SideItem}" />
+                        <TextBlock Text="PLACES" Style="{StaticResource SectionHeader}" />
+                        <ItemsControl ItemsSource="{Binding Places}" ItemTemplate="{StaticResource SideItem}" />
+                        <TextBlock Text="NETWORK" Style="{StaticResource SectionHeader}" />
+                        <ItemsControl ItemsSource="{Binding Network}" ItemTemplate="{StaticResource SideItem}" />
+                        <Button Style="{StaticResource GhostButton}" Margin="6,2" Padding="10,5" Click="AddNetwork_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE710;" Style="{StaticResource Glyph}" FontSize="11" Width="18" Foreground="{DynamicResource SubBrush}" />
+                                <TextBlock Text="Add network location" Margin="10,0,0,0" FontSize="12" Foreground="{DynamicResource SubBrush}" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock Text="REMOTE" Style="{StaticResource SectionHeader}" />
+                        <ItemsControl ItemsSource="{Binding RemoteSites}" ItemTemplate="{StaticResource SideItem}" />
+                        <Button Style="{StaticResource GhostButton}" Margin="6,2" Padding="10,5" Click="AddRemote_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE710;" Style="{StaticResource Glyph}" FontSize="11" Width="18" Foreground="{DynamicResource SubBrush}" />
+                                <TextBlock Text="Add SFTP / FTP server" Margin="10,0,0,0" FontSize="12" Foreground="{DynamicResource SubBrush}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <GridSplitter x:Name="SidebarSplit" Grid.Column="1" Width="8" HorizontalAlignment="Stretch" ResizeBehavior="PreviousAndNext" DragCompleted="Splitter_DragCompleted" />
+
+            <!-- Panes -->
+            <Grid Grid.Column="2" x:Name="PanesGrid">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="240" />
+                    <ColumnDefinition x:Name="PaneSplitCol" Width="8" />
+                    <ColumnDefinition x:Name="RightCol" Width="*" MinWidth="240" />
+                </Grid.ColumnDefinitions>
+                <v:PaneView x:Name="LeftPane" DataContext="{Binding Left}" />
+                <GridSplitter x:Name="PaneSplit" Grid.Column="1" Width="8" HorizontalAlignment="Stretch" ResizeBehavior="PreviousAndNext" />
+                <v:PaneView x:Name="RightPane" Grid.Column="2" DataContext="{Binding Right}" />
+            </Grid>
+
+            <GridSplitter x:Name="SideSplit" Grid.Column="3" Width="8" HorizontalAlignment="Stretch" ResizeBehavior="PreviousAndNext" Visibility="Collapsed" DragCompleted="Splitter_DragCompleted" />
+            <Border x:Name="SidePanel" Grid.Column="4" Style="{StaticResource Card}" Background="{DynamicResource SolidBgBrush}" Visibility="Collapsed">
+                <ContentControl x:Name="SidePanelHost" />
+            </Border>
+        </Grid>
+
+        <!-- Terminal pane -->
+        <ContentControl x:Name="TerminalHost" Grid.Row="2" Margin="10,0,10,6" Visibility="Collapsed" />
+
+        <!-- MT Manager style tool strip -->
+        <Border x:Name="ToolStrip" Grid.Row="3" Margin="10,0,10,4" Style="{StaticResource Card}" Background="{DynamicResource SolidBgBrush}" Padding="6,5">
+            <UniformGrid Rows="1">
+                <Button Style="{StaticResource StripButton}" Click="Strip_Click" Tag="file.copyToOther" ToolTip="Copy to other pane (F5)">
+                    <StackPanel><TextBlock Text="&#xE8C8;" Style="{StaticResource Glyph}" FontSize="16" /><TextBlock Text="Copy →" Style="{StaticResource StripLabel}" /></StackPanel>
+                </Button>
+                <Button Style="{StaticResource StripButton}" Click="Strip_Click" Tag="file.moveToOther" ToolTip="Move to other pane (F6)">
+                    <StackPanel><TextBlock Text="&#xE8DE;" Style="{StaticResource Glyph}" FontSize="16" /><TextBlock Text="Move →" Style="{StaticResource StripLabel}" /></StackPanel>
+                </Button>
+                <Button Style="{StaticResource StripButton}" Click="Strip_Click" Tag="file.rename" ToolTip="Rename (F2)">
+                    <StackPanel><TextBlock Text="&#xE8AC;" Style="{StaticResource Glyph}" FontSize="16" /><TextBlock Text="Rename" Style="{StaticResource StripLabel}" /></StackPanel>
+                </Button>
+                <Button Style="{StaticResource StripButton}" Click="Strip_Click" Tag="file.delete" ToolTip="Delete to Recycle Bin (Del) · Shift+Del permanent">
+                    <StackPanel><TextBlock Text="&#xE74D;" Style="{StaticResource Glyph}" FontSize="16" /><TextBlock Text="Delete" Style="{StaticResource StripLabel}" /></StackPanel>
+                </Button>
+                <Button Style="{StaticResource StripButton}" Click="New_Click" ToolTip="New folder, file, template, link">
+                    <StackPanel><TextBlock Text="&#xE710;" Style="{StaticResource Glyph}" FontSize="16" /><TextBlock Text="New" Style="{StaticResource StripLabel}" /></StackPanel>
+                </Button>
+                <Button Style="{StaticResource StripButton}" Click="Select_Click" ToolTip="Selection tools">
+                    <StackPanel><TextBlock Text="&#xE8B3;" Style="{StaticResource Glyph}" FontSize="16" /><TextBlock Text="Select" Style="{StaticResource StripLabel}" /></StackPanel>
+                </Button>
+                <Button Style="{StaticResource StripButton}" Click="More_Click" ToolTip="More actions and tools">
+                    <StackPanel><TextBlock Text="&#xE712;" Style="{StaticResource Glyph}" FontSize="16" /><TextBlock Text="More" Style="{StaticResource StripLabel}" /></StackPanel>
+                </Button>
+            </UniformGrid>
+        </Border>
+
+        <!-- Status bar -->
+        <DockPanel Grid.Row="4" Margin="18,2,12,8">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button x:Name="JobsButton" Style="{StaticResource GhostButton}" Padding="8,3" Click="Jobs_Click" Visibility="{Binding HasJobs, Converter={StaticResource Vis}}" ToolTip="Background tasks">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"
+                                 Visibility="{Binding ActiveJobs, Converter={x:Static v:MainWindow.NonZeroToVisible}}" />
+                        <TextBlock Text="{Binding ActiveJobs, StringFormat='{}{0} TASKS'}" FontFamily="{StaticResource DotoFont}" FontSize="13" VerticalAlignment="Center" />
+                        <ProgressBar Width="80" Margin="10,0,0,0" Maximum="1" Value="{Binding JobsProgress, Mode=OneWay}" VerticalAlignment="Center"
+                                     Visibility="{Binding ActiveJobs, Converter={x:Static v:MainWindow.NonZeroToVisible}}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="{Binding StatusItems}" FontFamily="{StaticResource DotoFont}" FontSize="13" />
+                <TextBlock Text="{Binding StatusSelection}" FontFamily="{StaticResource DotoFont}" FontSize="13" Margin="18,0,0,0" />
+                <TextBlock Text="{Binding StatusFree}" FontFamily="{StaticResource DotoFont}" FontSize="13" Margin="18,0,0,0" Foreground="{DynamicResource SubBrush}" />
+                <TextBlock Text="{Binding UndoText}" Style="{StaticResource Dim}" Margin="18,0,0,0" FontSize="11" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Toast -->
+        <Border x:Name="ToastBox" Grid.Row="1" Grid.RowSpan="4" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,24,96"
+                Background="{DynamicResource MenuBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Panel}" Padding="14,10"
+                MaxWidth="520" Visibility="Collapsed" IsHitTestVisible="True" MouseLeftButtonUp="Toast_Click">
+            <StackPanel Orientation="Horizontal">
+                <Ellipse x:Name="ToastDot" Width="6" Height="6" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBlock x:Name="ToastText" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" FontSize="12.5" MaxWidth="480" />
+            </StackPanel>
+        </Border>
+
+        <!-- Background tasks -->
+        <Popup x:Name="JobsPopup" PlacementTarget="{Binding ElementName=JobsButton}" Placement="Top" StaysOpen="False" AllowsTransparency="True" HorizontalOffset="-380">
+            <Border Background="{DynamicResource MenuBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{x:Static nt:Radius.Panel}" Padding="14" Width="480" MaxHeight="520">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Clear finished" FontSize="12" Click="ClearJobs_Click" />
+                        <TextBlock Text="TASKS" FontFamily="{StaticResource DotoFont}" FontSize="18" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Jobs}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,8">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                                    <Button Style="{StaticResource IconButton}" Width="26" Height="26" Content="&#xE769;" ToolTip="Pause" Click="JobPause_Click" Tag="{Binding}"
+                                                            Visibility="{Binding IsActive, Converter={StaticResource Vis}}" />
+                                                    <Button Style="{StaticResource IconButton}" Width="26" Height="26" Content="&#xE711;" ToolTip="Cancel" Click="JobCancel_Click" Tag="{Binding}"
+                                                            Visibility="{Binding IsActive, Converter={StaticResource Vis}}" />
+                                                    <Button Style="{StaticResource GhostButton}" Content="Details" FontSize="11.5" Click="JobErrors_Click" Tag="{Binding}"
+                                                            Visibility="{Binding ErrorCount, Converter={x:Static v:MainWindow.NonZeroToVisible}}" />
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding Title}" FontSize="12.5" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                            </DockPanel>
+                                            <ProgressBar Margin="0,7,0,5" Maximum="1" Value="{Binding Progress, Mode=OneWay}" IsIndeterminate="{Binding Indeterminate, Mode=OneWay}"
+                                                         Visibility="{Binding IsActive, Converter={StaticResource Vis}}" />
+                                            <TextBlock Text="{Binding StatusText}" Style="{StaticResource Dim}" FontSize="11.5" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding CurrentItem}" Style="{StaticResource Dim}" FontSize="10.5" TextTrimming="CharacterEllipsis" Opacity="0.7"
+                                                       Visibility="{Binding IsActive, Converter={StaticResource Vis}}" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</Window>

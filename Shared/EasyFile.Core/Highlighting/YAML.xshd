@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<SyntaxDefinition name="YAML" extensions=".yaml;.yml" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="#6E6E6E" />
+  <Color name="String" foreground="#C3E88D" />
+  <Color name="Key" foreground="#82AAFF" />
+  <Color name="Number" foreground="#F78C6C" />
+  <Color name="Keywords" foreground="#FFCB6B" />
+  <Color name="Punctuation" foreground="#8A8A8A" />
+  <RuleSet>
+    <Span color="Comment" begin="#" />
+    <Span color="String"><Begin>"</Begin><End>"</End><RuleSet><Span begin="\\" end="." /></RuleSet></Span>
+    <Span color="String"><Begin>'</Begin><End>'</End></Span>
+    <Rule color="Key">^\s*-?\s*[\w\.\-/ ]+(?=\s*:(\s|$))</Rule>
+    <Rule color="Punctuation">^\s*-\s|^---$|^\.\.\.$|[\[\]\{\}:,|&gt;&amp;\*]</Rule>
+    <Keywords color="Keywords"><Word>true</Word><Word>false</Word><Word>null</Word><Word>yes</Word><Word>no</Word><Word>on</Word><Word>off</Word><Word>~</Word></Keywords>
+    <Rule color="Number">\b-?\d+(\.\d+)?([eE][+-]?\d+)?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>
